@@ -1,0 +1,15 @@
+# Preserve source and hash-indexed input/result bytes across platforms.
+* -text whitespace=cr-at-eol
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.zip binary
+*.npz binary
+*.dcp binary
+*.wdb binary
+*.rpt -whitespace
+*.log -whitespace
+*.pth binary
+*.pt binary

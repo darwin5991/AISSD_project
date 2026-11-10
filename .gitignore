@@ -1,0 +1,10 @@
+/07_runs/
+/99_build/
+/02_data/raw/**
+!/02_data/raw/.gitkeep
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Xil/
+/vivado*.log
+/vivado*.jou
