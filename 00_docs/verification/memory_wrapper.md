@@ -224,7 +224,7 @@ project/07_runs/memory_wrapper_golden_<UTC 실행시각>/
 
 ### 5.8. 생성기와 데이터 생성 결과
 
-단독 생성기 소스는 [memory_wrapper_golden.py](../../03_model/golden/memory_wrapper_golden.py)에 작성했다. 기존 Top의 원본 로더와 Python Control 일정을 재사용하고, 메모리별 저장 내용·초기화 여부·읽기 출력 레지스터를 별도로 추적한다. `weight_data_bank0`~`weight_data_bank3` 배열은 DUT의 `weight_data[0]`~`weight_data[3]`에 대응한다.
+단독 생성기 소스는 [memory_wrapper_golden.py](<../../03_model/golden/memory_wrapper_golden.py>)에 작성했다. 기존 Top의 원본 로더와 Python Control 일정을 재사용하고, 메모리별 저장 내용·초기화 여부·읽기 출력 레지스터를 별도로 추적한다. `weight_data_bank0`~`weight_data_bank3` 배열은 DUT의 `weight_data[0]`~`weight_data[3]`에 대응한다.
 
 사용자 요청에 따라 `aissd` 환경에서 위 원본 실행을 지정해 생성기를 실행했고, 종료 코드 0으로 데이터 생성에 성공했다. 원본 해시·배치, 메모리 접근 및 읽기 출력 추적, 일정과 NPZ 재읽기 검사를 통과했다. 별도 테스트 스위트나 RTL 시뮬레이션을 실행한 결과는 아니다.
 

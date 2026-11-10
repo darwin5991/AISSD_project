@@ -366,7 +366,7 @@ A=S+29,460이므로 최종 ARGMAX 비교 완료는 S+29,472다. 벡터 29,473에
 
 ### 5.12. 구현된 생성기와 실행 방법
 
-생성기는 [control_unit_golden.py](../../03_model/golden/control_unit_golden.py)다. NumPy가 설치된 Python 환경에서 저장소 루트를 기준으로 실행한다. 원본 실행 폴더에는 `manifest.json`과 그 manifest의 해시에 일치하는 `golden.npz`가 모두 있어야 한다.
+생성기는 [control_unit_golden.py](<../../03_model/golden/control_unit_golden.py>)다. NumPy가 설치된 Python 환경에서 저장소 루트를 기준으로 실행한다. 원본 실행 폴더에는 `manifest.json`과 그 manifest의 해시에 일치하는 `golden.npz`가 모두 있어야 한다.
 
 ```powershell
 python project/03_model/golden/control_unit_golden.py --source-run project/07_runs/golden_sample_00000_20261106_063924_763427

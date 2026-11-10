@@ -252,7 +252,7 @@ project/07_runs/accumulator_postprocess_golden_<UTC 실행시각>/
 - FC1·FC2는 ReLU를 적용하고 FC3는 적용하지 않는다.
 - 초기 F와 shift는 명세의 확정값을 사용한다. 오프라인 입력·weight·bias의 nearest-even 변환과 RTL 출력의 비트 버림을 구분한다.
 
-기존 [generate_golden.py](../../03_model/generate_golden.py)는 이미지 한 장의 BRAM 초기화 데이터, 레이어별 출력·부분합·누산 정답을 생성한다. 이 데이터는 연산 정답이며 클럭별 출력 벡터 자체는 아니다. 모듈별 생성기에서 재사용할 때 입력 공급 순서와 지연을 반영해 `.vh`로 변환한다.
+기존 [generate_golden.py](<../../03_model/generate_golden.py>)는 이미지 한 장의 BRAM 초기화 데이터, 레이어별 출력·부분합·누산 정답을 생성한다. 이 데이터는 연산 정답이며 클럭별 출력 벡터 자체는 아니다. 모듈별 생성기에서 재사용할 때 입력 공급 순서와 지연을 반영해 `.vh`로 변환한다.
 
 ## 7. 판정과 기록
 

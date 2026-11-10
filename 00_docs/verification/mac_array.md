@@ -222,7 +222,7 @@ project/07_runs/mac_array_golden_<UTC 실행시각>/
 
 ### 5.7. 생성기 코드와 데이터 생성 결과
 
-단독 생성기 소스는 [mac_array_golden.py](../../03_model/golden/mac_array_golden.py)에 작성했다. 기존 Python 메모리 기준 모델·Top 원본 로더·Control 일정을 재사용하며, 해당 생성기들의 `generate()`나 RTL·시뮬레이터를 자동 실행하지 않는다.
+단독 생성기 소스는 [mac_array_golden.py](<../../03_model/golden/mac_array_golden.py>)에 작성했다. 기존 Python 메모리 기준 모델·Top 원본 로더·Control 일정을 재사용하며, 해당 생성기들의 `generate()`나 RTL·시뮬레이터를 자동 실행하지 않는다.
 
 - 입력·가중치는 각 시점의 기존 BRAM 읽기 출력과 현재 Top 버퍼 선택으로 구성한다. 다음 상승 에지의 메모리 읽기 결과를 미리 공급하지 않는다.
 - 기존 Memory 단독 벡터에서 미사용 `buf_sel`에 둔 0은 그대로 MAC 데이터 선택에 사용하지 않는다. 현재 Control LUT가 정상 흐름에서 유지하는 레이어·ARGMAX 버퍼 선택을 반영한다. ARGMAX 준비 이후 새 start/reset 없이 최종 읽기까지 B 선택을 유지하는 기존 동작도 포함한다.
@@ -277,7 +277,7 @@ python project/90_scripts/run.py mac_array
 - 입력·weight·bias·레이어 출력은 signed 8비트다.
 - 곱셈·adder tree·부분합·누산·결과 레지스터는 signed 32비트다.
 
-기존 [generate_golden.py](../../03_model/generate_golden.py)는 이미지 한 장의 BRAM 초기화 데이터, 레이어별 출력·부분합·누산 정답을 생성한다. 이 데이터는 연산 정답이며 클럭별 출력 벡터 자체는 아니다. 모듈별 생성기에서 재사용할 때 입력 공급 순서와 지연을 반영해 `.vh`로 변환한다.
+기존 [generate_golden.py](<../../03_model/generate_golden.py>)는 이미지 한 장의 BRAM 초기화 데이터, 레이어별 출력·부분합·누산 정답을 생성한다. 이 데이터는 연산 정답이며 클럭별 출력 벡터 자체는 아니다. 모듈별 생성기에서 재사용할 때 입력 공급 순서와 지연을 반영해 `.vh`로 변환한다.
 
 ## 7. 판정과 기록
 

@@ -78,7 +78,7 @@ FC1·FC2에는 ReLU를 적용하고, FC3에는 적용하지 않는다. 출력 �
 
 ### 2.4. 현재 Python 검증 결과
 
-기존 [레이어 비교 노트북](../03_model/notebooks/mlp_layer_view.ipynb)의 단일 레이어 비교, 랜덤 이미지 end-to-end 비교, 전체 test 정확도 셀을 실행했다. 출력은 기존처럼 정수 코드를 실제 소수 값으로 복원해 표시한다. 입력·weight·bias·출력 F는 노트북 설정 셀과 비교 셀에서 변경할 수 있다.
+기존 [레이어 비교 노트북](<../03_model/notebooks/mlp_layer_view.ipynb>)의 단일 레이어 비교, 랜덤 이미지 end-to-end 비교, 전체 test 정확도 셀을 실행했다. 출력은 기존처럼 정수 코드를 실제 소수 값으로 복원해 표시한다. 입력·weight·bias·출력 F는 노트북 설정 셀과 비교 셀에서 변경할 수 있다.
 
 평가 설정은 다음과 같다.
 
@@ -96,11 +96,11 @@ FC1·FC2에는 ReLU를 적용하고, FC3에는 적용하지 않는다. 출력 �
 
 정확도 차이는 **-0.03 percentage points**이며, FP32와 예측이 달라진 이미지는 **3장/10,000장**이다. 이 결과는 해당 설정의 Python 평가다. 소수 비트 수의 전역 최적값이나 RTL 구현과의 일치를 확인한 결과는 아니다.
 
-기존 [전체 분석 노트북](../03_model/notebooks/mlp_int8_analysis.ipynb)과 `analysis.py`는 수정·재실행하지 않았다. 저장된 FP32 분포와 weight 오차를 재사용하고, 공통 양자화 소스에는 선택형 8비트 bias 및 출력 버림 규칙을 추가했다. 기존 분석의 기본 동작은 int32 bias와 nearest-even을 유지한다. RTL 대조용 golden은 [생성 스크립트](../03_model/generate_golden.py)로 만든다. 한 장의 입력과 가중치·bias를 BRAM 초기화 HEX로 저장하고, 레이어별 8비트 출력·네 곱의 합·bias로 초기화한 32비트 누산 과정을 정답으로 저장한다. 파일 배치와 사용 방법은 2.5절과 같다. 실제 RTL과의 비트 일치 검증은 아직 남아 있다.
+기존 [전체 분석 노트북](<../03_model/notebooks/mlp_int8_analysis.ipynb>)과 `analysis.py`는 수정·재실행하지 않았다. 저장된 FP32 분포와 weight 오차를 재사용하고, 공통 양자화 소스에는 선택형 8비트 bias 및 출력 버림 규칙을 추가했다. 기존 분석의 기본 동작은 int32 bias와 nearest-even을 유지한다. RTL 대조용 golden은 [생성 스크립트](<../03_model/generate_golden.py>)로 만든다. 한 장의 입력과 가중치·bias를 BRAM 초기화 HEX로 저장하고, 레이어별 8비트 출력·네 곱의 합·bias로 초기화한 32비트 누산 과정을 정답으로 저장한다. 파일 배치와 사용 방법은 2.5절과 같다. 실제 RTL과의 비트 일치 검증은 아직 남아 있다.
 
 ### 2.5. RTL golden 생성
 
-생성 파일은 [generate_golden.py](../03_model/generate_golden.py) 하나이며, 기존 모델 로딩과 양자화 소스를 재사용한다. 저장소 루트에서 `aissd` 환경의 Python으로 실행한다.
+생성 파일은 [generate_golden.py](<../03_model/generate_golden.py>) 하나이며, 기존 모델 로딩과 양자화 소스를 재사용한다. 저장소 루트에서 `aissd` 환경의 Python으로 실행한다.
 
 ```powershell
 python project/03_model/generate_golden.py --sample-id 0
