@@ -5,7 +5,7 @@ existing product and partial-sum stages. MAC data and valid both use three stage
 Control metadata is aligned to result capture at R+5 and output write at R+6.
 Verification sources and five generated headers/data sets have been updated.
 Generation checks passed; unit tests, new RTL simulation and implementation have
-not been run. See [the revision contract](../00_docs/mac_input_pipeline.md).
+not been run. See [the revision contract](<../00_docs/mac_input_pipeline.md>).
 
 ## Directories
 

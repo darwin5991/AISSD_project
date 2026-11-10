@@ -3,7 +3,7 @@
 기존 **2단 MAC 구조**의 프로젝트 생성·OOC 합성·배치배선은 실행했다.
 합성은 PASS, 배치·배선 후 100 MHz setup은 WNS -0.058 ns·위반 endpoint 4개로 FAIL이다.
 [실행 기록](../07_runs/mlp_top_ooc_impl_20261109_185811_178681Z/README.md)을 보존한다.
-새 [3단 MAC 명세](../00_docs/mac_input_pipeline.md), MAC·Control RTL 및 golden·TB/tester·실행기 코드를 수정했다.
+새 [3단 MAC 명세](<../00_docs/mac_input_pipeline.md>), MAC·Control RTL 및 golden·TB/tester·실행기 코드를 수정했다.
 새 검증 데이터·헤더는 별도 생성 단계에서 준비했고 생성기 내부 검사는 PASS했다.
 새 RTL의 테스트·시뮬레이션·합성·배치배선과 타이밍 개선 여부는 아직 확인하지 않았다.
 
