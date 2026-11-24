@@ -17,3 +17,9 @@ MNIST MLP 가속기와 실행 도구입니다.
 `07_runs/`에는 실행 입력 복사본, 로그와 파형 등 재생성 가능한 실행 자료를, `99_build/`에는 컴파일·Vivado 중간 생성물을 둡니다. 두 경로는 Git 추적 대상에서 제외합니다. 도구는 역할별 원본 경로를 직접 참조합니다.
 
 Python은 기존 Conda 환경 `aissd`를 사용합니다. 원본 체크포인트는 `03_model/checkpoints/MLP_MNIST_GPU_FINAL_BEST.pth`에서 Git으로 보존합니다. MNIST 데이터셋은 별도로 준비합니다.
+
+시나리오별 전체 검증 예시:
+
+```powershell
+conda run -n aissd python 90_scripts/verification/run_verification.py verify --scenario 01_configs/scenarios/v1.json
+```
