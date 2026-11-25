@@ -1,0 +1,42 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec  7 09:20:44 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/npu_accuracy_snapshot/xsim_script.tcl
+# xsim {npu_accuracy_snapshot} -testplusarg IMEM=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/mnist_accuracy_final_10000_20261207_084149_be8105/input/imem.hex -testplusarg DMEM=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/mnist_accuracy_final_10000_20261207_084149_be8105/input/dmem.bin -testplusarg OUTPUT=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/mnist_accuracy_final_10000_20261207_084149_be8105/rtl_predictions.hex -testplusarg LABELS=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/mnist_accuracy_final_10000_20261207_084149_be8105/labels.hex -testplusarg IMEM_WORDS=91 -testplusarg DMEM_WORDS=2087283 -testplusarg DUMP_BASE=276744588 -testplusarg DUMP_WORDS=10000 -testplusarg LIMIT=500200000 -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+Block Memory Generator module tb_mnist_accuracy.dut.u_core.u_memory.u_a.u_bmem.g_a.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_mnist_accuracy.dut.u_core.u_memory.u_b.u_bmem.g_b.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_mnist_accuracy.dut.u_core.u_memory.g_w[2].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_mnist_accuracy.dut.u_core.u_memory.g_w[3].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_mnist_accuracy.dut.u_core.u_memory.g_w[4].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_mnist_accuracy.dut.u_core.u_memory.g_w[5].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_mnist_accuracy.dut.u_core.u_memory.u_bias.u_bmem.g_bias.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+MNIST Test Accuracy (RTL)
+
+[ 10%]  1000 / 10000
+[ 20%]  2000 / 10000
+[ 30%]  3000 / 10000
+[ 40%]  4000 / 10000
+[ 50%]  5000 / 10000
+[ 60%]  6000 / 10000
+[ 70%]  7000 / 10000
+[ 80%]  8000 / 10000
+[ 90%]  9000 / 10000
+[100%] 10000 / 10000
+
+Total Images : 10000
+Correct      : 9929
+Accuracy     : 99.29%
+NPU_ACCURACY_PASS
+$finish called at time : 2997474850 ns : File "D:/Data/Local/Desktop/programing/AISSD/project/05_tb/npu/tb_mnist_accuracy.sv" Line 36
+run: Time (s): cpu = 00:00:00 ; elapsed = 02:01:58 . Memory (MB): peak = 221.023 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 30940 KB (Peak: 30940 KB), Simulation CPU Usage: 7305592 ms
+INFO: [Common 17-206] Exiting xsim at Mon Dec  7 11:22:44 2026...

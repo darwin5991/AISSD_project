@@ -1,0 +1,8 @@
+{
+  "source_hex": "07_runs\\npu\\mnist_accuracy_final_10000_20261207_084149_be8105\\input\\dmem.hex",
+  "source_hex_sha256": "bb90f2429ed3318a57e15b46bc119e7b0df35f229f2d8b5f84e75ccef19bd884",
+  "binary": "07_runs\\npu\\mnist_accuracy_final_10000_20261207_084149_be8105\\input\\dmem.bin",
+  "binary_sha256": "4f796a10767c66ff50f4a4600822c29ff1aec9f6597de151590daff893aa423f",
+  "words": 2087283,
+  "byte_order": "big-endian 32-bit words for $fread into 32-bit elements"
+}
