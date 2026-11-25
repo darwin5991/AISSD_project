@@ -1,37 +1,57 @@
-# Codex work rules — AISSD Programmable NPU
+# AGENTS.md — AISSD Programmable NPU (2026-11-25)
 
-## 시작 전에 읽을 명세
+## Mission / authority
+Implement, verify, synthesize and place/route the programmable NPU end-to-end in a new local branch from `2e89b8e994982094a36172a3fd2f65d4a9edaff7` (`main` baseline). User authorizes all milestones in this run, local file edits, local tool execution and local commits; **never push**. Do not stop after merely planning. No RTL implementation has been done by this document package.
 
-1. `00_docs/spec/01_isa_spec.md` — ISA의 규범적 동작
-2. `00_docs/spec/02_architecture.md` — 인터페이스/Timing/RTL 구조
-3. `00_docs/spec/03_implementation_plan.md` — Phase별 작업/변경 범위
-4. `00_docs/spec/04_verification_plan.md` — 테스트/완료 기준
-5. `00_docs/architecture.md`와 `00_docs/mac_input_pipeline.md` — 기존 MAC/MLP 동작 베이스라인
+Read `00_docs/spec/00_overview.md`, then 01–07 before modifying code. 01 ISA, 02 architecture, 04 Python, 05 verification are normative target contracts; 03 describes baseline/migration, 06 plan and 07 execution policy govern work. 08–10 are writable records. The original main legacy docs remain evidence for datapath behavior. Phase8 branch `20f88bc008ad78e654ffd4eeba4ed1e4c504d5a8` is reference only, never merge wholesale. New spec supersedes old fault handling, CSR map, controller, timer and TB assumptions. If contradictory, record conflict; do not quietly change requirements.
 
-## 반드시 지킬 사항
+## Non-negotiable
+- Valid programs only: no hardware opcode/region/bounds/alignment/CSR privilege/config/runtime fault checking or error code; software assembler/builder validates supported inputs. Keep ordinary loop/end comparisons and deterministic safe idle controls.
+- Keep 24 instructions, 8x32 GPR, 10 CSRs, nine-state IC, single instruction in flight, 7 SRAM banks, fixed sync memory contracts. No prefetch, new protocol, CPU features, new arithmetic operators, wrappers obscuring the datapath, or arbitrary extra stages.
+- Preserve existing MAC and accumulator/postprocess arithmetic, R→R+6, group bubble, BRAM sizes/decomposition, signed packing. Modify only necessary control/ports; optimization only if semantics and verified timing contracts preserved.
+- No direct TB initialization of internal SRAM, internal result probes, hierarchical SRAM/GPR/CSR extraction, or forcing DUT signals for new end-to-end tests. IMEM/DMEM external TB only; ISA LOAD/STORE, CSRR/SW write results to DMEM. Legacy unit TB can remain archival. Do not tailor Reference or comparison masks to DUT results.
+- No invalid-input exhaustive tests; focus valid-program correctness. Mandatory scenario gates per 05; power after post-route. Never label unrun tests PASS, weaken clock, ignore mismatches, or add false/multicycle constraints to hide failures.
+- Keep original checkpoint/dataset unchanged; no uploading, credential access, network transfers or destructive cleanup. Do not edit main, push, force-push, merge recovery branches into main, reset hard, clean -fdx, or overwrite user changes. Preserve local ignored model/data.
 
-- 명세에 없는 ISA 기능·Opcode·CSR·GPR·메모리 프로토콜을 임의로 추가하거나 교체하지 않는다.
-- 기존 `mac_array/*`, `accumulator_postprocess/*`의 산술·MAC 3-stage 파이프라인을 불필요하게 수정하지 않는다. 읽기 R에서 결과 Write R+6 계약 유지.
-- SRAM A/B, Weight Bank 0~3, Bias 총 7개의 실제 깊이/주소 범위 및 Single-Port 1clk 동기 읽기를 유지한다.
-- 외부 IMEM/DMEM은 Top 외부, PC/Fetch/Decoder 및 SRAM은 내부. Block LOAD/STORE는 GPR 3개 기반; GEMM/ARGMAX는 CSR 설정 기반.
-- `r0`은 항상 0, r8~r31 접근 Fault, RD field의 LOAD/STORE rs3 재해석, `SETADDR`는 r4 clobber, 모든 명령어 32bit.
-- Timer는 LOAD/GEMM 엔진 active 중에만 증가; STORE/ARGMAX/Scalar/Fetch는 제외. `TSTART` 초기화·`TSTOP` 중지.
-- Illegal/Bounds/Alignment 접근은 Fault Halt. Error/Status가 스펙과 다르게 조용히 진행하면 안 됨.
-- 기존 Legacy Top/TB 회귀 테스트 보존. 새 Top과 Testbench/Assembler는 별도 파일로 시작하는 전략을 우선한다.
-- 합성 RTL 안에 메모리 내용 초기화용 `initial`, `$readmemh`, `$writememh`를 넣지 않는다. TB 외부 메모리 모델만 사용 가능.
-- MNIST 10,000장 정확도 테스트는 기본적으로 **Timer OFF, 중간 레이어 STORE OFF, Waveform OFF**.
-- 저장소 문서/테스트 결과와 함께 변경 내역을 남기고, 검증되지 않은 결과는 PASS라고 표시하지 않는다.
+## Execution
+Follow 06 and 07: preflight, small changes, test, review, commit each gate, update 08/09. Continue automatically through gates without requesting routine approvals. On unresolved choice, select a spec-compatible option, record alternatives/reason/anchor commit and proceed; bounded recovery branches only. On blocker after retry budget, preserve work/logs and report exact failure; don't pretend success. Final report 10 includes real paths, commands, git SHAs, all test counts and routed metrics. Read it and ensure clean tracked worktree (ignored build artifacts allowed). Restore no user files. Do not push.
 
-## 단계별 작업 원칙
+## Python Execution Environment
 
-- `03_implementation_plan.md`의 **현재 Phase만 작업**하고 해당 Phase의 Test Gate PASS 전에는 다음 Phase로 진행하지 않는다.
-- 매 단계: 소스 점검 → 차이/수정 계획 → 작은 변경 → 테스트 실행 → diff / 로그 / 영향 범위 요약.
-- 명세와 충돌하거나 설계 결정을 추가해야 할 때는 구현을 멈추고 **선택지 + 권장안 + 파급 범위**를 제시한다.
-- CPU 전체 RV32I, AXI, DMA 고급 기능, 멀티 GPR, Conv, Attention은 범위 밖.
+- Always use the existing Conda environment named `aissd` for all Python-related tasks.
+- Prefer `conda run -n aissd python ...` to ensure the correct environment is used across independent shell executions.
+- Use this environment for reference generation, quantization, assembly generation, verification, comparison, and automation scripts.
+- Do not create a new virtual environment or install dependencies into the base environment.
+- Verify the Python executable and required dependencies during preflight.
+- Preserve the existing environment and avoid unnecessary package upgrades or removals.
 
-## 단계 종료 보고 템플릿
+## Verified Local Development Environment
 
-- 구현 단계 / 변경 파일 / 새 포트·제어 신호
-- 실행한 테스트 커맨드와 PASS/FAIL
-- 결함/회귀 테스트 결과 / 재현 가능한 로그 파일
-- 남은 불확실성 / 사용자 결정이 필요한 안건
+- OS: Windows 11.
+- Python: existing Conda environment `aissd` (Python 3.11.16).
+- Always use `conda run -n aissd python ...`.
+- Vivado 2025.2 and XSim are installed and verified.
+- FPGA part: `xc7a100tcsg324-1`.
+- Model checkpoint and MNIST datasets are already available locally and verified.
+- Do not download, replace, or modify the original model or dataset.
+
+### Vivado Execution Notes
+
+The preflight test successfully executed xvlog, xelab, xsim, synthesis, optimization, placement and routing.
+
+If environment or temporary-directory access errors occur:
+
+- Set `XILINX_LOCAL_USER_DATA=no`.
+- Use process-local APPDATA, TEMP and TMP directories under the repository's ignored `99_build/` directory.
+- Normalize Tcl paths using forward slashes.
+- Start shell commands from the repository root and use PowerShell `Set-Location` if necessary.
+- Reuse the successful preflight configuration rather than repeatedly investigating known environment issues.
+
+Preflight evidence:
+`99_build/preflight_5dd1565c7eba/evidence/report.txt`
+
+### Filesystem and Git Safety
+
+Even when Full Access is enabled, restrict all project modifications to the AISSD repository. Do not modify unrelated files, global settings, installed software, or external repositories.
+
+Local branch creation and commits are authorized. Git push is prohibited. Preserve existing untracked user files.

@@ -1,0 +1,23 @@
+{
+  "total_images": 10000,
+  "correct": 9929,
+  "accuracy_percent": 99.29,
+  "checkpoint_sha256": "aaa85326d75d57f3ebe964e3cb75cff8e07a213e12fc967bf6f8b2988e3133bd",
+  "dataset_sha256": {
+    "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+    "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+  },
+  "rtl_predictions_sha256": "6f4d6872036b0529e642efc121bbf4d78a3e038dc252950a96509d1f98cb8b70",
+  "dmem_binary_sha256": "4f796a10767c66ff50f4a4600822c29ff1aec9f6597de151590daff893aa423f",
+  "labels_sha256": "f4e081cfaa44ef01bd0055347c948fa0b82eb5c8d4016d2c0349c0bc7ac999cc",
+  "simulation_log": "07_runs\\npu\\mnist_accuracy_final_10000_20261207_084149_be8105\\logs\\xsim.log",
+  "build": "99_build\\mnist_accuracy_bmem_wordarray",
+  "git_head": "0535d28fe3ae4112a7ba4c7170b969bc1324c1b2",
+  "BMG_IP": [
+    "bmem_128",
+    "bmem_163",
+    "bmem_196",
+    "bmem_29280"
+  ],
+  "waveform": false
+}

@@ -1,0 +1,17 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec  8 20:58:04 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/npu_snapshot/xsim_script.tcl
+# xsim {npu_snapshot} -testplusarg IMEM=D:/Data/Local/Desktop/programing/AISSD/project/.git/validation-worktrees/programmable-execution/07_runs/npu/scalar_f51cf2a750/input/imem.hex -testplusarg DMEM=D:/Data/Local/Desktop/programing/AISSD/project/.git/validation-worktrees/programmable-execution/07_runs/npu/scalar_f51cf2a750/input/dmem.hex -testplusarg OUTPUT=D:/Data/Local/Desktop/programing/AISSD/project/.git/validation-worktrees/programmable-execution/07_runs/npu/scalar_f51cf2a750/output/results.hex -testplusarg IMEM_WORDS=71 -testplusarg DMEM_WORDS=1043 -testplusarg DUMP_BASE=268439552 -testplusarg DUMP_WORDS=19 -testplusarg LIMIT=2000000 -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+NPU_EXTERNAL_PASS
+$finish called at time : 3970 ns : File "D:/Data/Local/Desktop/programing/AISSD/project/.git/validation-worktrees/programmable-execution/05_tb/system/tb_npu_top.sv" Line 23
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 20:58:06 2026...

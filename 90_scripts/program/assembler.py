@@ -1,4 +1,4 @@
-"""Small checked application assembler using the verified Phase 1..6 encoders."""
+"""Strict v2 assembler. # and // comments; integer .equ, labels, LI, SETADDR."""
 
 # Resolve shared tooling by repository role when this file is invoked directly.
 import sys as _sys
@@ -6,140 +6,98 @@ from pathlib import Path as _Path
 _repo = next(p for p in _Path(__file__).resolve().parents if (p / '04_rtl').is_dir())
 for _role in ('program', 'simulation', 'scenarios', 'verification', 'analysis', 'fpga'):
     _sys.path.insert(0, str(_repo / '90_scripts' / _role))
-import run_phase1 as p1
-import phase2_vectors as p2
-import phase3_vectors as p3
-import phase4_vectors as p4
-import phase5_vectors as p5
-import phase6_vectors as p6
-from gemm_config import validate_gemm_config
+import re
+from pathlib import Path
 
-CSR = p2.RW
-LAYERS = (
-    (0x80000000,0x80040000,0x80020000,0x800C0000,1,512,784,3,10,1),
-    (0x80020000,0x80058800,0x80000000,0x800C0200,1,128,512,1,7,1),
-    (0x80000000,0x8005C800,0x80020000,0x800C0280,1,10,128,2,7,0),
-)
+CSRS = dict(zip(('SRC0_BASE','SRC1_BASE','DST_BASE','BIAS_BASE','GEMM_DIM','GEMM_CFG','ARG_SRC','ARG_LEN','PERF_COUNT','STATUS'),
+                (0x7c0,0x7c1,0x7c2,0x7c3,0x7c4,0x7c7,0x7e0,0x7e1,0x7f0,0x7f2)))
+RW = set(CSRS.values()) - {0x7f0,0x7f2}
 
-def gpr(*registers):
-    if any(type(r) is not int or not 0 <= r <= 7 for r in registers):
-        raise ValueError("application uses r0..r7 only")
+def reg(s):
+    if not re.fullmatch('[xr][0-7]',s.lower()): raise ValueError('register '+s)
+    return int(s[1:])
 
-class Assembler:
-    def __init__(self, imem_bytes=65536):
-        if imem_bytes <= 0 or imem_bytes % 4:
-            raise ValueError("invalid IMEM capacity")
-        self.imem_bytes = imem_bytes
-        self.words, self.listing, self.labels, self.fixups = [], [], {}, []
+def bounded(n, lo, hi):
+    if not lo <= n <= hi: raise ValueError(f'{n} outside [{lo},{hi}]')
+    return n
 
-    @property
-    def pc(self):
-        return 4 * len(self.words)
-
-    def emit(self, word, text):
-        if self.pc + 4 > self.imem_bytes or not 0 <= word <= 0xffffffff:
-            raise ValueError("instruction/IMEM bounds")
-        self.listing.append(f"{self.pc:08x}: {word:08x}  {text}")
-        self.words.append(word)
-
-    def li(self, rd, value):
-        gpr(rd)
-        if not -(1 << 31) <= value <= 0xffffffff:
-            raise ValueError("LI requires a 32-bit value")
-        upper, lower = p2.li(rd, value)
-        self.emit(upper, f"LUI r{rd},0x{upper >> 12:05x} ; LI 0x{value & p1.MASK:08x}")
-        low = p1.signed(value & 4095, 12)
-        self.emit(lower, f"ADDI r{rd},r{rd},{low}")
-
-    def seti(self, address, value):
-        if address not in CSR.values() or not -4096 <= value <= 4095:
-            raise ValueError("invalid CSR/SETI immediate")
-        self.emit(p2.seti(address,value), f"SETI 0x{address:03x},{value}")
-
-    def setaddr(self, address, value):
-        if address not in CSR.values():
-            raise ValueError("invalid writable CSR")
-        self.li(4,value)
-        self.emit(p2.csrw(address,4), f"CSRW 0x{address:03x},r4 ; SETADDR clobbers r4")
-
-    def addi(self, rd, rs, value):
-        gpr(rd,rs)
-        if not -2048 <= value <= 2047:
-            raise ValueError("ADDI immediate")
-        self.emit(p1.addi(rd,rs,value), f"ADDI r{rd},r{rs},{value}")
-
-    def transfer(self, src, dst, length, store=False):
-        gpr(src,dst,length)
-        self.emit(p3.transfer(src,dst,length,store),
-                  f"{'STORE' if store else 'LOAD'} r{src},r{dst},r{length}")
-
-    def sw(self, value, base, immediate=0):
-        gpr(value,base)
-        if not -2048 <= immediate <= 2047:
-            raise ValueError("SW immediate")
-        self.emit(p4.sw(value,base,immediate),f"SW r{value},{immediate}(r{base})")
-
-    def label(self, name):
-        if name in self.labels:
-            raise ValueError("duplicate label")
-        self.labels[name] = self.pc
-
-    def bne(self, a, b, label):
-        gpr(a,b)
-        self.fixups.append((len(self.words),a,b,label))
-        self.emit(0,f"BNE r{a},r{b},{label}")
-
-    def finish(self):
-        for index,a,b,name in self.fixups:
-            if name not in self.labels:
-                raise ValueError("undefined branch label")
-            offset = self.labels[name] - index * 4
-            if offset % 4 or not -4096 <= offset <= 4094:
-                raise ValueError("branch target/alignment/range")
-            self.words[index] = p1.branch(a,b,offset,ne=True)
-            self.listing[index] = f"{index*4:08x}: {self.words[index]:08x}  BNE r{a},r{b},{name} ; {offset}"
-        return self.words
-
-def build_program(layout, debug_layers=False):
-    # Validate every complete layer before emitting any program words.
-    for config in LAYERS:
-        validate_gemm_config(config)
-    r = layout.regions
-    a = Assembler()
-    loads = []
-    for name,dst in [(f"weight{i}",0x80040000+i*0x20000) for i in range(4)]+[("bias",0x800C0000)]:
-        src, size = r[name].start, r[name].size
-        loads.append(dict(src=src,dst=dst,length=size))
-        a.li(1,src); a.li(2,dst); a.li(3,size); a.transfer(1,2,3)
-    # r1/r3/r6/r7 are live throughout LOOP. r4 alone is SETADDR scratch.
-    for reg,value in [(1,r["input"].start),(3,784),(6,r["prediction"].start),(7,r["input"].end)]:
-        a.li(reg,value)
-    a.seti(CSR["M"],1)
-    a.setaddr(CSR["ARG_SRC"],0x80020000)
-    a.seti(CSR["ARG_LEN"],10)
-    a.label("LOOP")
-    a.li(2,0x80000000)
-    a.transfer(1,2,3)
-    layer_cursor = r["layers"].start if debug_layers else 0
-    for cfg in LAYERS:
-        for i,value in enumerate(cfg):
-            if i == 4:
-                continue
-            if i < 4:
-                a.setaddr(0x7c0+i,value)
+def assemble(source):
+    symbols = dict(CSRS)
+    def val(s):
+        return symbols[s.upper()] if s.upper() in symbols else int(s,0)
+    ops=[]
+    for line in source.splitlines():
+        line=re.split(r'#|//',line)[0].strip()
+        if not line: continue
+        if ':' in line:
+            label,line=line.split(':',1)
+            key=label.strip().upper()
+            if key in symbols: raise ValueError('duplicate '+key)
+            symbols[key]=4*len(ops)
+            line=line.strip()
+            if not line: continue
+        t=[x for x in re.split(r'[\s,()]+',line) if x]
+        m=t[0].upper(); a=t[1:]
+        counts={'.EQU':2,'LI':2,'SETADDR':2,'LUI':2,'ADD':3,'ADDI':3,'AND':3,'ANDI':3,'OR':3,'ORI':3,'SLLI':3,'SRLI':3,'BEQ':3,'BNE':3,'JAL':2,'LW':3,'SW':3,'CSRW':2,'CSRR':2,'SETI':2,'LOAD':3,'STORE':3,'TSTART':0,'TSTOP':0,'END':0}
+        if m!='EXEC' and (m not in counts or len(a)!=counts[m]): raise ValueError('instruction operands '+line)
+        if m=='.EQU':
+            if a[0].upper() in symbols: raise ValueError('duplicate symbol')
+            symbols[a[0].upper()]=val(a[1]); continue
+        if m=='SETADDR':
+            dest=a[0]; t=['LI','x4',a[1]]; m='LI'; a=t[1:]
+        else: dest=None
+        if m=='LI':
+            n=val(a[1]); bounded(n,-2**31,2**32-1)
+            n=((n+2**31)%2**32)-2**31
+            low=((n+2048)&4095)-2048
+            if n==low: ops.append(('ADDI',[a[0],'x0',str(low)]))
             else:
-                a.seti(0x7c0+i,value)
-        a.emit(p5.GEMM,"EXEC GEMM")
-        if debug_layers:
-            # Only dead scratch r2/r4/r5; preserve all four loop-live registers.
-            words = (cfg[5]+3)//4
-            a.li(2,cfg[2]); a.li(4,layer_cursor); a.li(5,words*4)
-            a.transfer(2,4,5,store=True)
-            layer_cursor += words*4
-    a.emit(p6.argmax(5),"EXEC ARGMAX,r5")
-    a.sw(5,6)
-    a.addi(1,1,784); a.addi(6,6,4)
-    a.bne(1,7,"LOOP")
-    a.emit(p1.END,"END")
-    a.finish()
-    return a, loads
+                ops.append(('LUI',[a[0],str(((n-low)>>12)&0xfffff)]))
+                if low: ops.append(('ADDI',[a[0],a[0],str(low)]))
+            if dest: ops.append(('CSRW',[dest,'x4']))
+        else: ops.append((m,a))
+    words=[]
+    for pc,(m,a) in enumerate(ops):
+        pc*=4
+        if m=='LUI': w=(bounded(val(a[1]),0,0xfffff)<<12)|(reg(a[0])<<7)|0x37
+        elif m in ('ADD','AND','OR'):
+            w=reg(a[2])<<20|reg(a[1])<<15|{'ADD':0,'AND':7,'OR':6}[m]<<12|reg(a[0])<<7|0x33
+        elif m in ('ADDI','ANDI','ORI','SLLI','SRLI'):
+            n=bounded(val(a[2]),0,31) if m in ('SLLI','SRLI') else bounded(val(a[2]),-2048,2047)
+            w=(n&4095)<<20|reg(a[1])<<15|{'ADDI':0,'ANDI':7,'ORI':6,'SLLI':1,'SRLI':5}[m]<<12|reg(a[0])<<7|0x13
+        elif m in ('LW','SW'):
+            n=bounded(val(a[1]),-2048,2047)&4095; r=reg(a[0]); base=reg(a[2])
+            w=(n<<20|base<<15|2<<12|r<<7|3) if m=='LW' else ((n>>5)<<25|r<<20|base<<15|2<<12|(n&31)<<7|0x23)
+        elif m in ('BEQ','BNE','JAL'):
+            off=val(a[-1])-pc
+            if off%4 or not 0 <= val(a[-1]) < len(ops)*4: raise ValueError('branch target')
+            if m=='JAL':
+                n=bounded(off,-2**20,2**20-1)&0x1fffff
+                w=(n>>20)<<31|((n>>1)&1023)<<21|((n>>11)&1)<<20|((n>>12)&255)<<12|reg(a[0])<<7|0x6f
+            else:
+                n=bounded(off,-4096,4095)&8191
+                w=(n>>12)<<31|((n>>5)&63)<<25|reg(a[1])<<20|reg(a[0])<<15|(m=='BNE')<<12|((n>>1)&15)<<8|((n>>11)&1)<<7|0x63
+        elif m in ('CSRW','CSRR','SETI'):
+            c=val(a[1] if m=='CSRR' else a[0])
+            if c not in CSRS.values() or (m!='CSRR' and c not in RW): raise ValueError('CSR access')
+            if m=='SETI': w=(bounded(val(a[1]),-4096,4095)&8191)<<19|c<<7|0xb
+            elif m=='CSRW': w=c<<20|reg(a[1])<<15|1<<12|0x73
+            else: w=c<<20|2<<12|reg(a[0])<<7|0x73
+        elif m in ('LOAD','STORE'): w=reg(a[1])<<20|reg(a[0])<<15|(m=='STORE')<<12|reg(a[2])<<7|0x2b
+        elif m=='EXEC':
+            if a[0].upper()=='GEMM' and len(a)==1: w=0x202b
+            elif a[0].upper()=='ARGMAX' and len(a)==2: w=0x0200202b|reg(a[1])<<7
+            else: raise ValueError('EXEC operands')
+        elif m in ('TSTART','TSTOP','END'): w={'TSTART':0x302b,'TSTOP':0x0200302b,'END':0x0400302b}[m]
+        else: raise ValueError('unsupported '+m)
+        words.append(w)
+    if len(words)>16384: raise ValueError('IMEM capacity')
+    return words
+
+def write_hex(path,words):
+    Path(path).write_text(''.join(f'{int(w)&0xffffffff:08x}\n' for w in words),encoding='ascii')
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser(); p.add_argument('source'); p.add_argument('output'); a=p.parse_args()
+    write_hex(a.output,assemble(Path(a.source).read_text()))

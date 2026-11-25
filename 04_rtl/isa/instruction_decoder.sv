@@ -1,139 +1,56 @@
-// Scalar, CSR/Timer and block instructions. Encoding errors precede operand errors.
 module instruction_decoder (
-    input logic [31:0] instruction,
-    output npu_isa_pkg::scalar_op_t operation,
-    output logic [4:0] rd, rs1, rs2,
-    output logic [31:0] immediate,
-    output logic [11:0] csr_address,
-    output logic writes_rd,
-    output logic [7:0] error_code
+    input logic [31:0] instr,
+    output npu_isa_pkg::control_t c,
+    output logic [31:0] imm,
+    output logic [11:0] csr_addr
 );
-    import npu_isa_pkg::*;
-    logic uses_rd, uses_rs1, uses_rs2; // LOAD/STORE use RD as read-only rs3.
-    always_comb begin
-        operation = OP_INVALID;
-        rd = instruction[11:7];
-        rs1 = instruction[19:15];
-        rs2 = instruction[24:20];
-        immediate = 32'd0;
-        csr_address = instruction[31:20];
-        writes_rd = 1'b0;
-        uses_rd = 1'b0;
-        uses_rs1 = 1'b0;
-        uses_rs2 = 1'b0;
-        error_code = ERR_OK;
-        case (instruction[6:0])
-            OPC_LUI: begin
-                operation = OP_LUI;
-                immediate = {instruction[31:12], 12'd0};
-                uses_rd = 1'b1;
-                writes_rd = 1'b1;
-            end
-            OPC_ADDI: begin
-                if (instruction[14:12] != 3'b000)
-                    error_code = ERR_ILLEGAL_ENCODING;
-                operation = OP_ADDI;
-                immediate = {{20{instruction[31]}}, instruction[31:20]};
-                uses_rd = 1'b1;
-                uses_rs1 = 1'b1;
-                writes_rd = 1'b1;
-            end
-            OPC_LW: begin
-                operation = OP_LW;
-                if (instruction[14:12] != 3'b010)
-                    error_code = ERR_ILLEGAL_ENCODING;
-                immediate = {{20{instruction[31]}}, instruction[31:20]};
-                uses_rd = 1'b1;
-                uses_rs1 = 1'b1;
-                writes_rd = 1'b1;
-            end
-            OPC_SW: begin
-                operation = OP_SW;
-                if (instruction[14:12] != 3'b010)
-                    error_code = ERR_ILLEGAL_ENCODING;
-                immediate = {{20{instruction[31]}}, instruction[31:25], instruction[11:7]};
-                uses_rs1 = 1'b1;
-                uses_rs2 = 1'b1;
-            end
-            OPC_ADD: begin
-                if ((instruction[14:12] != 3'b000) ||
-                    (instruction[31:25] != 7'd0))
-                    error_code = ERR_ILLEGAL_ENCODING;
-                operation = OP_ADD;
-                uses_rd = 1'b1;
-                uses_rs1 = 1'b1;
-                uses_rs2 = 1'b1;
-                writes_rd = 1'b1;
-            end
-            OPC_BRANCH: begin
-                case (instruction[14:12])
-                    3'b000: operation = OP_BEQ;
-                    3'b001: operation = OP_BNE;
-                    default: error_code = ERR_ILLEGAL_ENCODING;
-                endcase
-                immediate = {{19{instruction[31]}}, instruction[31],
-                    instruction[7], instruction[30:25], instruction[11:8], 1'b0};
-                uses_rs1 = 1'b1;
-                uses_rs2 = 1'b1;
-            end
-            OPC_JAL: begin
-                operation = OP_JAL;
-                immediate = {{11{instruction[31]}}, instruction[31],
-                    instruction[19:12], instruction[20], instruction[30:21], 1'b0};
-                uses_rd = 1'b1;
-                writes_rd = 1'b1;
-            end
-            OPC_SETI: begin
-                operation = OP_SETI;
-                csr_address = instruction[18:7];
-                immediate = {{19{instruction[31]}}, instruction[31:19]};
-            end
-            OPC_CSR: begin
-                case (instruction[14:12])
-                    3'b001: begin
-                        operation = OP_CSRW;
-                        uses_rs1 = 1'b1;
-                        if (instruction[11:7] != 5'd0)
-                            error_code = ERR_ILLEGAL_ENCODING;
-                    end
-                    3'b010: begin
-                        operation = OP_CSRR;
-                        uses_rd = 1'b1;
-                        writes_rd = 1'b1;
-                        if (instruction[19:15] != 5'd0)
-                            error_code = ERR_ILLEGAL_ENCODING;
-                    end
-                    default: error_code = ERR_ILLEGAL_ENCODING;
-                endcase
-            end
-            OPC_NPU: begin
-                if ((instruction[14:12]==3'b000 || instruction[14:12]==3'b001) &&
-                    instruction[31:25]==7'd0) begin
-                    operation=(instruction[14:12]==3'b000)?OP_LOAD:OP_STORE;
-                    uses_rd=1'b1;uses_rs1=1'b1;uses_rs2=1'b1;
-                end else if (instruction == INSN_END)
-                    operation = OP_END;
-                else if (instruction == INSN_GEMM)
-                    operation = OP_GEMM;
-                else if (instruction[14:12]==3'b010 && instruction[31:25]==7'd1) begin
-                    operation=OP_ARGMAX;uses_rd=1'b1;writes_rd=1'b1;
-                    if(instruction[19:15]!=0 || instruction[24:20]!=0)
-                        error_code=ERR_ILLEGAL_ENCODING;
-                end
-                else if (instruction == INSN_TSTART)
-                    operation = OP_TSTART;
-                else if (instruction == INSN_TSTOP)
-                    operation = OP_TSTOP;
-                else
-                    error_code = ERR_ILLEGAL_ENCODING;
-            end
-            default: error_code = ERR_INVALID_OPCODE;
+import npu_isa_pkg::*;
+always_comb begin
+    c='0; c.alu_op=A_ADD; imm={{20{instr[31]}},instr[31:20]}; csr_addr=instr[31:20];
+    case(instr[6:0])
+        7'h37: begin c.alu_op=A_LUI; c.alu_src_b=1; c.reg_write=1; imm={instr[31:12],12'b0}; end
+        7'h33: begin
+            c.reg_write=1;
+            case(instr[14:12])
+                7: c.alu_op=A_AND;
+                6: c.alu_op=A_OR;
+                default: c.alu_op=A_ADD;
+            endcase
+        end
+        7'h13: begin
+            c.reg_write=1; c.alu_src_b=1;
+            case(instr[14:12])
+                7:c.alu_op=A_AND; 6:c.alu_op=A_OR; 1:c.alu_op=A_SLL; 5:c.alu_op=A_SRL;
+                default:c.alu_op=A_ADD;
+            endcase
+        end
+        7'h63: begin
+            c.branch_op=(instr[14:12]==0)?B_EQ:B_NE;
+            imm={{19{instr[31]}},instr[31],instr[7],instr[30:25],instr[11:8],1'b0};
+        end
+        7'h6f: begin
+            c.branch_op=B_JAL; c.reg_write=1; c.wb_sel=1;
+            imm={{11{instr[31]}},instr[31],instr[19:12],instr[20],instr[30:21],1'b0};
+        end
+        7'h03: begin c.mem_op=M_LW; c.alu_src_b=1; c.reg_write=1; c.wb_sel=3; end
+        7'h23: begin c.mem_op=M_SW; c.alu_src_b=1; imm={{20{instr[31]}},instr[31:25],instr[11:7]}; end
+        7'h73: begin
+            if(instr[14:12]==1) c.csr_op=C_WRITE;
+            else begin c.csr_op=C_READ; c.reg_write=1; c.wb_sel=2; end
+        end
+        7'h0b: begin c.csr_op=C_SET; csr_addr=instr[18:7]; imm={{19{instr[31]}},instr[31:19]}; end
+        7'h2b: case(instr[14:12])
+            0:c.npu_op=N_LOAD;
+            1:c.npu_op=N_STORE;
+            2:if(instr[31:25]==0) c.npu_op=N_GEMM;
+              else begin c.npu_op=N_ARG; c.reg_write=1; c.wb_sel=3; end
+            3:case(instr[31:25])
+                0:c.sys_op=S_START; 1:c.sys_op=S_STOP; 2:c.sys_op=S_END;
+                default:begin end
+            endcase
+            default:begin end
         endcase
-        // U/J/immediate bit positions are not register references.
-        if (error_code == ERR_OK &&
-            ((uses_rd && (rd >= 5'd8)) ||
-             (uses_rs1 && (rs1 >= 5'd8)) ||
-             (uses_rs2 && (rs2 >= 5'd8))))
-            error_code = ERR_INVALID_GPR;
-    end
+        default:begin end
+    endcase
+end
 endmodule
