@@ -51,13 +51,19 @@
 - 아래 프로그램은 Golden 검증 STORE 3개와 명령별 timer 기록 포함. 순수 추론 latency로 오인 금지.
 | 스케줄 | Start→END | engine 합 (ARGMAX 포함) | 비엔진 (scalar/CSR/timer/IC) | 검증 STORE | 순수 엔진 합 (검증 STORE 제외) |
 |---|---:|---:|---:|---:|---:|
-| layerwise | 148593 | 147154 | 1439 | 169 | 146985 |
-| resident | 148013 | 147134 | 879 | 169 | 146965 |
+| layerwise 검증/계측 | 148593 | 147154 | 1439 | 169 | 146985 |
+| resident 검증/계측 | 148013 | 147134 | 879 | 169 | 146965 |
+| layerwise 순수 추론 | 147676 | 146985 | 691 | 0 | 146985 |
+| resident 순수 추론 | 147406 | 146965 | 441 | 0 | 146965 |
 - 위 순수 엔진 합에는 모델 LOAD 포함; resident warm input+GEMM+ARGMAX 엔진 합=198+29461+13=29672 cycle.
-- 실제 원본 프로그램의 추가 STORE/타이머 명령이 없는 latency는 별도 미측정. 단순 엔진 합에서 원본 프로그램 end-to-end를 단정하지 않음.
+- 순수 추론 프로그램은 validation STORE/TSTART/TSTOP/CSRR/timer SW 제거, ARGMAX SW만 수행. 별도 실제 실행/ARGMAX 비교 통과.
+- 순수 cold E2E: layerwise147676 cycle=1.47676 ms (engine146985+control691), resident147406=1.47406 ms (engine146965+control441). 검증/계측 추가 overhead 각각917/607 cycle.
+- resident 모델 적재 이후 관측 구간: input LOAD 수락→ARGMAX 마지막 비교29915 cycle, →END29928 cycle. 별도 warm reset 실행이 아닌 실제 cold 프로그램 내 segment.
 - layer-wise는 동일 총 파라미터 bytes를 15 DMA로 전송, resident는 5 DMA. 같은 1장 cold 실행에서 명령 overhead 차이 20 engine cycle.
 
 ## 파형 / 원시 수치
 
 - `07_runs/npu/final_layerwise_20261203_074932_230104`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `a5539437b0ba87918e8bf62513b3106f4407012e`.
 - `07_runs/npu/final_resident_20261203_075031_dccd5f`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `a5539437b0ba87918e8bf62513b3106f4407012e`.
+- `07_runs/npu/final_layerwise_inference_20261203_075220_c38a9c`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `a5539437b0ba87918e8bf62513b3106f4407012e`.
+- `07_runs/npu/final_resident_inference_20261203_075442_624e23`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `a5539437b0ba87918e8bf62513b3106f4407012e`.

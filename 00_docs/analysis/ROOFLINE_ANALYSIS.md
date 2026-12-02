@@ -7,8 +7,8 @@
 |---|---:|---:|---:|---:|---|
 | Internal operand read | (25088+4096+96)×20=585600 | 2 GB/s | 1.6 | 936448/585600=1.5991257 | padding 외 거의 peak 공급 |
 | Internal 전체 SRAM | 586904 (bias/output 포함) | bank별 분리 | 단일 aggregate BW 부적절 | 1.5955724 | bias/write는 독립 bank/path, operand BW와 별개 |
-| External cold resident | 469132 model+784 image+4 index=469920 | 0.4 GB/s | 8 | 1.992952 | cold load 지배 |
-| External cold layerwise | 같은 469920 | 0.4 GB/s | 8 | 1.992952 | byte 동일, DMA command overhead 증가 |
+| External cold resident | 469132 model+784 image+4 index=469920 | 0.4 GB/s | 8 | 1.992782 | cold load 지배 |
+| External cold layerwise | 같은 469920 | 0.4 GB/s | 8 | 1.992782 | byte 동일, DMA command overhead 증가 |
 | External warm resident | 784 image+4 index=788 | 0.4 GB/s | 8 | 1188.385787 | compute 지배 가능; 실제는 순차 합산 |
 
 - External index SW는 Tester/외부 DMEM interface transaction; core ARGMAX는 4b result 출력만.
