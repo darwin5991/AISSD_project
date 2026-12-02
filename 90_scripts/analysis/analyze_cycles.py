@@ -36,7 +36,8 @@ def analyze(run):
         assert np.array_equal(c[bias],np.r_[c[firstreads[0]]+1,c[lastreads[:-1]]+5])
         overlap=int(np.sum(section&(d['bias_load']==1)&(d['psum_valid']==1)))
         assert overlap==0 and prep+len(reads)+gaps+tail==cycles
-        timer=next(t['cycles'] for t in measurements if t['name']==f'fc{j+1}_gemm');assert timer==cycles
+        if measurements:
+            timer=next(t['cycles'] for t in measurements if t['name']==f'fc{j+1}_gemm');assert timer==cycles
         item=dict(layer=f'fc{j+1}',k=k,n=n,q=q,g=g,start=int(c[s]),end=int(c[e]),done_observed=int(c[done]),
             first_read=int(c[reads[0]]),last_read=int(c[reads[-1]]),cycles=cycles,useful_macs=k*n,issued_macs=g*q*16,
             useful_ideal_cycles=(k*n+15)//16,padded_issue_cycles=g*q,prep=prep,read_issue=len(reads),group_gaps=gaps,tail=tail,residual=cycles-prep-len(reads)-gaps-tail,
@@ -49,17 +50,18 @@ def analyze(run):
     for j,s in enumerate(np.flatnonzero(d['dma_start']==1)):
         done=np.flatnonzero((d['dma_done']==1)&(c>c[s]))[0];e=done-1;words=int(d['dma_len'][s]//4);cycles=int(c[e]-c[s]);direction=int(d['dma_store'][s])
         window=(c>c[s])&(c<=c[e]);requests=window&(d['dmem_en']==1)&(d['dmem_we']==direction)
-        assert int(np.sum(requests))==words and cycles==words+2 and cycles==dma_timers[j]['cycles']
-        dmas.append(dict(name=dma_timers[j]['name'],start=int(c[s]),end=int(c[e]),store=direction,bytes=words*4,words=words,cycles=cycles,
+        assert int(np.sum(requests))==words and cycles==words+2
+        if dma_timers:assert cycles==dma_timers[j]['cycles']
+        dmas.append(dict(name=dma_timers[j]['name'] if dma_timers else f'dma_{j}',start=int(c[s]),end=int(c[e]),store=direction,bytes=words*4,words=words,cycles=cycles,
             min_cycles=words,overhead=cycles-words,effective_MBps=words*4/(cycles*10)*1000,src=int(d['dma_src'][s]),dst=int(d['dma_dst'][s])))
     a=np.flatnonzero(d['arg_start']==1)[0];end=np.flatnonzero((d['arg_done']==1)&(c>c[a]))[0]-1
     aw=(c>c[a])&(c<=c[end]);arg=dict(start=int(c[a]),end=int(c[end]),cycles=int(c[end]-c[a]),reads=int(np.sum(aw&(d['arg_read']==1))),compares=int(np.sum(aw&(d['arg_compare']==1))))
     assert arg['cycles']==13 and arg['reads']==3 and arg['compares']==10
     # E2E definitions are edge differences, with non-overlapping engine activity.
     start=int(c[np.flatnonzero(d['start']==1)[0]]);finish=int(c[np.flatnonzero(d['done']==1)[0]]-1)
-    engine=sum(t['cycles'] for t in measurements)+arg['cycles'];validation=sum(t['cycles'] for t in measurements if 'validation_store' in t['name'])
-    first_dma=dmas[0]['start'];inference_end=arg['end'];interval_engine=sum(t['cycles'] for t in measurements)+arg['cycles']
-    report=dict(run=str(run.relative_to(ROOT)),schedule=m['schedule'],source_commit=m['git_head'],events_sha256=sha(run/'logs/events.csv'),
+    engine=sum(t['cycles'] for t in dmas+gemm)+arg['cycles'];validation=sum(t['cycles'] for t in measurements if 'validation_store' in t['name'])
+    first_dma=dmas[0]['start'];inference_end=arg['end'];interval_engine=engine
+    report=dict(run=run.relative_to(ROOT).as_posix(),schedule=m['schedule'],production=m.get('production',False),source_commit=m['git_head'],events_sha256=sha(run/'logs/events.csv'),
         gemm=gemm,dma=dmas,argmax=arg,program=dict(start=start,end=finish,total_cycles=finish-start,
         engine_cycles=engine,nonengine_cycles=finish-start-engine,validation_store_cycles=validation,
         validation_store_bytes=sum(t['bytes'] for t in measurements if 'validation_store' in t['name']),

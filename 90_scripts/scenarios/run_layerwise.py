@@ -24,9 +24,9 @@ DOC=ROOT/'07_runs/report'
 def save(p,v):
     Path(p).write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
-def prepare(mode):
+def prepare(mode,production=False):
     # Deliberately fixed one sample; this entry point cannot launch dataset accuracy.
-    s=Scenario('final_'+mode,[0],['fc1','fc2','fc3','argmax']).validate()
+    s=Scenario('final_'+mode+('_inference' if production else ''),[0],['argmax'] if production else ['fc1','fc2','fc3','argmax']).validate()
     run=ROOT/'07_runs/npu'/f'{s.name}_{datetime.now():%Y%m%d_%H%M%S}_{uuid.uuid4().hex[:6]}'
     for sub in ('input','output','logs','extracted'):(run/sub).mkdir(parents=True)
     data,hashes=load(s);ref=reference(s,data);words,m=build(s,data)
@@ -60,6 +60,7 @@ def prepare(mode):
     save(run/'extracted/files.json',files)
     timer_base=0x10000000+words.nbytes;timers=[];lines=[f'LI x6,{m["regions"]["results"]["base"]}']
     def timed(cmd,name,byte_count=0):
+        if production:return [cmd]
         slot=len(timers);timers.append(dict(name=name,bytes=byte_count,address=timer_base+4*slot))
         return ['TSTART',cmd,'TSTOP','CSRR x4,PERF_COUNT',f'LI x1,{timer_base+4*slot}','SW x4,0(x1)']
     def loads(layer=None):
@@ -84,14 +85,15 @@ def prepare(mode):
         code=ASSEMBLY_OPS[o['op']](o,em)
         if o['op']=='gemm':
             lines+=code[:-1]+timed(code[-1],o['id']+'_gemm')
-            f=m['fields'][o['id']]
-            lines += [f'LI x1,{BANKS[o["dst"]]}',f'ADDI x2,x6,{f["offset"]}',f'LI x3,{f["bytes"]}']
-            lines += timed('STORE x1,x2,x3',o['id']+'_validation_store',f['bytes'])
+            if not production:
+                f=m['fields'][o['id']]
+                lines += [f'LI x1,{BANKS[o["dst"]]}',f'ADDI x2,x6,{f["offset"]}',f'LI x3,{f["bytes"]}']
+                lines += timed('STORE x1,x2,x3',o['id']+'_validation_store',f['bytes'])
         else:lines+=code+[f'SW x1,{m["fields"][o["id"]]["offset"]}(x6)']
     source='\n'.join(['# Final project: sample ID 0, '+mode+' schedule']+lines+['END'])+'\n'
     program=assemble(source);words=np.concatenate([words,np.full(len(timers),0xa5a5a5a5,dtype='<u4')])
     (run/'input/program.asm').write_text(source);write_hex(run/'input/imem.hex',program);write_hex(run/'input/dmem.hex',words)
-    m.update(hashes,scenario=json.loads((run/'scenario.json').read_text()),schedule=mode,timers=timers,
+    m.update(hashes,scenario=json.loads((run/'scenario.json').read_text()),schedule=mode,timers=timers,production=production,
         initial_words=len(words),imem_words=len(program),git_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
     m['files_sha256']={str(p.relative_to(run)).replace('\\','/'):sha(p) for p in [run/'reference.npz',run/'quantized.npz',run/'input/program.asm',run/'input/imem.hex',run/'input/dmem.hex',run/'input/golden.hex',run/'scenario.json']}
     save(run/'manifest.json',m);print('GENERATED',run,flush=True);return run
@@ -118,7 +120,7 @@ def run_sim(run,b,wave=True,golden=True):
     save(run/'logs/simulator_sources.json',dict(build=str(b),sources=hashes))
     values=dict(IMEM=(run/'input/imem.hex').as_posix(),DMEM=(run/'input/dmem.hex').as_posix(),OUTPUT=(run/'output/results.hex').as_posix(),
         IMEM_WORDS=m['imem_words'],DMEM_WORDS=m['initial_words'],DUMP_BASE=m['dump']['base'],DUMP_WORDS=m['dump']['words']+len(m['timers']),LIMIT=300000)
-    if golden:values['GOLDEN']=(run/'input/golden.hex').as_posix()
+    if golden and not m.get('production'):values['GOLDEN']=(run/'input/golden.hex').as_posix()
     if wave:values['TRACE']=(run/'logs/events.csv').as_posix()
     script=['log_wave -r /tb_npu_top/dut/*',
         'add_wave /tb_npu_top/dut/u_core/*',
@@ -145,12 +147,12 @@ def run_sim(run,b,wave=True,golden=True):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','verify','simulate','compile']);p.add_argument('--mode',choices=['resident','layerwise'],default='layerwise')
-    p.add_argument('--run');p.add_argument('--build');p.add_argument('--memory',choices=['inferred','bmem'],default='inferred');p.add_argument('--ip');p.add_argument('--no-wave',action='store_true');p.add_argument('--no-tb-golden',action='store_true')
+    p.add_argument('--run');p.add_argument('--build');p.add_argument('--memory',choices=['inferred','bmem'],default='inferred');p.add_argument('--ip');p.add_argument('--no-wave',action='store_true');p.add_argument('--no-tb-golden',action='store_true');p.add_argument('--production',action='store_true',help='no validation STORE or timer instrumentation; ARGMAX-only output')
     a=p.parse_args()
-    if a.action=='prepare':prepare(a.mode)
+    if a.action=='prepare':prepare(a.mode,a.production)
     elif a.action=='compile':print(compile_final(a.memory,a.ip),flush=True)
     else:
-        r=prepare(a.mode) if a.action=='verify' else Path(a.run)
+        r=prepare(a.mode,a.production) if a.action=='verify' else Path(a.run)
         b=Path(a.build) if a.build else compile_final(a.memory,a.ip)
         run_sim(r,b,not a.no_wave,not a.no_tb_golden)
 if __name__=='__main__':main()
