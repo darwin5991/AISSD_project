@@ -24,6 +24,12 @@ DOC=ROOT/'07_runs/report'
 def save(p,v):
     Path(p).write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
+def wave_objects():
+    # Explicit interface/control signals only; no SRAM/GPR/CSR array logging.
+    top='clk rst_n start done owner dmem_en dmem_we dmem_addr dmem_wdata dmem_rdata dma_start dma_store dma_src dma_dst dma_len dma_active dma_done gemm_start gemm_active gemm_done src0 src1 dst bias dim cfg arg_start arg_src arg_len arg_done arg_result de dw da dd'
+    core='read_en bias_en mac_input_valid psum_valid bias_load result_load out_we in_addr out_addr weight_addr bias_addr buf_sel in_word out_word bias_word ae aa ab'
+    return ['/tb_npu_top/dut/'+n for n in top.split()]+['/tb_npu_top/dut/u_core/'+n for n in core.split()]+['/tb_npu_top/dut/u_core/u_dma/'+n for n in ('issue','read_valid','write_valid')]+['/tb_npu_top/dut/u_core/u_arg/compare']
+
 def prepare(mode,production=False):
     # Deliberately fixed one sample; this entry point cannot launch dataset accuracy.
     s=Scenario('final_'+mode+('_inference' if production else ''),[0],['argmax'] if production else ['fc1','fc2','fc3','argmax']).validate()
@@ -122,11 +128,12 @@ def run_sim(run,b,wave=True,golden=True):
         IMEM_WORDS=m['imem_words'],DMEM_WORDS=m['initial_words'],DUMP_BASE=m['dump']['base'],DUMP_WORDS=m['dump']['words']+len(m['timers']),LIMIT=300000)
     if golden and not m.get('production'):values['GOLDEN']=(run/'input/golden.hex').as_posix()
     if wave:values['TRACE']=(run/'logs/events.csv').as_posix()
-    script=['log_wave -r /tb_npu_top/dut/*',
-        'add_wave /tb_npu_top/dut/u_core/*',
+    objects=' '.join(wave_objects())
+    script=['log_wave '+objects,
+        'add_wave '+objects,
         f'save_wave_config {(run/"logs/wave.wcfg").as_posix()}',
         f'open_vcd {(run/"logs/wave.vcd").as_posix()}',
-        'log_vcd /tb_npu_top/dut/u_core/*','run all','close_vcd','quit'] if wave else ['run all','quit']
+        'log_vcd '+objects,'run all','close_vcd','quit'] if wave else ['run all','quit']
     (run/'logs/run.tcl').write_text('\n'.join(script)+'\n')
     args=[BIN/'xsim.bat','npu_snapshot','-tclbatch',(run/'logs/run.tcl').as_posix(),'-onerror','quit']
     if wave:args+=['-wdb',(run/'logs/wave.wdb').as_posix()]
