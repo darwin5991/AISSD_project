@@ -59,5 +59,5 @@
 
 ## 파형 / 원시 수치
 
-- `07_runs\npu\final_layerwise_20261203_073749_d8695b`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `9dc87377473a96b4614e68e38dd759f17e99e4ae`.
-- `07_runs\npu\final_resident_20261203_073825_40d03a`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `9dc87377473a96b4614e68e38dd759f17e99e4ae`.
+- `07_runs/npu/final_layerwise_20261203_074932_230104`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `a5539437b0ba87918e8bf62513b3106f4407012e`.
+- `07_runs/npu/final_resident_20261203_075031_dccd5f`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `a5539437b0ba87918e8bf62513b3106f4407012e`.

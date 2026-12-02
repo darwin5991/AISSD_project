@@ -1,0 +1,17 @@
+{
+  "baseline": "07_runs/npu/mnist_1_fc1_fc2_fc3_argmax_20261203_072918_3f3d78",
+  "inferred_layerwise": "07_runs/npu/final_layerwise_20261203_073749_d8695b",
+  "inferred_resident": "07_runs/npu/final_resident_20261203_073825_40d03a",
+  "inferred_production_layerwise": "07_runs/npu/final_layerwise_inference_20261203_074501_bc879b",
+  "inferred_production_resident": "07_runs/npu/final_resident_inference_20261203_074511_eb95ad",
+  "bmem_layerwise": "07_runs/npu/final_layerwise_20261203_074932_230104",
+  "bmem_resident": "07_runs/npu/final_resident_20261203_075031_dccd5f",
+  "bmem_production_layerwise": "07_runs/npu/final_layerwise_inference_20261203_075220_c38a9c",
+  "bmem_production_resident": "07_runs/npu/final_resident_inference_20261203_075442_624e23",
+  "inferred_fpga": "99_build/final_project/inferred_m5",
+  "bmem_fpga": "99_build/final_project/bmem_m6",
+  "bmem_ip": "99_build/final_project/bmem_ip_v2",
+  "bmem_sim": "99_build/final_project/sim_bmem_dfab80bc",
+  "memory_contract": "99_build/final_project/memory_contract_31d9c7fc",
+  "bmem_smoke": ["scalar_f3c0d2381e", "dma_cfa99c602d", "gemm_cab4fb4fe7", "argmax_02b9d05116", "chain_6f1bdc772e"]
+}
