@@ -11,17 +11,9 @@ from pathlib import Path
 from model_loader import ROOT
 BIN=Path('D:/AMDDesignTools/2025.2/Vivado/bin')
 def sources(full=True):
-    files=[ROOT/'04_rtl/isa/npu_isa_pkg.sv']
-    files+=sorted(p for p in (ROOT/'04_rtl/isa').glob('*.sv') if p.name!='npu_isa_pkg.sv')
-    if full=='dma':
-        files += [ROOT/'04_rtl/controller/dma_controller.sv']
-        files += [ROOT/'04_rtl/memory'/n for n in ('single_port_bram.sv','npu_memory_wrapper.sv','dmem_port_mux.sv')]
-        files += [ROOT/'05_tb/system/dma_harness.sv']
-    elif full:
-        for folder in ('common','mac_array','accumulator_postprocess'): files+=sorted((ROOT/'04_rtl'/folder).glob('*.sv'))
-        files += [ROOT/'04_rtl/controller'/n for n in ('unpack_int8x4.sv','argmax_unit.sv','argmax_tracker.sv','argmax_update.sv','byte_select4.sv','signed_compare8.sv','dma_controller.sv','gemm_controller.sv','argmax_engine.sv')]
-        files += [ROOT/'04_rtl/memory'/n for n in ('single_port_bram.sv','npu_memory_wrapper.sv','dmem_port_mux.sv')]
-        files += [ROOT/'05_tb/system/npu_top.sv']
+    if full is not True:
+        raise ValueError('Integrated accelerator uses the complete system testbench')
+    files = [ROOT/p for p in ['05_tb/common/isa/npu_isa_pkg.sv', '05_tb/common/isa/csr_file.sv', '05_tb/common/isa/instruction_controller.sv', '05_tb/common/isa/instruction_decoder.sv', '05_tb/common/isa/perf_timer.sv', '05_tb/common/isa/register_file.sv', '05_tb/common/isa/scalar_alu.sv', '04_rtl/accelerator_top.sv', '04_rtl/accumulator_postprocess/accumulator32.sv', '04_rtl/accumulator_postprocess/accumulator_lane.sv', '04_rtl/accumulator_postprocess/accumulator_postprocess.sv', '04_rtl/accumulator_postprocess/accumulator_update.sv', '04_rtl/accumulator_postprocess/arithmetic_rshift32.sv', '04_rtl/accumulator_postprocess/bias_align.sv', '04_rtl/accumulator_postprocess/pack_int8x4.sv', '04_rtl/accumulator_postprocess/postprocess_lane.sv', '04_rtl/accumulator_postprocess/relu32.sv', '04_rtl/accumulator_postprocess/saturate32_to8.sv', '04_rtl/accumulator_postprocess/sign_extend8_to32.sv', '04_rtl/accumulator_postprocess/signed_shifter32.sv', '04_rtl/common/delay_line.sv', '04_rtl/common/register_en.sv', '04_rtl/common/signed_adder32.sv', '04_rtl/controller/argmax_engine.sv', '04_rtl/controller/argmax_tracker.sv', '04_rtl/controller/argmax_unit.sv', '04_rtl/controller/argmax_update.sv', '04_rtl/controller/byte_select4.sv', '04_rtl/controller/dma_controller.sv', '04_rtl/controller/gemm_controller.sv', '04_rtl/controller/signed_compare8.sv', '04_rtl/controller/unpack_int8x4.sv', '04_rtl/mac_array/adder_tree4.sv', '04_rtl/mac_array/dot_product4.sv', '04_rtl/mac_array/mac_array.sv', '04_rtl/mac_array/signed_multiplier8.sv', '04_rtl/memory/npu_memory_wrapper.sv', '04_rtl/memory/single_port_bram.sv', '05_tb/common/dmem_port_mux.sv', '05_tb/system/npu_tester.sv', '05_tb/system/npu_top.sv']]
     return files
 def environment(build):
     env=os.environ.copy(); env['XILINX_LOCAL_USER_DATA']='no'
@@ -48,7 +40,6 @@ def command(args,build,log,timeout=600):
 def compile_sim(build,full=True):
     build=Path(build).resolve();build.mkdir(parents=True,exist_ok=False)
     files=sources(full)+[ROOT/p for p in ('05_tb/common/external_imem.sv','05_tb/common/external_dmem.sv','05_tb/system/tb_npu_top.sv')]
-    if not full:files+=[ROOT/'05_tb/system/scalar_harness.sv']
     args=[BIN/'xvlog.bat','--sv']+([] if full else ['-d','SCALAR_ONLY'])+[p.as_posix() for p in files]
     command(args,build,'compile.log')
     command([BIN/'xelab.bat','tb_npu_top','-s','npu_snapshot','--timescale','1ns/1ps'],build,'elaborate.log')
