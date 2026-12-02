@@ -102,9 +102,11 @@ def write_docs(reports):
         '| 스케줄 | Start→END | engine 합 (ARGMAX 포함) | 비엔진 (scalar/CSR/timer/IC) | 검증 STORE | 순수 엔진 합 (검증 STORE 제외) |',
         '|---|---:|---:|---:|---:|---:|']
     for r in reports:
-        p=r['program'];md.append(f'| {r["schedule"]} | {p["total_cycles"]} | {p["engine_cycles"]} | {p["nonengine_cycles"]} | {p["validation_store_cycles"]} | {p["engine_cycles"]-p["validation_store_cycles"]} |')
+        p=r['program'];label=r['schedule']+(' 순수 추론' if r.get('production') else ' 검증/계측');md.append(f'| {label} | {p["total_cycles"]} | {p["engine_cycles"]} | {p["nonengine_cycles"]} | {p["validation_store_cycles"]} | {p["engine_cycles"]-p["validation_store_cycles"]} |')
     md += ['- 위 순수 엔진 합에는 모델 LOAD 포함; resident warm input+GEMM+ARGMAX 엔진 합=198+29461+13=29672 cycle.',
-        '- 실제 원본 프로그램의 추가 STORE/타이머 명령이 없는 latency는 별도 미측정. 단순 엔진 합에서 원본 프로그램 end-to-end를 단정하지 않음.',
+        '- 순수 추론 프로그램은 validation STORE/TSTART/TSTOP/CSRR/timer SW 제거, ARGMAX SW만 수행. 별도 실제 실행/ARGMAX 비교 통과.',
+        '- 순수 cold E2E: layerwise147676 cycle=1.47676 ms (engine146985+control691), resident147406=1.47406 ms (engine146965+control441). 검증/계측 추가 overhead 각각917/607 cycle.',
+        '- resident 모델 적재 이후 관측 구간: input LOAD 수락→ARGMAX 마지막 비교29915 cycle, →END29928 cycle. 별도 warm reset 실행이 아닌 실제 cold 프로그램 내 segment.',
         '- layer-wise는 동일 총 파라미터 bytes를 15 DMA로 전송, resident는 5 DMA. 같은 1장 cold 실행에서 명령 overhead 차이 20 engine cycle.',
         '\n## 파형 / 원시 수치\n']
     for r in reports:md.append(f'- `{r["run"]}`: logs/events.csv, logs/wave.wdb, wave.wcfg, wave.vcd, cycle_analysis.json, gemm_analysis.csv, dma_analysis.csv; source `{r["source_commit"]}`.')
