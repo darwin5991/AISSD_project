@@ -11,11 +11,17 @@ npu_top dut(.*);
 `endif
 external_imem imem(.clk(clk),.en(imem_en),.addr(imem_addr),.rdata(imem_rdata));
 external_dmem dmem(.clk(clk),.en(dmem_en),.we(dmem_we),.addr(dmem_addr),.wdata(dmem_wdata),.rdata(dmem_rdata));
+`ifdef FINAL_PROJECT
+`include "final_project_monitor.svh"
+`endif
 initial begin
     if(!$value$plusargs("LIMIT=%d",limit)) $fatal(1,"LIMIT");
     repeat(4) @(negedge clk); rst_n=1; @(negedge clk);start=1;@(negedge clk);start=0;
     wait(done); @(negedge clk);
     if(busy) $fatal(1,"busy during done");
+`ifdef FINAL_PROJECT
+    compare_golden();
+`endif
     dmem.dump_results();
     @(negedge clk); if(done || busy || imem_en || dmem_en) $fatal(1,"halt controls");
     start=1; repeat(3) @(negedge clk);

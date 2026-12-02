@@ -105,7 +105,8 @@ def compile_final(memory='inferred',ip=None):
         defines+=['-d','USE_BMEM'];files+=[ROOT/'04_rtl/memory/bmem_single_port.sv']
         ip=Path(ip).resolve();files += [ip/'ip/bmem_196/simulation/blk_mem_gen_v8_4.v']
         files += [ip/f'ip/bmem_{depth}/sim/bmem_{depth}.v' for depth in (196,128,29280,163)]
-    command([BIN/'xvlog.bat','--sv']+defines+[p.as_posix() for p in files],out,'compile.log')
+    files += [ROOT/'05_tb/system/final_project_monitor.svh']
+    command([BIN/'xvlog.bat','--sv','-i',(ROOT/'05_tb/system').as_posix()]+defines+[p.as_posix() for p in files if p.suffix=='.sv'],out,'compile.log')
     command([BIN/'xelab.bat','tb_npu_top','-s','npu_snapshot','--debug','all','--timescale','1ns/1ps']+libs,out,'elaborate.log')
     save(out/'source_hashes.json',{str(p.relative_to(ROOT)):sha(p) for p in files});return out
 
@@ -119,7 +120,11 @@ def run_sim(run,b,wave=True,golden=True):
         IMEM_WORDS=m['imem_words'],DMEM_WORDS=m['initial_words'],DUMP_BASE=m['dump']['base'],DUMP_WORDS=m['dump']['words']+len(m['timers']),LIMIT=300000)
     if golden:values['GOLDEN']=(run/'input/golden.hex').as_posix()
     if wave:values['TRACE']=(run/'logs/events.csv').as_posix()
-    script=['log_wave -r /tb_npu_top/dut/*','run all','quit'] if wave else ['run all','quit']
+    script=['log_wave -r /tb_npu_top/dut/*',
+        'add_wave /tb_npu_top/dut/u_core/*',
+        f'save_wave_config {(run/"logs/wave.wcfg").as_posix()}',
+        f'open_vcd {(run/"logs/wave.vcd").as_posix()}',
+        'log_vcd /tb_npu_top/dut/u_core/*','run all','close_vcd','quit'] if wave else ['run all','quit']
     (run/'logs/run.tcl').write_text('\n'.join(script)+'\n')
     args=[BIN/'xsim.bat','npu_snapshot','-tclbatch',(run/'logs/run.tcl').as_posix(),'-onerror','quit']
     if wave:args+=['-wdb',(run/'logs/wave.wdb').as_posix()]
