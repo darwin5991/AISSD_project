@@ -2,11 +2,11 @@
 
 ## 현재 체크포인트
 
-- 상태: M0 진행 중
+- 상태: M0 완료, M1 시작
 - 기준 SHA: `acdec90f4b214bef255b9c19e2201db0ff3ee380`
 - 브랜치: `final-project/m0-m8-20261203`
 - 시작 tracked worktree: clean; 기존 ignored 모델/데이터/빌드 보존
-- 다음 작업: 참고자료 4개 추출/검토, aissd 의존성/모델 확인, baseline sample 0 시뮬레이션
+- 다음 작업: accelerator_top / npu_tester 경계 분리; 기존 메모리·엔진 원본 유지; baseline 1장 및 smoke 비교
 - 금지: Accuracy / 3장 이상 MNIST / 추가 연산 실험 / main merge / push
 
 ## 실행 이력
@@ -15,6 +15,10 @@
 |---|---|---:|---|---|
 | 초기 | git status --short --branch; git rev-parse HEAD | 0 | main clean, acdec90 | baseline |
 | 초기 | git switch -c final-project/m0-m8-20261203 main | 0 | 새 작업 브랜치 | 초기 문서 commit 참조 |
+| M0 | run_verification.py verify --count 1 --save fc1,fc2,fc3,argmax --timeout 600 | 0 | `07_runs/npu/mnist_1_fc1_fc2_fc3_argmax_20261203_072918_3f3d78` 653 elements PASS | M0 commit |
+| M0 | smoke.py all --build 99_build/npu_model_ff9583bc | 0 | 5 cases, 77 words PASS | M0 commit |
+| M0 | inspect_references.py | 0 | 4 originals, 72 PDF pages reviewed; inventory.json | M0 commit |
+| M0 | run_gui_probe.py | 1 | Vivado exit 0; caught No open project export; console.log retained | M0 commit |
 
 ## 재개 방법
 
