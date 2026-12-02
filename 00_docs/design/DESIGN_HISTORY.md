@@ -14,7 +14,7 @@
 | 2026-12-03 | `a553943` M5 | inferred 먼저 route 성공, WNS0.396/WHS0.122, 정상 anchor 보존 |
 | 2026-12-03 | `52edf1a` M6 | BMG 전환,60memory checks+77smoke words, 두 schedule 기능·cycle 일치, route0.470/0.161 |
 | 2026-12-03 | `82df686` M7 | 실제 GUI schematic export / report·event PNG / manual capture guide |
-| 2026-12-03 | M8 최종 commit (`git log -1` 참조) | 보고서/발표/결과/이력, source·artifact hash와 link 검토, main merge/push 없음 |
+| 2026-12-03 | `e93cd417` M8 | 보고서/발표/결과/이력, source·artifact hash와 link 검토, main merge/push 없음 |
 
 ## 실제 문제 및 해결 근거
 
