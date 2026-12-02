@@ -108,7 +108,7 @@ def compile_final(memory='inferred',ip=None):
         ip=Path(ip).resolve();files += [ip/'ip/bmem_196/simulation/blk_mem_gen_v8_4.v']
         files += [ip/f'ip/bmem_{depth}/sim/bmem_{depth}.v' for depth in (196,128,29280,163)]
     files += [ROOT/'05_tb/system/final_project_monitor.svh']
-    command([BIN/'xvlog.bat','--sv','-i',(ROOT/'05_tb/system').as_posix()]+defines+[p.as_posix() for p in files if p.suffix=='.sv'],out,'compile.log')
+    command([BIN/'xvlog.bat','--sv','-i',(ROOT/'05_tb/system').as_posix()]+defines+[p.as_posix() for p in files if p.suffix in ('.sv','.v')],out,'compile.log')
     command([BIN/'xelab.bat','tb_npu_top','-s','npu_snapshot','--debug','all','--timescale','1ns/1ps']+libs,out,'elaborate.log')
     save(out/'source_hashes.json',{str(p.relative_to(ROOT)):sha(p) for p in files});return out
 

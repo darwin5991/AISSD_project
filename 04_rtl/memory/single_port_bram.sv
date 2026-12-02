@@ -24,6 +24,11 @@ module single_port_bram #(
     output logic        [WIDTH-1:0] rdata
 );
 
+`ifdef USE_BMEM
+// Only final BMEM builds define USE_BMEM; baseline array implementation retained.
+bmem_single_port #(.DEPTH(DEPTH),.ADDR_WIDTH(ADDR_WIDTH)) u_bmem(
+    .clk(clk),.rst_n(rst_n),.en(en),.we(we),.addr(addr),.wdata(wdata),.rdata(rdata));
+`else
 // Keep the interface and read latency fixed while selecting BRAM decomposition.
 (* ram_style = "block", ram_decomp = RAM_DECOMP *)
 logic [WIDTH-1:0] memory [0:DEPTH-1];
@@ -44,4 +49,5 @@ always_ff @(posedge clk or negedge rst_n) begin
         rdata <= memory[addr];
 end
 
+`endif
 endmodule
