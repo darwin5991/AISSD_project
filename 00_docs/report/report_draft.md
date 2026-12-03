@@ -154,7 +154,16 @@ Memory
 
 - 유효10/10 + padding2/2 match / mismatch0 / ARGMAX expected7=actual7
 - 105 cycles / useful MAC utilization76.1905%, physical issue91.4286%
-- 파형 PNG: 실제 XSim event 기반 대체 그림; GUI 캡처 아님
+- 위 event PNG와 별도 실제 GUI 파형29종 확보: 전체 목록·시간·신호
+
+| 실제 GUI | 전체 연산 | 시작 / 입력 | 그룹 경계 | 마지막 read→write |
+|---|---|---|---|---|
+| FC1 | 25222cycles | Start | 1cycle gap | R+6 |
+| FC2 | 4134cycles | B input | 1cycle gap | R+6 |
+| FC3 | 105cycles | A input | [1cycle gap](<../assets/report_figures/fc3_group_zoom.png>) | R+6 |
+
+- 원본 WDB/DCP 동일; 실제 Vivado 창 원본 PNG, 선별 신호·시간·커서 WCFG 개별 보존
+- events.csv는 posedge 직전 control, GUI cursor는 같은 edge의 NBA 이후 값일 수 있음
 - 실제 terminal log: xsim.log; 화면 캡처 자리: **수동 캡처 필요**
 - 추가 검토(선택): [Cycle 분석](<../analysis/CYCLE_ANALYSIS.md>), bias load G vs group gap G−1 / residual0
 
@@ -184,6 +193,8 @@ Memory
 | 4-A-5) ______: 통합 제어 | [GEMM](<../assets/schematics/exports/gemm_inside.pdf>), [DMA](<../assets/schematics/exports/dma_inside.pdf>), [ARGMAX](<../assets/schematics/exports/argmax_inside.pdf>) | 조밀한 full netlist / GUI 확대 권장 |
 
 - Tester 합성 제외; schematic 가독성 목적의 RTL·합성 옵션 변경 없음
+- 실제 GUI 확대: Core, MAC product/register, Postprocess, BMEM A/read_seen, ARGMAX
+- 회로12종 목록·선택 Tcl; 전체 그림은 연결 개요, 작은 글씨는 부분 회로 병행
 
 ### 4-B. 주요 성능 수치
 

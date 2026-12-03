@@ -30,4 +30,5 @@
 
 - [Roofline](<../analysis/ROOFLINE_ANALYSIS.md>) / ISA 상세 / [향후 실험 계획](<../analysis/FUTURE_EXPERIMENT_PLAN.md>)
 - 추가 operator·다른 모델·Convolution·Batch 실험 결과 없음
-- 최종 제출 전 수동 캡처로 Device / Timing·Power / terminal / 파형 GUI 교체·보완
+- 실제 GUI 이미지41종 확보: MAC product/BMEM + FC1~FC3 group/start/end 확대 사용
+- 최종 제출 전 잔여 캡처: Device / Timing·Power / terminal / XDC

@@ -22,6 +22,6 @@
 - M3 instrumentation 주소: ARGMAX163번째 word index, 잘못된162 표시 수정; 독립 Python 기대값 변경 없음.
 - M6 IP directory: create_ip target dir 미존재 → mkdir / 새 bmem_ip_v2; 실패 경로 보존.
 - Cycle 설명: 가설 `bias마다 bubble` → 실제 bias G회 vs read gap G−1회, first bias는 stall 아님; waveform 근거.
-- GUI: preflight 빈 project export 실패 → 최종 routed DCP에서 실제 GUI start/PDF export 성공; 화면 캡처 없는 항목은 정직한 대체 그림/수동 절차.
+- GUI: preflight 빈 project export 실패 → routed DCP PDF export → 후속 Windows PrintWindow로 실제 schematic12종·파형29종 캡처 성공. 기존 대체 그림은 별도 유지.
 - Raw report packaging: 도구 출력의 trailing spaces/CRLF 때문에 초기 diff --check 지적. raw bytes 보존용 `.gitattributes` 적용; tool report에만 whitespace 예외, source는 CRLF 인식. RTL 의미/시험 기준 변경 없음.
 - 이력 근거 없는 일정·고생담·팀원 이름별 기여도 추정 없음.

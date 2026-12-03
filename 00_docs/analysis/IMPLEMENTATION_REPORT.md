@@ -54,7 +54,8 @@
 | tracked compact raw reports | `00_docs/final_project/evidence/04_implementation/{inferred,bmem}/` |
 
 - GUI project는 source review/reproduction용; 확정 구현은 non-project routed DCP. Design Runs 완료 row 없음.
-- 수동 캡처 가이드: Device / actual Design Runs / Timing·Power / waveform·terminal.
+- 실제 GUI 캡처: schematic12종·waveform29종, source SHA와 재현 설정 확보.
+- 잔여 캡처 가이드: Device / Timing·Power / XDC / terminal. Design Runs 완료 row는 non-project flow에서 없음.
 
 ## 재현 (현재 source, 새 출력 디렉터리)
 
