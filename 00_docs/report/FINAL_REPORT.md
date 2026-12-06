@@ -17,12 +17,7 @@
 
 *Figure: Block Diagram of AI Accelerator*
 
-<!-- FIGURE_CHOICES_BEGIN 1-A -->
-<!-- Selected: B -->
-
-[![1-A B-1 · I147 · architecture.png](<../assets/report/evidence/01_architecture/architecture.png>)](<../assets/report/evidence/01_architecture/architecture.png>)
-
-<!-- FIGURE_CHOICES_END 1-A -->
+[![1-A](<../assets/report/evidence/01_architecture/architecture.png>)](<../assets/report/evidence/01_architecture/architecture.png>)
 
 본 AI 가속기는 MNIST 손글씨 분류를 위한 MLP의 FC Layer 연산을 수행하도록 설계하였다. GEMV 기반의 연산 구조를 사용하며, 연산 크기, 데이터의 시작 주소 및 후처리 설정을 변경하여 동일한 하드웨어를 여러 FC Layer에서 사용할 수 있다.
 
@@ -42,12 +37,7 @@ FC3의 Output Channel 수는 10개로, 병렬 연산 단위인 4의 배수가 �
 
 *Figure: Block Diagram of Essential Blocks (Student 1)*
 
-<!-- FIGURE_CHOICES_BEGIN 1-B-1 -->
-<!-- Selected: B -->
-
-[![1-B-1 B-1 · I152 · memory_detail.png](<../assets/report/evidence/01_architecture/memory_detail.png>)](<../assets/report/evidence/01_architecture/memory_detail.png>)
-
-<!-- FIGURE_CHOICES_END 1-B-1 -->
+[![1-B-1](<../assets/report/evidence/01_architecture/memory_detail.png>)](<../assets/report/evidence/01_architecture/memory_detail.png>)
 
 Memory Wrapper는 Weight, Bias, Input 및 Output Activation을 저장하고 각 연산 모듈에 필요한 데이터를 공급한다. DMA를 통해 외부 메모리와 내부 SRAM 사이의 데이터 전송이 이루어진다. Partial Sum은 Accumulator Register에 유지되므로 별도의 Partial Sum 저장용 SRAM은 사용하지 않는다.
 
@@ -65,12 +55,7 @@ SRAM의 용량은 목표 모델의 전체 파라미터와 각 Buffer에 저장�
 
 *Figure: Block Diagram of Essential Blocks (Student 2)*
 
-<!-- FIGURE_CHOICES_BEGIN 1-B-2 -->
-<!-- Selected: B -->
-
-[![1-B-2 B-1 · I137 · image3.png](<../assets/report/report_images/image3.png>)](<../assets/report/report_images/image3.png>)
-
-<!-- FIGURE_CHOICES_END 1-B-2 -->
+[![1-B-2](<../assets/report/report_images/image3.png>)](<../assets/report/report_images/image3.png>)
 
 Accumulator & Postprocess는 4개의 독립적인 병렬 연산 Lane으로 구성된다. 각 Lane에는 32-bit Accumulator Register, Result Register 및 후처리 회로가 있으며, MAC Array에서 전달된 32-bit Partial Sum 4개를 입력받아 8-bit Output 4개를 생성한다.
 
@@ -86,16 +71,7 @@ ARGMAX는 지정된 시작 주소에서 SRAM의 32-bit Word를 읽고, 유지된
 
 *Figure: Block Diagram of Essential Blocks (Student 3)*
 
-<!-- FIGURE_CHOICES_BEGIN 1-B-3 -->
-<!-- Selected: A -->
-
-[![1-B-3 A-1 · I056 · Fig_1-B-3a.png](<../assets/report/report_images/Fig_1-B-3a.png>)](<../assets/report/report_images/Fig_1-B-3a.png>)
-
-[![1-B-3 A-2 · I151 · mac_lane.png](<../assets/report/evidence/01_architecture/mac_lane.png>)](<../assets/report/evidence/01_architecture/mac_lane.png>)
-
-[![1-B-3 A-3 · I058 · Fig_1-B-3c_draft.png](<../assets/report/report_images/Fig_1-B-3c_draft.png>)](<../assets/report/report_images/Fig_1-B-3c_draft.png>)
-
-<!-- FIGURE_CHOICES_END 1-B-3 -->
+[![1-B-3](<../assets/report/report_images/Fig_1-B-3a.png>)](<../assets/report/report_images/Fig_1-B-3a.png>)
 
 MAC Array는 Signed 8-bit Input 4개와 Weight 16개를 입력받아 4개의 Output Channel에 대한 Partial Sum을 병렬로 생성한다. 4×4 PE 구조로 총 16개의 병렬 곱셈기와 4개의 Output Lane을 구성하였으며, 각 Lane의 곱셈 결과 4개는 Adder Tree를 통해 합산되어 32-bit Partial Sum으로 출력된다. 동일한 Input 4개를 4개의 Output Lane에서 공유함으로써 Input의 Spatial Reuse를 활용하고 SRAM 접근량을 줄일 수 있다. 이에 필요한 피연산자는 Activation Buffer와 4개의 Weight Bank를 통해 공급한다.
 
@@ -111,12 +87,7 @@ DMA는 외부 DMEM과 내부 SRAM 사이의 데이터 전송을 담당하며, 32
 
 *Figure: Block Diagram of Essential Blocks (Student 4)*
 
-<!-- FIGURE_CHOICES_BEGIN 1-B-4 -->
-<!-- Selected: A -->
-
-[![1-B-4 A-1 · I059 · Fig_1-B-4_draft.png](<../assets/report/report_images/Fig_1-B-4_draft.png>)](<../assets/report/report_images/Fig_1-B-4_draft.png>)
-
-<!-- FIGURE_CHOICES_END 1-B-4 -->
+[![1-B-4](<../assets/report/report_images/Fig_1-B-4_draft.png>)](<../assets/report/report_images/Fig_1-B-4_draft.png>)
 
 GEMM Controller는 각 연산 모듈의 동작과 메모리 접근을 제어한다. 연산을 시작할 때 Input 및 Output Channel 수(K, N), Input, Weight, Bias 및 Output의 시작 주소, Activation Buffer의 선택 정보와 Bias Shift, Output Shift 및 ReLU 설정을 입력받아 하나의 FC Layer 연산을 수행한다.
 
@@ -134,12 +105,7 @@ Input의 주소는 연산 중 순차적으로 증가하고, 다음 4개 Output C
 
 *Figure: AI Model Overview*
 
-<!-- FIGURE_CHOICES_BEGIN 2-A -->
-<!-- Selected: A -->
-
-[![2-A A-1 · I060 · Fig_2-A_draft.png](<../assets/report/report_images/Fig_2-A_draft.png>)](<../assets/report/report_images/Fig_2-A_draft.png>)
-
-<!-- FIGURE_CHOICES_END 2-A -->
+[![2-A](<../assets/report/report_images/Fig_2-A_draft.png>)](<../assets/report/report_images/Fig_2-A_draft.png>)
 
 가속 대상 모델은 MNIST 손글씨 숫자 분류를 위한 MLP(Multi-Layer Perceptron)이다. 28×28 크기의 이미지를 784개의 Input Channel로 변환하여 FC1(784→512), FC2(512→128) 및 FC3(128→10)의 연산을 순차적으로 수행한다. FC1과 FC2의 연산 이후에는 ReLU를 적용하며, FC3의 출력에 대해 ARGMAX를 수행하여 최종 분류 결과를 산출한다.
 
@@ -162,26 +128,7 @@ Input의 주소는 연산 중 순차적으로 증가하고, 다음 4개 Output C
 
 *Figure: Python 상에서 본 AI 모델 가중치 및 Verilog 로 넣어줄 hex 파일 비교 + hex 파일 리스트*
 
-<!-- FIGURE_CHOICES_BEGIN 2-B-1 -->
-<!-- Selected: A -->
-
-[![2-B-1 A-1 · I003 · 2-B-1a_weight_terminal.png](<../assets/report/report_images/2-B-1a_weight_terminal.png>)](<../assets/report/report_images/2-B-1a_weight_terminal.png>)
-
-[![2-B-1 A-2 · I002 · 2-B-1a_packing_terminal.png](<../assets/report/report_images/2-B-1a_packing_terminal.png>)](<../assets/report/report_images/2-B-1a_packing_terminal.png>)
-
-[![2-B-1 A-3 · I001 · 2-B-1a_bias_terminal.png](<../assets/report/report_images/2-B-1a_bias_terminal.png>)](<../assets/report/report_images/2-B-1a_bias_terminal.png>)
-
-[![2-B-1 A-4 · I006 · 2-B-1b_fc2_w0_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w0_vim_editor.png>)](<../assets/report/report_images/2-B-1b_fc2_w0_vim_editor.png>)
-
-[![2-B-1 A-5 · I008 · 2-B-1b_fc2_w1_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w1_vim_editor.png>)](<../assets/report/report_images/2-B-1b_fc2_w1_vim_editor.png>)
-
-[![2-B-1 A-6 · I010 · 2-B-1b_fc2_w2_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w2_vim_editor.png>)](<../assets/report/report_images/2-B-1b_fc2_w2_vim_editor.png>)
-
-[![2-B-1 A-7 · I012 · 2-B-1b_fc2_w3_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w3_vim_editor.png>)](<../assets/report/report_images/2-B-1b_fc2_w3_vim_editor.png>)
-
-[![2-B-1 A-8 · I004 · 2-B-1b_fc2_bias_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_bias_vim_editor.png>)](<../assets/report/report_images/2-B-1b_fc2_bias_vim_editor.png>)
-
-<!-- FIGURE_CHOICES_END 2-B-1 -->
+[![2-B-1](<../assets/report/recapture_20261207/figures/2-B-1_data_evidence.png>)](<../assets/report/recapture_20261207/figures/2-B-1_data_evidence.png>)
 
 학습된 PyTorch 모델로부터 각 FC Layer의 Weight와 Bias를 추출하고, 2-A에서 설정한 Fractional Bits에 따라 Signed 8-bit FXP로 양자화하였다. Weight 행렬은 내부 SRAM의 Banking 구조에 맞추어 Output Channel별로 분배한 후 연속된 8-bit 데이터 4개를 하나의 32-bit Word로 Packing하였다. Bias도 동일한 Word 단위로 구성하며, FC3의 Weight와 Bias에는 Zero Padding을 적용하였다. 각 Weight Bank 및 Bias 영역에 해당하는 데이터를 레이어 순서대로 배치하여 외부 DMEM 초기화에 사용하는 `dmem.hex` 파일을 생성하였다.
 
@@ -191,16 +138,7 @@ Input의 주소는 연산 중 순차적으로 증가하고, 다음 4개 Output C
 
 *Figure: Python 상에서 본 AI 모델 Input 및 Verilog 로 넣어줄 hex 파일 비교 + hex 파일 리스트*
 
-<!-- FIGURE_CHOICES_BEGIN 2-B-2 -->
-<!-- Selected: A -->
-
-[![2-B-2 A-1 · I013 · 2-B-2a_input_terminal.png](<../assets/report/report_images/2-B-2a_input_terminal.png>)](<../assets/report/report_images/2-B-2a_input_terminal.png>)
-
-[![2-B-2 A-2 · I015 · 2-B-2b_input_vim_editor.png](<../assets/report/report_images/2-B-2b_input_vim_editor.png>)](<../assets/report/report_images/2-B-2b_input_vim_editor.png>)
-
-[![2-B-2 A-3 · I014 · 2-B-2b_input_nonzero_vim_editor.png](<../assets/report/report_images/2-B-2b_input_nonzero_vim_editor.png>)](<../assets/report/report_images/2-B-2b_input_nonzero_vim_editor.png>)
-
-<!-- FIGURE_CHOICES_END 2-B-2 -->
+[![2-B-2](<../assets/report/recapture_20261207/figures/2-B-2_input_evidence.png>)](<../assets/report/recapture_20261207/figures/2-B-2_input_evidence.png>)
 
 MNIST 입력 이미지의 픽셀값은 (pixel/255 − 0.1307) / 0.3081을 적용하여 정규화하고, 784개의 Input Channel로 변환하였다. 이를 Fractional Bits가 5인 Signed 8-bit FXP로 양자화한 후 연속된 Activation 4개를 하나의 32-bit Word로 Packing하였다. 총 196 Words를 `dmem.hex` 파일의 Input 영역에 저장하며, Input Base Address와 Data Offset을 이용하여 각 데이터의 접근 주소를 결정한다.
 
@@ -210,18 +148,7 @@ FC2와 FC3의 Input Activation은 각각 이전 FC Layer의 Output Activation을
 
 *Figure: Python 상에서 본 AI 모델 레이어별 Output 및 Verilog 에서 출력을 비교할 hex 파일 비교 + hex 파일 리스트*
 
-<!-- FIGURE_CHOICES_BEGIN 2-B-3 -->
-<!-- Selected: A -->
-
-[![2-B-3 A-1 · I016 · 2-B-3a_golden_terminal.png](<../assets/report/report_images/2-B-3a_golden_terminal.png>)](<../assets/report/report_images/2-B-3a_golden_terminal.png>)
-
-[![2-B-3 A-2 · I018 · 2-B-3b_golden_fc1_vim_editor.png](<../assets/report/report_images/2-B-3b_golden_fc1_vim_editor.png>)](<../assets/report/report_images/2-B-3b_golden_fc1_vim_editor.png>)
-
-[![2-B-3 A-3 · I019 · 2-B-3b_golden_fc2_vim_editor.png](<../assets/report/report_images/2-B-3b_golden_fc2_vim_editor.png>)](<../assets/report/report_images/2-B-3b_golden_fc2_vim_editor.png>)
-
-[![2-B-3 A-4 · I017 · 2-B-3b_golden_end_vim_editor.png](<../assets/report/report_images/2-B-3b_golden_end_vim_editor.png>)](<../assets/report/report_images/2-B-3b_golden_end_vim_editor.png>)
-
-<!-- FIGURE_CHOICES_END 2-B-3 -->
+[![2-B-3](<../assets/report/recapture_20261207/figures/2-B-3_golden_evidence.png>)](<../assets/report/recapture_20261207/figures/2-B-3_golden_evidence.png>)
 
 Python에서 양자화된 Weight, Bias 및 Input Activation을 이용하여 각 레이어의 Golden Output을 계산하였다. 이때 실제 가속기와 동일한 Fixed-point 연산 및 Requantization 규칙을 적용하여 검증 기준이 되는 Output Activation을 생성하였다.
 
@@ -231,14 +158,7 @@ Python에서 양자화된 Weight, Bias 및 Input Activation을 이용하여 각 
 
 *Figure: AI 연산용 메모리 접근 방법 및 과정*
 
-<!-- FIGURE_CHOICES_BEGIN 2-C -->
-<!-- Selected: A -->
-
-[![2-C A-1 · I061 · Fig_2-Ca_draft.png](<../assets/report/report_images/Fig_2-Ca_draft.png>)](<../assets/report/report_images/Fig_2-Ca_draft.png>)
-
-[![2-C A-2 · I062 · Fig_2-Cb_draft.png](<../assets/report/report_images/Fig_2-Cb_draft.png>)](<../assets/report/report_images/Fig_2-Cb_draft.png>)
-
-<!-- FIGURE_CHOICES_END 2-C -->
+[![2-C](<../assets/report/report_images/Fig_2-Ca_draft.png>)](<../assets/report/report_images/Fig_2-Ca_draft.png>)
 
 Python에서 생성한 `dmem.hex`를 이용하여 가속기 외부의 DMEM을 초기화한다. 외부 DMEM에는 Weight Bank별 데이터 영역과 Bias, Input 및 Result 영역을 할당하며, 가속기 내부 SRAM의 주소 공간은 Buffer A, Buffer B, Weight Bank 0~3 및 Bias Bank로 구분한다. 각 데이터의 접근 주소는 해당 영역의 Base Address와 레이어별 Offset을 이용하여 계산한다.
 
@@ -252,140 +172,59 @@ Python에서 생성한 `dmem.hex`를 이용하여 가속기 외부의 DMEM을 �
 
 *FC1 연산에 필요한 Input data 전송 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-A-1 -->
-<!-- Selected: A -->
-
-[![3-A-1 A-1 · I064 · Fig_3-A-1_fc1_input_start.png](<../assets/report/report_images/Fig_3-A-1_fc1_input_start.png>)](<../assets/report/report_images/Fig_3-A-1_fc1_input_start.png>)
-
-[![3-A-1 A-2 · I063 · Fig_3-A-1_fc1_input_end.png](<../assets/report/report_images/Fig_3-A-1_fc1_input_end.png>)](<../assets/report/report_images/Fig_3-A-1_fc1_input_end.png>)
-
-<!-- FIGURE_CHOICES_END 3-A-1 -->
+[![3-A-1](<../assets/report/recapture_20261207/figures/3-A-1_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-A-1_waveform_pair.png>)
 
 *FC1 연산에 필요한 Weight data 전송 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-A-2 -->
-<!-- Selected: A -->
-
-[![3-A-2 A-1 · I066 · Fig_3-A-2_fc1_weight_start.png](<../assets/report/report_images/Fig_3-A-2_fc1_weight_start.png>)](<../assets/report/report_images/Fig_3-A-2_fc1_weight_start.png>)
-
-[![3-A-2 A-2 · I065 · Fig_3-A-2_fc1_weight_end.png](<../assets/report/report_images/Fig_3-A-2_fc1_weight_end.png>)](<../assets/report/report_images/Fig_3-A-2_fc1_weight_end.png>)
-
-<!-- FIGURE_CHOICES_END 3-A-2 -->
+[![3-A-2](<../assets/report/recapture_20261207/figures/3-A-2_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-A-2_waveform_pair.png>)
 
 *Figure: AI FC1 layer 연산과정을 보여주는 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-A-3 -->
-<!-- Selected: A -->
-
-[![3-A-3 A-1 · I067 · Fig_3-A-3_fc1_compute_start.png](<../assets/report/report_images/Fig_3-A-3_fc1_compute_start.png>)](<../assets/report/report_images/Fig_3-A-3_fc1_compute_start.png>)
-
-[![3-A-3 A-2 · I068 · Fig_3-A-4_fc1_compute_end.png](<../assets/report/report_images/Fig_3-A-4_fc1_compute_end.png>)](<../assets/report/report_images/Fig_3-A-4_fc1_compute_end.png>)
-
-<!-- FIGURE_CHOICES_END 3-A-3 -->
+[![3-A-3](<../assets/report/recapture_20261207/figures/3-A-3_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-A-3_waveform_pair.png>)
 
 *Figure: AI FC1 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
 
-<!-- FIGURE_CHOICES_BEGIN 3-A-4 -->
-<!-- Selected: A -->
-
-[![3-A-4 A-1 · I020 · 3-A-6_comparison_terminal.png](<../assets/report/report_images/3-A-6_comparison_terminal.png>)](<../assets/report/report_images/3-A-6_comparison_terminal.png>)
-
-<!-- FIGURE_CHOICES_END 3-A-4 -->
+[![3-A-4](<../assets/report/recapture_20261207/crop/3-A-4_compare.png>)](<../assets/report/recapture_20261207/crop/3-A-4_compare.png>)
 
 ### 3-B. FC2 연산 결과 (Output Activation, Output Neuron) 비교
 
 *FC2 연산에 필요한 Input data 전송 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-B-1 -->
-<!-- Selected: A -->
-
-[![3-B-1 A-1 · I069 · Fig_3-A-5_fc1_group_zoom.png](<../assets/report/report_images/Fig_3-A-5_fc1_group_zoom.png>)](<../assets/report/report_images/Fig_3-A-5_fc1_group_zoom.png>)
-
-[![3-B-1 A-2 · I070 · Fig_3-B-1_fc2_compute_start.png](<../assets/report/report_images/Fig_3-B-1_fc2_compute_start.png>)](<../assets/report/report_images/Fig_3-B-1_fc2_compute_start.png>)
-
-<!-- FIGURE_CHOICES_END 3-B-1 -->
+[![3-B-1](<../assets/report/recapture_20261207/figures/3-B-1_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-B-1_waveform_pair.png>)
 
 *FC2 연산에 필요한 Weight data 전송 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-B-2 -->
-<!-- Selected: A -->
-
-[![3-B-2 A-1 · I073 · Fig_3-B-2_fc2_weight_start.png](<../assets/report/report_images/Fig_3-B-2_fc2_weight_start.png>)](<../assets/report/report_images/Fig_3-B-2_fc2_weight_start.png>)
-
-[![3-B-2 A-2 · I072 · Fig_3-B-2_fc2_weight_end.png](<../assets/report/report_images/Fig_3-B-2_fc2_weight_end.png>)](<../assets/report/report_images/Fig_3-B-2_fc2_weight_end.png>)
-
-<!-- FIGURE_CHOICES_END 3-B-2 -->
+[![3-B-2](<../assets/report/recapture_20261207/figures/3-B-2_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-B-2_waveform_pair.png>)
 
 *Figure: AI FC2 layer 연산과정을 보여주는 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-B-3 -->
-<!-- Selected: A -->
-
-[![3-B-3 A-1 · I070 · Fig_3-B-1_fc2_compute_start.png](<../assets/report/report_images/Fig_3-B-1_fc2_compute_start.png>)](<../assets/report/report_images/Fig_3-B-1_fc2_compute_start.png>)
-
-[![3-B-3 A-2 · I074 · Fig_3-B-4_fc2_compute_end.png](<../assets/report/report_images/Fig_3-B-4_fc2_compute_end.png>)](<../assets/report/report_images/Fig_3-B-4_fc2_compute_end.png>)
-
-<!-- FIGURE_CHOICES_END 3-B-3 -->
+[![3-B-3](<../assets/report/recapture_20261207/figures/3-B-3_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-B-3_waveform_pair.png>)
 
 *Figure: AI FC2 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
 
-<!-- FIGURE_CHOICES_BEGIN 3-B-4 -->
-<!-- Selected: A -->
-
-[![3-B-4 A-1 · I021 · 3-B-5_comparison_terminal.png](<../assets/report/report_images/3-B-5_comparison_terminal.png>)](<../assets/report/report_images/3-B-5_comparison_terminal.png>)
-
-<!-- FIGURE_CHOICES_END 3-B-4 -->
+[![3-B-4](<../assets/report/recapture_20261207/crop/3-B-4_compare.png>)](<../assets/report/recapture_20261207/crop/3-B-4_compare.png>)
 
 ### 3-C. FC3 연산 결과 (Output Activation, Output Neuron) 비교
 
 *FC3 연산에 필요한 Input data 전송 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-C-1 -->
-<!-- Selected: A -->
-
-[![3-C-1 A-1 · I177 · fc2_group_zoom.png](<../assets/report/evidence/gui/fc2_group_zoom.png>)](<../assets/report/evidence/gui/fc2_group_zoom.png>)
-
-[![3-C-1 A-2 · I075 · Fig_3-C-1_fc3_compute_start.png](<../assets/report/report_images/Fig_3-C-1_fc3_compute_start.png>)](<../assets/report/report_images/Fig_3-C-1_fc3_compute_start.png>)
-
-<!-- FIGURE_CHOICES_END 3-C-1 -->
+[![3-C-1](<../assets/report/recapture_20261207/figures/3-C-1_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-C-1_waveform_pair.png>)
 
 *FC3 연산에 필요한 Weight data 전송 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-C-2 -->
-<!-- Selected: A -->
-
-[![3-C-2 A-1 · I078 · Fig_3-C-2_fc3_weight_start.png](<../assets/report/report_images/Fig_3-C-2_fc3_weight_start.png>)](<../assets/report/report_images/Fig_3-C-2_fc3_weight_start.png>)
-
-[![3-C-2 A-2 · I077 · Fig_3-C-2_fc3_weight_end.png](<../assets/report/report_images/Fig_3-C-2_fc3_weight_end.png>)](<../assets/report/report_images/Fig_3-C-2_fc3_weight_end.png>)
-
-<!-- FIGURE_CHOICES_END 3-C-2 -->
+[![3-C-2](<../assets/report/recapture_20261207/figures/3-C-2_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-C-2_waveform_pair.png>)
 
 *Figure: AI FC3 layer 연산과정을 보여주는 Waveform*
 
-<!-- FIGURE_CHOICES_BEGIN 3-C-3 -->
-<!-- Selected: A -->
-
-[![3-C-3 A-1 · I075 · Fig_3-C-1_fc3_compute_start.png](<../assets/report/report_images/Fig_3-C-1_fc3_compute_start.png>)](<../assets/report/report_images/Fig_3-C-1_fc3_compute_start.png>)
-
-[![3-C-3 A-2 · I079 · Fig_3-C-4_fc3_compute_end.png](<../assets/report/report_images/Fig_3-C-4_fc3_compute_end.png>)](<../assets/report/report_images/Fig_3-C-4_fc3_compute_end.png>)
-
-<!-- FIGURE_CHOICES_END 3-C-3 -->
+[![3-C-3](<../assets/report/recapture_20261207/figures/3-C-3_waveform_pair.png>)](<../assets/report/recapture_20261207/figures/3-C-3_waveform_pair.png>)
 
 *Figure: AI FC3 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
 
-<!-- FIGURE_CHOICES_BEGIN 3-C-4 -->
-<!-- Selected: A -->
-
-[![3-C-4 A-1 · I080 · Fig_3-C-5_fc3_full_terminal.png](<../assets/report/report_images/Fig_3-C-5_fc3_full_terminal.png>)](<../assets/report/report_images/Fig_3-C-5_fc3_full_terminal.png>)
-
-<!-- FIGURE_CHOICES_END 3-C-4 -->
+[![3-C-4](<../assets/report/recapture_20261207/crop/3-C-4_compare.png>)](<../assets/report/recapture_20261207/crop/3-C-4_compare.png>)
 
 ### 3-D. FP32 기반 MNIST 수행 및 가속기의 MNIST 수행 Test Accuracy 비교
 
 *Figure: GPU vs AI 가속기 Test Accuracy 비교 (Test Accuracy 를 증명할 수 있는 terminal 창 함께 첨부)*
-
-<!-- FIGURE_CHOICES_BEGIN 3-D -->
-<!-- FIGURE_CHOICES_END 3-D -->
 
 ## 4. AI 가속기 하드웨어 설계 주요 결과
 
@@ -395,74 +234,31 @@ Python에서 생성한 `dmem.hex`를 이용하여 가속기 외부의 DMEM을 �
 
 *Figure: Schematic of Full Processor (Captured Image)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-A-1 -->
-<!-- Selected: A -->
-
-[![4-A-1 A-1 · I081 · Fig_4-A-1_4A_core.png](<../assets/report/report_images/Fig_4-A-1_4A_core.png>)](<../assets/report/report_images/Fig_4-A-1_4A_core.png>)
-
-<!-- FIGURE_CHOICES_END 4-A-1 -->
+[![4-A-1](<../assets/report/recapture_20261207/figures/4-A-1_top_pair_tight.png>)](<../assets/report/recapture_20261207/figures/4-A-1_top_pair_tight.png>)
 
 #### 4-A-2) 권준형 학생 담당 블록: Memory Wrapper Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 1, Captured Image)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-A-2 -->
-<!-- Selected: A -->
-
-[![4-A-2 A-1 · I084 · Fig_4-A-2_4A_memory_banks.png](<../assets/report/report_images/Fig_4-A-2_4A_memory_banks.png>)](<../assets/report/report_images/Fig_4-A-2_4A_memory_banks.png>)
-
-[![4-A-2 A-2 · I083 · Fig_4-A-2_4A_bmem_a.png](<../assets/report/report_images/Fig_4-A-2_4A_bmem_a.png>)](<../assets/report/report_images/Fig_4-A-2_4A_bmem_a.png>)
-
-<!-- FIGURE_CHOICES_END 4-A-2 -->
+[![4-A-2](<../assets/report/recapture_20261207/figures/4-A-2_memory_pair_tight.png>)](<../assets/report/recapture_20261207/figures/4-A-2_memory_pair_tight.png>)
 
 #### 4-A-3) 서동민 학생 담당 블록: Accumulator & Postprocess, ARGMAX Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 2, Captured Image)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-A-3 -->
-<!-- Selected: A -->
-
-[![4-A-3 A-1 · I088 · Fig_4-A-3a_4A_accumulator_parallel.png](<../assets/report/report_images/Fig_4-A-3a_4A_accumulator_parallel.png>)](<../assets/report/report_images/Fig_4-A-3a_4A_accumulator_parallel.png>)
-
-[![4-A-3 A-2 · I087 · Fig_4-A-3a_4A_accumulator_lane.png](<../assets/report/report_images/Fig_4-A-3a_4A_accumulator_lane.png>)](<../assets/report/report_images/Fig_4-A-3a_4A_accumulator_lane.png>)
-
-[![4-A-3 A-3 · I089 · Fig_4-A-3a_4A_accumulator_postprocess.png](<../assets/report/report_images/Fig_4-A-3a_4A_accumulator_postprocess.png>)](<../assets/report/report_images/Fig_4-A-3a_4A_accumulator_postprocess.png>)
-
-[![4-A-3 A-4 · I092 · Fig_4-A-3b_4A_argmax.png](<../assets/report/report_images/Fig_4-A-3b_4A_argmax.png>)](<../assets/report/report_images/Fig_4-A-3b_4A_argmax.png>)
-
-<!-- FIGURE_CHOICES_END 4-A-3 -->
+[![4-A-3](<../assets/report/recapture_20261207/figures/4-A-3_schematic_evidence.png>)](<../assets/report/recapture_20261207/figures/4-A-3_schematic_evidence.png>)
 
 #### 4-A-4) 최우은 학생 담당 블록: MAC Array, DMA Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 3, Captured Image)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-A-4 -->
-<!-- Selected: A -->
-
-[![4-A-4 A-1 · I096 · Fig_4-A-4a_4A_mac_parallel.png](<../assets/report/report_images/Fig_4-A-4a_4A_mac_parallel.png>)](<../assets/report/report_images/Fig_4-A-4a_4A_mac_parallel.png>)
-
-[![4-A-4 A-2 · I097 · Fig_4-A-4a_4A_mac_product.png](<../assets/report/report_images/Fig_4-A-4a_4A_mac_product.png>)](<../assets/report/report_images/Fig_4-A-4a_4A_mac_product.png>)
-
-[![4-A-4 A-3 · I102 · Fig_4-A-4b_full_inside.png](<../assets/report/report_images/Fig_4-A-4b_full_inside.png>)](<../assets/report/report_images/Fig_4-A-4b_full_inside.png>)
-
-[![4-A-4 A-4 · I100 · Fig_4-A-4b_4A_dma_valid.png](<../assets/report/report_images/Fig_4-A-4b_4A_dma_valid.png>)](<../assets/report/report_images/Fig_4-A-4b_4A_dma_valid.png>)
-
-<!-- FIGURE_CHOICES_END 4-A-4 -->
+[![4-A-4](<../assets/report/recapture_20261207/figures/4-A-4_schematic_evidence.png>)](<../assets/report/recapture_20261207/figures/4-A-4_schematic_evidence.png>)
 
 #### 4-A-5) 홍동의 학생 담당 블록: Control Unit (GEMM Controller 및 Top) Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 4, Captured Image)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-A-5 -->
-<!-- Selected: A -->
-
-[![4-A-5 A-1 · I081 · Fig_4-A-1_4A_core.png](<../assets/report/report_images/Fig_4-A-1_4A_core.png>)](<../assets/report/report_images/Fig_4-A-1_4A_core.png>)
-
-[![4-A-5 A-2 · I105 · Fig_4-A-5_full_inside.png](<../assets/report/report_images/Fig_4-A-5_full_inside.png>)](<../assets/report/report_images/Fig_4-A-5_full_inside.png>)
-
-[![4-A-5 A-3 · I103 · Fig_4-A-5_4A_gemm_state.png](<../assets/report/report_images/Fig_4-A-5_4A_gemm_state.png>)](<../assets/report/report_images/Fig_4-A-5_4A_gemm_state.png>)
-
-<!-- FIGURE_CHOICES_END 4-A-5 -->
+[![4-A-5](<../assets/report/recapture_20261207/figures/4-A-5_gemm_pair_tight.png>)](<../assets/report/recapture_20261207/figures/4-A-5_gemm_pair_tight.png>)
 
 ### 4-B. 주요 성능 수치
 
@@ -470,54 +266,29 @@ Python에서 생성한 `dmem.hex`를 이용하여 가속기 외부의 DMEM을 �
 
 *Figure: Device Utilization Diagram 화면 캡처*
 
-<!-- FIGURE_CHOICES_BEGIN 4-B-1 -->
-<!-- FIGURE_CHOICES_END 4-B-1 -->
+[![4-B-1](<../assets/report/recapture_20261207/crop/4-B-1_device.png>)](<../assets/report/recapture_20261207/crop/4-B-1_device.png>)
 
 #### 4-B-2) Resource Usage Report
 
 *Figure: Resource Usage Report 화면 캡처 (Design Runs tab 화면 캡처 결과)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-B-2 -->
-<!-- Selected: A -->
-
-[![4-B-2 A-1 · I023 · 4-B-2_utilization_logic_terminal.png](<../assets/report/report_images/4-B-2_utilization_logic_terminal.png>)](<../assets/report/report_images/4-B-2_utilization_logic_terminal.png>)
-
-[![4-B-2 A-2 · I024 · 4-B-2_utilization_memory_terminal.png](<../assets/report/report_images/4-B-2_utilization_memory_terminal.png>)](<../assets/report/report_images/4-B-2_utilization_memory_terminal.png>)
-
-<!-- FIGURE_CHOICES_END 4-B-2 -->
+[![4-B-2](<../assets/report/report_images/4-B-2_utilization_logic_terminal.png>)](<../assets/report/report_images/4-B-2_utilization_logic_terminal.png>)
 
 #### 4-B-3) Timing Analysis Results (Timing Constraint Margin Check)
 
 *Figure: xdc 파일 캡처 화면 (Clock frequency 세팅 환경을 명시해야함)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-B-3a -->
-<!-- Selected: A -->
-
-[![4-B-3a A-1 · I027 · 4-B-3a_xdc_vim_editor.png](<../assets/report/report_images/4-B-3a_xdc_vim_editor.png>)](<../assets/report/report_images/4-B-3a_xdc_vim_editor.png>)
-
-<!-- FIGURE_CHOICES_END 4-B-3a -->
+[![4-B-3a](<../assets/report/recapture_20261207/crop/4-B-3a_xdc.png>)](<../assets/report/recapture_20261207/crop/4-B-3a_xdc.png>)
 
 *Figure: Design Timing Summary 화면 캡처 결과 (Negative slack을 해결하지 못한 경우, 어느 block에서 어떤 회로의 문제인지를 따로 설명할 것)*
 
-<!-- FIGURE_CHOICES_BEGIN 4-B-3b -->
-<!-- Selected: A -->
-
-[![4-B-3b A-1 · I028 · 4-B-3b_timing_terminal.png](<../assets/report/report_images/4-B-3b_timing_terminal.png>)](<../assets/report/report_images/4-B-3b_timing_terminal.png>)
-
-<!-- FIGURE_CHOICES_END 4-B-3b -->
+[![4-B-3b](<../assets/report/recapture_20261207/crop/4-B-3b_timing_summary.png>)](<../assets/report/recapture_20261207/crop/4-B-3b_timing_summary.png>)
 
 #### 4-B-4) Power
 
 *Figure: Power Summary 화면 캡처*
 
-<!-- FIGURE_CHOICES_BEGIN 4-B-4 -->
-<!-- Selected: A -->
-
-[![4-B-4 A-1 · I030 · 4-B-4a_power_summary_terminal.png](<../assets/report/report_images/4-B-4a_power_summary_terminal.png>)](<../assets/report/report_images/4-B-4a_power_summary_terminal.png>)
-
-[![4-B-4 A-2 · I032 · 4-B-4b_power_breakdown_terminal.png](<../assets/report/report_images/4-B-4b_power_breakdown_terminal.png>)](<../assets/report/report_images/4-B-4b_power_breakdown_terminal.png>)
-
-<!-- FIGURE_CHOICES_END 4-B-4 -->
+[![4-B-4](<../assets/report/recapture_20261207/crop/4-B-4_power_summary_breakdown.png>)](<../assets/report/recapture_20261207/crop/4-B-4_power_summary_breakdown.png>)
 
 ## 5. 자체 평가 및 결론
 
