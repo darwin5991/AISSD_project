@@ -59,11 +59,11 @@
 
 실제 데이터 추출/HEX 화면. 작은 글씨와 큰 검은 여백, 파일 목록 누락을 정리할 후보.
 
-![I005](<../assets/report/report_images/2-B-1b_fc2_w0_row4_vim_editor.png>)
+I005
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/2-B-1b_fc2_w0_row4_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w0_row4_vim_editor.png>)
+- report_images/2-B-1b_fc2_w0_row4_vim_editor.png
 
 </details>
 
@@ -85,11 +85,11 @@
 
 실제 데이터 추출/HEX 화면. 작은 글씨와 큰 검은 여백, 파일 목록 누락을 정리할 후보.
 
-![I007](<../assets/report/report_images/2-B-1b_fc2_w1_row5_vim_editor.png>)
+I007
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/2-B-1b_fc2_w1_row5_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w1_row5_vim_editor.png>)
+- report_images/2-B-1b_fc2_w1_row5_vim_editor.png
 
 </details>
 
@@ -111,11 +111,11 @@
 
 실제 데이터 추출/HEX 화면. 작은 글씨와 큰 검은 여백, 파일 목록 누락을 정리할 후보.
 
-![I009](<../assets/report/report_images/2-B-1b_fc2_w2_row6_vim_editor.png>)
+I009
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/2-B-1b_fc2_w2_row6_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w2_row6_vim_editor.png>)
+- report_images/2-B-1b_fc2_w2_row6_vim_editor.png
 
 </details>
 
@@ -137,11 +137,11 @@
 
 실제 데이터 추출/HEX 화면. 작은 글씨와 큰 검은 여백, 파일 목록 누락을 정리할 후보.
 
-![I011](<../assets/report/report_images/2-B-1b_fc2_w3_row7_vim_editor.png>)
+I011
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/2-B-1b_fc2_w3_row7_vim_editor.png](<../assets/report/report_images/2-B-1b_fc2_w3_row7_vim_editor.png>)
+- report_images/2-B-1b_fc2_w3_row7_vim_editor.png
 
 </details>
 
@@ -280,11 +280,11 @@
 
 기존 ID0 비교 로그를 Terminal에 재표시. 새 XSim 실행 또는 GPU 정확도 증빙은 아님.
 
-![I022](<../assets/report/report_images/3-C-5_comparison_terminal.png>)
+I022
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/3-C-5_comparison_terminal.png](<../assets/report/report_images/3-C-5_comparison_terminal.png>)
+- report_images/3-C-5_comparison_terminal.png
 
 </details>
 
@@ -319,11 +319,11 @@
 
 기존 XDC/실제 routed report를 Terminal 또는 Vim에 표시. Vivado 결과 GUI와 구분.
 
-![I025](<../assets/report/report_images/4-B-2_utilization_vim_editor.png>)
+I025
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/4-B-2_utilization_vim_editor.png](<../assets/report/report_images/4-B-2_utilization_vim_editor.png>)
+- report_images/4-B-2_utilization_vim_editor.png
 
 </details>
 
@@ -332,11 +332,11 @@
 
 기존 XDC/실제 routed report를 Terminal 또는 Vim에 표시. Vivado 결과 GUI와 구분.
 
-![I026](<../assets/report/report_images/4-B-3a_xdc_terminal.png>)
+I026
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/4-B-3a_xdc_terminal.png](<../assets/report/report_images/4-B-3a_xdc_terminal.png>)
+- report_images/4-B-3a_xdc_terminal.png
 
 </details>
 
@@ -371,11 +371,11 @@
 
 기존 XDC/실제 routed report를 Terminal 또는 Vim에 표시. Vivado 결과 GUI와 구분.
 
-![I029](<../assets/report/report_images/4-B-3b_timing_vim_editor.png>)
+I029
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/4-B-3b_timing_vim_editor.png](<../assets/report/report_images/4-B-3b_timing_vim_editor.png>)
+- report_images/4-B-3b_timing_vim_editor.png
 
 </details>
 
@@ -397,11 +397,11 @@
 
 기존 XDC/실제 routed report를 Terminal 또는 Vim에 표시. Vivado 결과 GUI와 구분.
 
-![I031](<../assets/report/report_images/4-B-4a_power_summary_vim_editor.png>)
+I031
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/4-B-4a_power_summary_vim_editor.png](<../assets/report/report_images/4-B-4a_power_summary_vim_editor.png>)
+- report_images/4-B-4a_power_summary_vim_editor.png
 
 </details>
 
@@ -423,11 +423,11 @@
 
 기존 XDC/실제 routed report를 Terminal 또는 Vim에 표시. Vivado 결과 GUI와 구분.
 
-![I033](<../assets/report/report_images/4-B-4b_power_breakdown_vim_editor.png>)
+I033
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/4-B-4b_power_breakdown_vim_editor.png](<../assets/report/report_images/4-B-4b_power_breakdown_vim_editor.png>)
+- report_images/4-B-4b_power_breakdown_vim_editor.png
 
 </details>
 
@@ -644,11 +644,11 @@ I049
 
 기존 FC3 group-zoom 재캡처본. evidence/gui 판과 확대 범위/UI가 달라 별도 후보.
 
-![I050](<../assets/report/report_images/fc3_group_zoom.png>)
+I050
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [report_images/fc3_group_zoom.png](<../assets/report/report_images/fc3_group_zoom.png>)
+- report_images/fc3_group_zoom.png
 
 </details>
 
@@ -657,11 +657,11 @@ I049
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I051](<../assets/report/report_images/Fig_1-A_draft.png>)
+I051
 
 원본 2142×1282; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_1-A_draft.png](<../assets/report/report_images/Fig_1-A_draft.png>)
+- report_images/Fig_1-A_draft.png
 
 </details>
 
@@ -670,11 +670,11 @@ I049
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I052](<../assets/report/report_images/Fig_1-B-1_draft.png>)
+I052
 
 원본 2142×1150; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_1-B-1_draft.png](<../assets/report/report_images/Fig_1-B-1_draft.png>)
+- report_images/Fig_1-B-1_draft.png
 
 </details>
 
@@ -683,11 +683,11 @@ I049
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I053](<../assets/report/report_images/Fig_1-B-2a.png>)
+I053
 
 원본 1600×900; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_1-B-2a.png](<../assets/report/report_images/Fig_1-B-2a.png>)
+- report_images/Fig_1-B-2a.png
 - evidence/01_architecture/accumulator_parallel.png
 
 </details>
@@ -697,11 +697,11 @@ I049
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I054](<../assets/report/report_images/Fig_1-B-2b.png>)
+I054
 
 원본 1600×900; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_1-B-2b.png](<../assets/report/report_images/Fig_1-B-2b.png>)
+- report_images/Fig_1-B-2b.png
 - evidence/01_architecture/accumulator_lane.png
 
 </details>
@@ -711,11 +711,11 @@ I049
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I055](<../assets/report/report_images/Fig_1-B-2c.png>)
+I055
 
 원본 1600×900; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_1-B-2c.png](<../assets/report/report_images/Fig_1-B-2c.png>)
+- report_images/Fig_1-B-2c.png
 - evidence/01_architecture/argmax_detail.png
 
 </details>
@@ -739,11 +739,11 @@ I049
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I057](<../assets/report/report_images/Fig_1-B-3b_draft.png>)
+I057
 
 원본 2142×758; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_1-B-3b_draft.png](<../assets/report/report_images/Fig_1-B-3b_draft.png>)
+- report_images/Fig_1-B-3b_draft.png
 
 </details>
 
@@ -929,11 +929,11 @@ I049
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I071](<../assets/report/report_images/Fig_3-B-1_fc2_input_previous_write.png>)
+I071
 
 원본 1936×1048; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_3-B-1_fc2_input_previous_write.png](<../assets/report/report_images/Fig_3-B-1_fc2_input_previous_write.png>)
+- report_images/Fig_3-B-1_fc2_input_previous_write.png
 - evidence/gui/fc2_input_previous_write.png
 
 </details>
@@ -999,11 +999,11 @@ I049
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I076](<../assets/report/report_images/Fig_3-C-1_fc3_input_previous_write.png>)
+I076
 
 원본 1936×1048; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_3-C-1_fc3_input_previous_write.png](<../assets/report/report_images/Fig_3-C-1_fc3_input_previous_write.png>)
+- report_images/Fig_3-C-1_fc3_input_previous_write.png
 - evidence/gui/fc3_input_previous_write.png
 
 </details>
@@ -1082,11 +1082,11 @@ I049
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I082](<../assets/report/report_images/Fig_4-A-1_context.png>)
+I082
 
 원본 1700×2200; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_4-A-1_context.png](<../assets/report/report_images/Fig_4-A-1_context.png>)
+- report_images/Fig_4-A-1_context.png
 
 </details>
 
@@ -1136,11 +1136,11 @@ I049
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I086](<../assets/report/report_images/Fig_4-A-2_full_inside.png>)
+I086
 
 원본 1855×2400; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-A-2_full_inside.png](<../assets/report/report_images/Fig_4-A-2_full_inside.png>)
+- report_images/Fig_4-A-2_full_inside.png
 - evidence/04_implementation/schematics/details/memory_inside.png
 
 </details>
@@ -1205,11 +1205,11 @@ I049
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I091](<../assets/report/report_images/Fig_4-A-3a_full_inside.png>)
+I091
 
 원본 1855×2400; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-A-3a_full_inside.png](<../assets/report/report_images/Fig_4-A-3a_full_inside.png>)
+- report_images/Fig_4-A-3a_full_inside.png
 - evidence/04_implementation/schematics/details/accumulator_inside.png
 
 </details>
@@ -1247,11 +1247,11 @@ I049
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I094](<../assets/report/report_images/Fig_4-A-3b_full_inside.png>)
+I094
 
 원본 1855×2400; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-A-3b_full_inside.png](<../assets/report/report_images/Fig_4-A-3b_full_inside.png>)
+- report_images/Fig_4-A-3b_full_inside.png
 - evidence/04_implementation/schematics/details/argmax_inside.png
 
 </details>
@@ -1261,11 +1261,11 @@ I049
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I095](<../assets/report/report_images/Fig_4-A-4a_4A_mac_lane.png>)
+I095
 
 원본 1936×1048; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-A-4a_4A_mac_lane.png](<../assets/report/report_images/Fig_4-A-4a_4A_mac_lane.png>)
+- report_images/Fig_4-A-4a_4A_mac_lane.png
 - evidence/gui/4A_mac_lane.png
 
 </details>
@@ -1316,11 +1316,11 @@ I049
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I099](<../assets/report/report_images/Fig_4-A-4a_full_inside.png>)
+I099
 
 원본 1855×2400; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-A-4a_full_inside.png](<../assets/report/report_images/Fig_4-A-4a_full_inside.png>)
+- report_images/Fig_4-A-4a_full_inside.png
 - evidence/04_implementation/schematics/details/mac_inside.png
 
 </details>
@@ -1414,11 +1414,11 @@ I049
 
 실제 report 수치를 재작성한 표. Vivado GUI screenshot이 아님.
 
-![I106](<../assets/report/report_images/Fig_4-B-2_existing_table.png>)
+I106
 
 원본 1920×1027; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-B-2_existing_table.png](<../assets/report/report_images/Fig_4-B-2_existing_table.png>)
+- report_images/Fig_4-B-2_existing_table.png
 - evidence/04_implementation/resources/resource_comparison.png
 
 </details>
@@ -1428,11 +1428,11 @@ I049
 
 실제 report 수치를 재작성한 표. Vivado GUI screenshot이 아님.
 
-![I107](<../assets/report/report_images/Fig_4-B-3b_existing_table.png>)
+I107
 
 원본 1920×400; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-B-3b_existing_table.png](<../assets/report/report_images/Fig_4-B-3b_existing_table.png>)
+- report_images/Fig_4-B-3b_existing_table.png
 - evidence/04_implementation/timing/timing_summary.png
 
 </details>
@@ -1442,11 +1442,11 @@ I049
 
 실제 report 수치를 재작성한 표. Vivado GUI screenshot이 아님.
 
-![I108](<../assets/report/report_images/Fig_4-B-4a_existing_table.png>)
+I108
 
 원본 1920×400; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-B-4a_existing_table.png](<../assets/report/report_images/Fig_4-B-4a_existing_table.png>)
+- report_images/Fig_4-B-4a_existing_table.png
 - evidence/04_implementation/power/power_summary.png
 
 </details>
@@ -1456,11 +1456,11 @@ I049
 
 실제 report 수치를 재작성한 표. Vivado GUI screenshot이 아님.
 
-![I109](<../assets/report/report_images/Fig_4-B-4b_existing_table.png>)
+I109
 
 원본 1920×691; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_4-B-4b_existing_table.png](<../assets/report/report_images/Fig_4-B-4b_existing_table.png>)
+- report_images/Fig_4-B-4b_existing_table.png
 - evidence/04_implementation/power/power_breakdown.png
 
 </details>
@@ -1717,11 +1717,11 @@ I114
 
 MNIST test ID0의 실제 픽셀 이미지(7). 2-B-2 선택 보조; Accuracy 증빙 아님.
 
-![I129](<../assets/report/report_images/ID0_actual_pixels.png>)
+I129
 
 원본 280×280; 같은 픽셀 파일 1개.
 
-- [report_images/ID0_actual_pixels.png](<../assets/report/report_images/ID0_actual_pixels.png>)
+- report_images/ID0_actual_pixels.png
 
 </details>
 
@@ -1964,11 +1964,11 @@ I146
 
 이전 아키텍처/메모리 일정/모듈 설명 그림. Tester/IC·FSM 상세·별도 표 범위는 원본 Figure 요구와 대조.
 
-![I148](<../assets/report/evidence/01_architecture/dma_detail.png>)
+I148
 
 원본 1600×900; 같은 픽셀 파일 1개.
 
-- [evidence/01_architecture/dma_detail.png](<../assets/report/evidence/01_architecture/dma_detail.png>)
+- evidence/01_architecture/dma_detail.png
 
 </details>
 
@@ -1977,11 +1977,11 @@ I146
 
 이전 아키텍처/메모리 일정/모듈 설명 그림. Tester/IC·FSM 상세·별도 표 범위는 원본 Figure 요구와 대조.
 
-![I149](<../assets/report/evidence/01_architecture/gemm_detail.png>)
+I149
 
 원본 1600×900; 같은 픽셀 파일 1개.
 
-- [evidence/01_architecture/gemm_detail.png](<../assets/report/evidence/01_architecture/gemm_detail.png>)
+- evidence/01_architecture/gemm_detail.png
 
 </details>
 
@@ -2211,11 +2211,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Lane schematic PDF export. 세로 여백/회전된 배치/조밀한 선의 정리 필요.
 
-![I167](<../assets/report/evidence/04_implementation/schematics/details/accumulator_lane.png>)
+I167
 
 원본 1855×2400; 같은 픽셀 파일 1개.
 
-- [evidence/04_implementation/schematics/details/accumulator_lane.png](<../assets/report/evidence/04_implementation/schematics/details/accumulator_lane.png>)
+- evidence/04_implementation/schematics/details/accumulator_lane.png
 
 </details>
 
@@ -2263,11 +2263,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I171](<../assets/report/evidence/gui/fc1_bias_load.png>)
+I171
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc1_bias_load.png](<../assets/report/evidence/gui/fc1_bias_load.png>)
+- evidence/gui/fc1_bias_load.png
 
 </details>
 
@@ -2276,11 +2276,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I172](<../assets/report/evidence/gui/fc1_compute_full.png>)
+I172
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc1_compute_full.png](<../assets/report/evidence/gui/fc1_compute_full.png>)
+- evidence/gui/fc1_compute_full.png
 
 </details>
 
@@ -2289,11 +2289,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I173](<../assets/report/evidence/gui/fc1_input_full.png>)
+I173
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc1_input_full.png](<../assets/report/evidence/gui/fc1_input_full.png>)
+- evidence/gui/fc1_input_full.png
 
 </details>
 
@@ -2302,11 +2302,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I174](<../assets/report/evidence/gui/fc1_weights_full.png>)
+I174
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc1_weights_full.png](<../assets/report/evidence/gui/fc1_weights_full.png>)
+- evidence/gui/fc1_weights_full.png
 
 </details>
 
@@ -2315,11 +2315,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I175](<../assets/report/evidence/gui/fc2_bias_load.png>)
+I175
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc2_bias_load.png](<../assets/report/evidence/gui/fc2_bias_load.png>)
+- evidence/gui/fc2_bias_load.png
 
 </details>
 
@@ -2328,11 +2328,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I176](<../assets/report/evidence/gui/fc2_compute_full.png>)
+I176
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc2_compute_full.png](<../assets/report/evidence/gui/fc2_compute_full.png>)
+- evidence/gui/fc2_compute_full.png
 
 </details>
 
@@ -2354,11 +2354,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I178](<../assets/report/evidence/gui/fc2_weights_full.png>)
+I178
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc2_weights_full.png](<../assets/report/evidence/gui/fc2_weights_full.png>)
+- evidence/gui/fc2_weights_full.png
 
 </details>
 
@@ -2367,11 +2367,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I179](<../assets/report/evidence/gui/fc3_bias_load.png>)
+I179
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc3_bias_load.png](<../assets/report/evidence/gui/fc3_bias_load.png>)
+- evidence/gui/fc3_bias_load.png
 
 </details>
 
@@ -2380,11 +2380,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I180](<../assets/report/evidence/gui/fc3_compute_full.png>)
+I180
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc3_compute_full.png](<../assets/report/evidence/gui/fc3_compute_full.png>)
+- evidence/gui/fc3_compute_full.png
 
 </details>
 
@@ -2406,11 +2406,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 Vivado WDB 화면. 레이어/주소/전이 구간을 확인함; 전체/확대·이전 write 차이를 구분.
 
-![I182](<../assets/report/evidence/gui/fc3_weights_full.png>)
+I182
 
 원본 1936×1048; 같은 픽셀 파일 1개.
 
-- [evidence/gui/fc3_weights_full.png](<../assets/report/evidence/gui/fc3_weights_full.png>)
+- evidence/gui/fc3_weights_full.png
 
 </details>
 
@@ -2664,4 +2664,4 @@ X27
 추가 build 사본 중 앞선 대표 이미지와 동일 픽셀인 파일:
 
 - 99_build/final_project/gui_preview_verified/fc3_group_zoom.png → [00_docs/final_project/evidence/gui/fc3_group_zoom.png](<../assets/report_figures/fc3_group_zoom.png>)
-- 99_build/final_project/gui_replay_final/fc3_group_zoom.png → [00_docs/final_project/report_images/fc3_group_zoom.png](<../assets/report/report_images/fc3_group_zoom.png>)
+- 99_build/final_project/gui_replay_final/fc3_group_zoom.png → 00_docs/final_project/report_images/fc3_group_zoom.png
