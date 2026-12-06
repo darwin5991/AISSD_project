@@ -7,7 +7,7 @@
 
 | Slide | 제목 / 필수 공지 항목 | 핵심 키워드 (2–3) | 그림·표 | 구두 설명 포인트 (대본 아님) | 시간 |
 |---|---|---|---|---|---:|
-| 1 | 전체 아키텍처 / 설계 가정·Dataflow·PE·memory | 4×4 GEMV / broadcast·stationary / 7-bank BMEM | [전체](<../assets/report/evidence/01_architecture/architecture.png>), [Memory](<../assets/report/evidence/01_architecture/memory_detail.png>) | M1/K·N 범위, logical470428B vs physical109.5tiles, Tester 외부 | 95초 |
+| 1 | 전체 아키텍처 / 설계 가정·Dataflow·PE·memory | 4×4 GEMV / broadcast·stationary / 7-bank BMEM | 전체, Memory | M1/K·N 범위, logical470428B vs physical109.5tiles, Tester 외부 | 95초 |
 | 2 | 팀원별 역할 | MAC / Accumulator / Memory·통합 | 보고서6절 역할 표 (이름 공란 확인) | 3인 핵심IP + 본인 GEMM/DMA/ARGMAX/Top/Tester/SW검증, 사실 근거만 | 40초 |
 | 3 | MNIST 연산 수행 과정 / data load·tiling | Layer-wise LOAD / A↔B / Golden compare | [실행순서](<../assets/diagrams/png/layerwise_schedule.png>), [FC3 파형](<../assets/report_figures/fc3_compute.png>), [결과](<../assets/report_figures/comparison.png>) | input1회, W4bank/Bias 재사용, output group G×input tile Q, FC3 10→12 padding, sample0만 기능검증 | 110초 |
 | 4 | 설계 결과 / timing·resource·accuracy | 100MHz / WNS+0.470 / BRAM81.11% | 자원, Timing, Power | LUT3502/FF1179/DSP0, vectorless0.127W, GEMM25222/4134/105, Accuracy 빈칸 | 105초 |

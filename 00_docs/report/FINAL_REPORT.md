@@ -17,7 +17,7 @@
 
 *Figure: Block Diagram of AI Accelerator*
 
-[![1-A](<../assets/report/evidence/01_architecture/architecture.png>)](<../assets/report/evidence/01_architecture/architecture.png>)
+[![1-A](<../assets/diagrams/png/D01_Accelerator.png>)](<../assets/diagrams/png/D01_Accelerator.png>)
 
 본 AI 가속기는 MNIST 손글씨 분류를 위한 MLP의 FC Layer 연산을 수행하도록 설계하였다. GEMV 기반의 연산 구조를 사용하며, 연산 크기, 데이터의 시작 주소 및 후처리 설정을 변경하여 동일한 하드웨어를 여러 FC Layer에서 사용할 수 있다.
 
@@ -37,7 +37,7 @@ FC3의 Output Channel 수는 10개로, 병렬 연산 단위인 4의 배수가 �
 
 *Figure: Block Diagram of Essential Blocks (Student 1)*
 
-[![1-B-1](<../assets/report/evidence/01_architecture/memory_detail.png>)](<../assets/report/evidence/01_architecture/memory_detail.png>)
+[![1-B-1](<../assets/diagrams/png/D02_Memory_Wrapper.png>)](<../assets/diagrams/png/D02_Memory_Wrapper.png>)
 
 Memory Wrapper는 Weight, Bias, Input 및 Output Activation을 저장하고 각 연산 모듈에 필요한 데이터를 공급한다. DMA를 통해 외부 메모리와 내부 SRAM 사이의 데이터 전송이 이루어진다. Partial Sum은 Accumulator Register에 유지되므로 별도의 Partial Sum 저장용 SRAM은 사용하지 않는다.
 
@@ -55,7 +55,11 @@ SRAM의 용량은 목표 모델의 전체 파라미터와 각 Buffer에 저장�
 
 *Figure: Block Diagram of Essential Blocks (Student 2)*
 
-[![1-B-2](<../assets/report/report_images/image3.png>)](<../assets/report/report_images/image3.png>)
+[![1-B-2](<../assets/diagrams/png/D03_Accumulator_Parallel.png>)](<../assets/diagrams/png/D03_Accumulator_Parallel.png>)
+
+[![1-B-2](<../assets/diagrams/png/D04_Accumulator_Lane.png>)](<../assets/diagrams/png/D04_Accumulator_Lane.png>)
+
+[![1-B-2](<../assets/diagrams/png/D05_ARGMAX.png>)](<../assets/diagrams/png/D05_ARGMAX.png>)
 
 Accumulator & Postprocess는 4개의 독립적인 병렬 연산 Lane으로 구성된다. 각 Lane에는 32-bit Accumulator Register, Result Register 및 후처리 회로가 있으며, MAC Array에서 전달된 32-bit Partial Sum 4개를 입력받아 8-bit Output 4개를 생성한다.
 
@@ -71,7 +75,11 @@ ARGMAX는 지정된 시작 주소에서 SRAM의 32-bit Word를 읽고, 유지된
 
 *Figure: Block Diagram of Essential Blocks (Student 3)*
 
-[![1-B-3](<../assets/report/report_images/Fig_1-B-3a.png>)](<../assets/report/report_images/Fig_1-B-3a.png>)
+[![1-B-3](<../assets/diagrams/png/D06_MAC_Parallel.png>)](<../assets/diagrams/png/D06_MAC_Parallel.png>)
+
+[![1-B-3](<../assets/diagrams/png/D07_MAC_Lane.png>)](<../assets/diagrams/png/D07_MAC_Lane.png>)
+
+[![1-B-3](<../assets/diagrams/png/D08_DMA.png>)](<../assets/diagrams/png/D08_DMA.png>)
 
 MAC Array는 Signed 8-bit Input 4개와 Weight 16개를 입력받아 4개의 Output Channel에 대한 Partial Sum을 병렬로 생성한다. 4×4 PE 구조로 총 16개의 병렬 곱셈기와 4개의 Output Lane을 구성하였으며, 각 Lane의 곱셈 결과 4개는 Adder Tree를 통해 합산되어 32-bit Partial Sum으로 출력된다. 동일한 Input 4개를 4개의 Output Lane에서 공유함으로써 Input의 Spatial Reuse를 활용하고 SRAM 접근량을 줄일 수 있다. 이에 필요한 피연산자는 Activation Buffer와 4개의 Weight Bank를 통해 공급한다.
 
@@ -87,7 +95,7 @@ DMA는 외부 DMEM과 내부 SRAM 사이의 데이터 전송을 담당하며, 32
 
 *Figure: Block Diagram of Essential Blocks (Student 4)*
 
-[![1-B-4](<../assets/report/report_images/Fig_1-B-4_draft.png>)](<../assets/report/report_images/Fig_1-B-4_draft.png>)
+[![1-B-4](<../assets/diagrams/png/D09_GEMM_Controller.png>)](<../assets/diagrams/png/D09_GEMM_Controller.png>)
 
 GEMM Controller는 각 연산 모듈의 동작과 메모리 접근을 제어한다. 연산을 시작할 때 Input 및 Output Channel 수(K, N), Input, Weight, Bias 및 Output의 시작 주소, Activation Buffer의 선택 정보와 Bias Shift, Output Shift 및 ReLU 설정을 입력받아 하나의 FC Layer 연산을 수행한다.
 
@@ -105,7 +113,7 @@ Input의 주소는 연산 중 순차적으로 증가하고, 다음 4개 Output C
 
 *Figure: AI Model Overview*
 
-[![2-A](<../assets/report/report_images/Fig_2-A_draft.png>)](<../assets/report/report_images/Fig_2-A_draft.png>)
+[![2-A](<../assets/diagrams/png/D10_MNIST_MLP.png>)](<../assets/diagrams/png/D10_MNIST_MLP.png>)
 
 가속 대상 모델은 MNIST 손글씨 숫자 분류를 위한 MLP(Multi-Layer Perceptron)이다. 28×28 크기의 이미지를 784개의 Input Channel로 변환하여 FC1(784→512), FC2(512→128) 및 FC3(128→10)의 연산을 순차적으로 수행한다. FC1과 FC2의 연산 이후에는 ReLU를 적용하며, FC3의 출력에 대해 ARGMAX를 수행하여 최종 분류 결과를 산출한다.
 
@@ -185,7 +193,9 @@ Python에서 양자화된 Weight, Bias 및 Input Activation을 이용하여 각 
 
 *Figure: AI 연산용 메모리 접근 방법 및 과정*
 
-[![2-C](<../assets/report/report_images/Fig_2-Ca_draft.png>)](<../assets/report/report_images/Fig_2-Ca_draft.png>)
+[![2-C](<../assets/diagrams/png/D11_Memory_Map.png>)](<../assets/diagrams/png/D11_Memory_Map.png>)
+
+[![2-C](<../assets/diagrams/png/D12_Memory_Access.png>)](<../assets/diagrams/png/D12_Memory_Access.png>)
 
 Python에서 생성한 `dmem.hex`를 이용하여 가속기 외부의 DMEM을 초기화한다. 외부 DMEM에는 Weight Bank별 데이터 영역과 Bias, Input 및 Result 영역을 할당하며, 가속기 내부 SRAM의 주소 공간은 Buffer A, Buffer B, Weight Bank 0~3 및 Bias Bank로 구분한다. 각 데이터의 접근 주소는 해당 영역의 Base Address와 레이어별 Offset을 이용하여 계산한다.
 

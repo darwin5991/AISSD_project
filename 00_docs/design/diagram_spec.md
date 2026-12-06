@@ -1,4 +1,4 @@
-# Block Diagram Design Guidelines — v2
+# Block Diagram Design Guidelines — v3
 
 ## 목적과 참조 우선순위
 - 최종 MNIST MLP 가속기의 기능과 데이터 흐름을 이해시키는 기술 도식. 실제 Vivado Schematic이나 검증 화면이 아니다.
@@ -10,7 +10,7 @@
 ## 그림에 표시할 정보와 제작 참고 정보의 구분
 - 각 상세 명세의 **그림에 포함**은 시각화에 필요한 최소 구성이다. **제작 참고(그림에 넣지 않아도 됨)**는 정확한 연결과 생략을 위한 배경 지식이다. 텍스트를 그대로 그림에 옮기지 않는다.
 - 핵심 데이터 경로, 저장 요소, 연산기 및 필요한 선택/피드백을 우선한다. 순수 제어·카운터·FSM·주소 bit slicing은 기능을 이해하는 데 필요하지 않으면 생략한다.
-- 제어 자체가 설명 대상인 D09에서는 설정·반복 제어·주소/타이밍 생성이라는 기능 블록만 남긴다. DMA도 데이터·주소 전달 관계만 핵심으로 표시한다.
+- 제어 자체가 설명 대상인 D09에서는 설정·Input Word/Output Group Counter·주소 생성·제어 신호 생성 블록을 구체적으로 표시한다. DMA(D08)는 상단 주소 생성과 하단 양방향 32b 데이터 전달 경로만 핵심으로 단순화한다.
 - 여러 실제 소자를 기능 블록 하나로 묶거나, 반복 회로를 대표 1개로 표시할 수 있다. 다만 존재하지 않는 연산/저장 단계 또는 잘못된 연결을 그려서는 안 된다. 생략한 입력·제어가 데이터 경로를 대신하는 것처럼 그리지 않는다.
 - 전체 구조는 모듈 단위, 병렬 구조는 Lane 단위, 내부 구조는 필요한 연산기·Register 단위. 동일 회로를 모든 Lane에서 반복하지 않는다.
 
@@ -19,7 +19,7 @@
 - 교수님 그림에 가까운 디지털 회로 표기. Register는 동일한 D/Q 직사각형 기호, 필요 시 Clock 삼각형만 표시. 레지스터 블록 내부에는 해당 레지스터의 이름(제목)을 직접 적으며, 기호와 색상으로 레지스터임을 파악할 수 있으므로 `"Register"` 텍스트 라벨은 생략한다. MUX는 표준 선택기, Multiplier/Adder는 ×/+, Comparator는 >. SRAM은 직사각형. D/Q 기호는 실제 저장 요소에만 사용한다.
 - 영어 라벨, 통일된 산세리프 글꼴·선 두께·화살표. 한글 담당자 이름은 원문 유지. 긴 설명 대신 기호와 연결선으로 이해할 수 있게 한다.
 - 데이터 흐름은 가능한 좌→우, 선은 수평/수직 위주. 접점과 단순 교차 구분. 데이터는 실선, 꼭 필요한 제어는 얇은 점선. 레지스터 및 기능 블록 내부에는 비트 수를 표기하지 않고 블록 이름만 표시하며, 비트 폭(`8b`, `32b`, `4×8b` 등)은 연결선(wire/path) 위에 간단히 표기한다. 모든 선마다 폭을 반복하지 않는다.
-- 모듈의 외곽 경계와 내부 하위 모듈(Sub-module)의 경계를 구분하는 박스를 명시적으로 표시한다. 전체 제목, 문장, Legend, 장식, 그림자, 입체 효과, 임의 강조 박스, 포트 이름의 별도 박스는 제외. Clock/Reset 공통 배선 생략.
+- 모듈의 외곽 경계와 내부 하위 모듈(Sub-module)의 경계를 구분하는 박스를 명시적으로 표시한다. 전체 제목, 문장, Legend, 장식, 그림자, 입체 효과, 임의 강조 박스, 포트 이름의 별도 박스는 제외. 내부 Clock/Reset 공통 배선은 생략(단 D01 Top 외부 I/O 포트 묶음 표기는 예외).
 - 도식 내 불필요한 빈 공간이나 한쪽 쏠림이 없도록 블록 크기와 좌우 밀도의 균형을 맞춘다.
 - 32b packed word와 4×8b 병렬 데이터 구분. 주소 폭과 데이터 폭을 혼동하지 않는다. 실제 없는 레지스터, FIFO, MUX, 연산기를 추가하지 않는다.
 
@@ -32,19 +32,19 @@
 
 ---
 
-# Block Diagram Image List — v2
+# Block Diagram Image List — v3
 
 | ID | 공식 Figure 위치 | 제작 대상 | 그림에 보일 핵심 | 참고 |
 |---|---|---|---|---|
-| D01 | 1-A | Accelerator Architecture | 6개 블록 및 연결, 담당자 | R01, R03, R07 |
+| D01 | 1-A | Accelerator Architecture | 6개 블록 및 연결, 외부 I/O, 담당자 | R01, R03, R07 |
 | D02 | 1-B-1 | Memory Wrapper | 7 Bank, 접근 선택, A/B 버퍼 선택 | R01, R03 |
 | D03 | 1-B-2 | Accumulator Parallel | 4 Lane, 입력 분기, Output Pack | R01, R04 |
 | D04 | 1-B-2 | Accumulator Single Lane | Bias Align, 피드백, Result, 후처리 | R01, R05 |
 | D05 | 1-B-2 | ARGMAX | Byte Select, signed Compare, Best Record | R01, R09 |
 | D06 | 1-B-3 | MAC Array Parallel | Input 공유, 4개 Dot Product | R01, R04 |
 | D07 | 1-B-3 | MAC Single Lane | 4 곱셈, Sign Extend, Product, Adder Tree | R01, R05 |
-| D08 | 1-B-3 | DMA | 양방향 데이터 경로, 주소 생성, LOAD/STORE | R01, R06, R08 |
-| D09 | 1-B-4 | GEMM Controller | 설정, 반복·주소·타이밍 제어 | R01, R03, R06 |
+| D08 | 1-B-3 | DMA | 주소 생성(상단), 32b 양방향 Data 경로(하단), LOAD/STORE | R01, R06, R08 |
+| D09 | 1-B-4 | GEMM Controller | 설정, Input/Output Counter, 주소·제어 신호 생성 | R01, R03, R06 |
 | D10 | 2-A | MNIST MLP | FC1/2/3, ReLU, ARGMAX | R01, R02 |
 | D11 | 2-C | Memory Map | 외부/내부 주소 배치 | R01, R07 |
 | D12 | 2-C | Memory Access | TB 내 DMEM↔Top Module(DMA)↔7 Bank 양방향 접근 | R01, R07, R08 |
@@ -58,20 +58,27 @@
 **배치 및 레퍼런스:** 1-A; R01, R03, R07
 
 ## 그림에 포함
-- Top 경계 내부에 Memory Wrapper, MAC Array, Accumulator & Postprocess, ARGMAX, DMA, GEMM Controller의 6개 블록.
-- DMEM 인터페이스 ↔ DMA ↔ Memory Wrapper (32b).
-- Memory Wrapper → MAC: Input 32b / Weight 128b. Memory Wrapper → Accumulator: Bias 32b. MAC → Accumulator: Partial Sum 4×32b. Accumulator → Memory Wrapper: Output 32b.
-- Memory Wrapper → ARGMAX: 32b. ARGMAX → 외부: Index 4b. GEMM Controller에서 Memory Wrapper/MAC/Accumulator로 주요 제어 점선.
+- Top 외곽 경계 내부에 Memory Wrapper, MAC Array, Accumulator & Postprocess, ARGMAX, DMA, GEMM Controller의 6개 하위 모듈 블록.
+- Top 모듈의 외부 입출력 인터페이스를 기능 단위로 묶어 간결하게 표시하고, 실제로 연결되는 내부 모듈과의 연결 관계를 명확히 표현:
+  - **Clock / Reset**: Top 경계 외부 입력 포트 묶음으로 표시(내부 개별 블록으로의 공통 배선은 생략).
+  - **Control / Configuration Input**: DMA(전송 설정/Start), GEMM Controller(연산 설정/Start), ARGMAX(Length/Start), Memory Wrapper(Memory Owner 선택) 등 실제 제어·설정 대상 내부 모듈로 연결.
+  - **External DMEM Interface**: 외부 DMEM ↔ DMA 양방향 32b 데이터·주소 인터페이스.
+  - **Done / Status / Prediction Output**: DMA Done, GEMM Controller Done, ARGMAX Done/Status 및 Prediction(Index 4b)이 각 실제 생성 모듈(DMA, GEMM Controller, ARGMAX)에서 외부로 출력.
+- 내부 데이터 경로:
+  - DMA ↔ Memory Wrapper (32b).
+  - Memory Wrapper → MAC Array: Input 32b / Weight 128b. Memory Wrapper → Accumulator & Postprocess: Bias 32b. MAC Array → Accumulator & Postprocess: Partial Sum 4×32b. Accumulator & Postprocess → Memory Wrapper: Output 32b.
+  - Memory Wrapper → ARGMAX: 32b.
+  - GEMM Controller에서 Memory Wrapper / MAC Array / Accumulator & Postprocess로 주요 제어 점선.
 - 담당자 작은 라벨: 권준형(Memory Wrapper), 서동민(Accumulator & Postprocess, ARGMAX), 최우은(MAC Array, DMA), 홍동의(GEMM Controller, Top).
 
 ## 제작 참고 (그림에 넣지 않아도 됨)
-- Input/Weight/Bias Word는 필요한 곳에서 8b 단위로 unpack된다. MAC의 PSUM Valid도 Accumulator에 전달된다. 외부에서 DMA/GEMM/ARGMAX를 개별 시작시키고 Memory Owner를 선택한다. GEMM Controller가 DMA 또는 ARGMAX를 지휘하는 구조는 아니다. ARGMAX 읽기 요청은 Memory Wrapper로 돌아간다. 이 제어는 포트 라벨 또는 생략으로 처리 가능.
+- Input/Weight/Bias Word는 필요한 곳에서 8b 단위로 unpack된다. MAC의 PSUM Valid도 Accumulator에 전달된다. 외부에서 DMA/GEMM/ARGMAX를 개별 시작시키고 Memory Owner를 선택한다. GEMM Controller가 DMA 또는 ARGMAX를 지휘하는 구조는 아니다. ARGMAX 읽기 요청은 Memory Wrapper로 돌아간다. 외부 Control/Configuration 및 Done/Status 포트는 개별 신호를 모두 나열하지 않고 기능 그룹으로 묶어 실제 연결 대상 모듈과 대응시킨다.
 
 ## 배치 및 생략
-- Memory Wrapper–MAC–Accumulator를 주 흐름으로 배치하고 Output의 복귀선을 명확히 표현. GEMM은 아래, DMA와 ARGMAX는 주변. Tester/Instruction Controller, SRAM 내부, 개별 Register, 주소표, ISA, 성능값 제외. Bias는 MAC이 아니라 Accumulator로 연결.
+- Memory Wrapper–MAC Array–Accumulator & Postprocess를 주 흐름으로 배치하고 Output의 복귀선을 명확히 표현. GEMM Controller는 아래, DMA와 ARGMAX는 주변. 외부 입력 인터페이스는 주로 좌측/하단, 외부 출력 인터페이스는 우측으로 기능 단위 그룹화하여 좌우 균형을 유지한다. Tester와 Instruction Controller 자체는 그리지 않는다. SRAM 내부, 개별 Register, 주소표, ISA, 성능값, 내부 Clock/Reset 공통 배선 제외. Bias는 MAC이 아니라 Accumulator로 연결.
 
 ## 최종 확인
-- 공통 가이드에 맞는 최소한의 라벨, 실제 데이터 방향 및 저장/연산 경계인지 검토. 제작 참고의 정보를 모두 그림에 넣지 않는다.
+- 공통 가이드에 맞는 최소한의 라벨, Top 외부 입출력 인터페이스의 기능별 묶음과 실제 내부 모듈 연결, 데이터 방향 및 저장/연산 경계인지 검토. 제작 참고의 정보를 모두 그림에 넣지 않는다.
 
 ---
 
@@ -204,19 +211,23 @@
 **배치 및 레퍼런스:** 1-B-3; R01, R06, R08
 
 ## 그림에 포함
-- External DMEM ↔ DMA(외곽 경계) ↔ Internal SRAM Interface. 공통 32b 단일 양방향 데이터 경로.
-- Read Data MUX와 분리된 단방향 배선 대신, `LOAD / STORE` 신호에 따라 방향만 전환되는 단일 양방향 데이터 경로(`External DMEM ↔ Write Data ↔ Internal SRAM`)로 단순화(양방향 화살표 사용 또는 방향 표시 생략).
-- 주소 경로는 `Src / Dst / Len`을 저장해 `Address Generation`에서 주소를 생성하고, `LOAD / STORE` 신호에 따라 DMEM 주소와 SRAM 주소의 Read/Write 역할이 전환되는 구조로 간결하게 표현.
-- 레지스터 내부에는 이름(`Write Data`, `Src / Dst / Len` 등)만 직접 표기하고 `"Register"` 라벨과 내부 비트 수는 생략하며, 비트 폭은 연결선 위에 표기.
+- External DMEM ↔ DMA(외곽 경계) ↔ Internal SRAM Interface 구조. 아래 세 가지 핵심 동작이 명확히 드러나도록 최대한 단순하게 표현한다.
+- **상단 — 주소 생성부(권장 배치):**
+  - `src`, `dst`, `len`을 저장하는 레지스터(내부에는 이름만 표기하고 `"Register"` 텍스트와 비트 수는 생략)와 이를 기반으로 주소를 생성하는 `Address Generation` 블록.
+  - `LOAD / STORE` 설정 신호에 따라 DMEM 주소와 SRAM 주소의 Source(Read)/Destination(Write) 역할이 서로 바뀌는 구조가 드러나도록 연결.
+- **하단 — 데이터 전달 경로(권장 배치):**
+  - External DMEM과 Internal SRAM의 Data Port가 연결되어 있으며, 그 사이에 32-bit `Data`(또는 `Write Data`) 레지스터가 존재하는 단일 경로.
+  - 데이터 경로는 양방향 화살표 또는 방향 표시 없는 연결선으로 표현하며, 비트 폭 `32b`는 레지스터 내부가 아닌 연결선 위에 표기.
+  - `LOAD / STORE` 설정에 따라 Source와 Destination이 전환되어(LOAD: DMEM→SRAM, STORE: SRAM→DMEM) 동일 데이터 경로를 재사용함이 이해되도록 표시.
 
 ## 제작 참고 (그림에 넣지 않아도 됨)
-- 실제 DMA는 Source/Destination Cursor를 읽기 요청마다 +4 증가, 남은 Word 수 감소. Destination Cursor는 Response Address Register에 먼저 보존; 다음 cycle에 Write Address Register와 Write Data Register를 함께 저장. Read Request R → Capture R+1 → Write R+2. 방향 설정으로 같은 경로를 LOAD/STORE에 재사용. 마지막 Write 이후 Done. 주소와 Length는 Byte 단위. 이 정보는 세부 구현 정확성을 위한 것으로 Cursor별 배선/Remaining Counter/상태/Valid를 모두 그릴 필요 없음.
+- 실제 DMA는 Source/Destination Cursor를 읽기 요청마다 +4 증가시키고 남은 Word 수를 감소시킨다. Destination Cursor는 Response Address Register에 먼저 보존한 뒤 다음 cycle에 Write Address Register와 Write Data Register를 함께 저장한다(Read Request R → Capture R+1 → Write R+2). 방향 설정(LOAD/STORE)으로 같은 32b 경로를 양방향 전송에 재사용하며, 마지막 Write 이후 Done을 출력한다. 주소와 Length는 Byte 단위다. 이 정보는 실제 구현과 모순되는 연결을 피하기 위한 배경지식이며, 도식에는 그리지 않는다.
 
 ## 배치 및 생략
-- 두 메모리 사이에 단일 양방향 데이터 경로, 아래 또는 위에 주소 경로를 좌우 균형 있게 배치. Read Data MUX 및 분리된 LOAD/STORE 단방향 데이터 루프는 그리지 않는다. 주소 경로에서도 `LOAD / STORE`에 따른 Read/Write 역할 전환만 간결하게 표시하며, 주소 저장을 단순화할 때 추가 지연이나 데이터와 주소가 다른 요청에서 온다는 인상을 주지 않는다. FSM, +4 회로 개별 표시, Counter, AXI, Burst, FIFO, 성능 수치 제외.
+- 주소 생성부는 상단, 데이터 전달 경로는 하단에 배치하고 좌우 여백과 밀도의 균형을 맞춘다. 세부 MUX(Read Data MUX 등), 주소 지연 Register(Response/Write Address Register), FSM, 개별 +4 회로, Counter, Valid 신호, AXI, Burst, FIFO, 성능 수치는 동작 이해에 필수적이지 않으므로 생략한다. 단, 실제 구현과 모순되는 가상의 데이터/주소 연결이나 존재하지 않는 저장 단계는 만들지 않는다.
 
 ## 최종 확인
-- 공통 가이드에 맞는 최소한의 라벨, 실제 데이터 방향 및 저장/연산 경계인지 검토. 제작 참고의 정보를 모두 그림에 넣지 않는다.
+- 공통 가이드에 맞는 최소한의 라벨, `src/dst/len` 기반 주소 생성, 32-bit Data 레지스터 중심의 양방향 데이터 경로, `LOAD / STORE`에 따른 Source/Destination 전환이 간결하고 모순 없이 드러나는지 검토. 제작 참고의 정보를 모두 그림에 넣지 않는다.
 
 ---
 
@@ -225,19 +236,41 @@
 **배치 및 레퍼런스:** 1-B-4; R01, R03, R06
 
 ## 그림에 포함
-- GEMM Controller 외곽 경계 내부에 Start / Configuration → `Configuration` 레지스터 → Loop / Address Control 및 Timing Control. 세 가지 기능이 보이는 간단한 제어 구조. 레지스터 블록 내부에는 이름(`Configuration`)만 적고 `"Register"` 텍스트는 생략.
-- Address Control → Memory Wrapper: Input/Weight/Bias/Output Address 및 Buffer Select.
-- Timing Control → Memory Wrapper/MAC/Accumulator: Read/Write, Valid, Bias/Result 제어. Done → 외부.
-- 설정값은 K/N, Base Address, Postprocess Config 정도의 짧은 그룹 라벨만.
+- GEMM Controller 외곽 경계 내부를 **상위 구조 중심의 4개 핵심 블록**과 간결한 블록 간 연결만으로 표현한다. 레지스터 영역에만 연한 파란색(`#CDE5F4`)을 적용하고, 블록 내부에 `"Register"` 텍스트와 비트 수는 표기하지 않는다.
+- **1. Configuration** (하나의 큰 레지스터 블록 또는 영역 — 연한 파란색 `#CDE5F4` 적용, 개별 작은 레지스터로 세세히 분리하지 않음):
+  - 저장 항목: `Input / Output Size`, `Input Base Address`, `Weight Base Address`, `Bias Base Address`, `Output Base Address`, `Bias Shift`, `Output Shift`, `ReLU Enable`, `Buffer Select`
+- **2. Loop Counters** (하나의 영역 안에 두 Counter 블록과 최소한의 관계 화살표만 간결히 배치):
+  - `Input Word Counter`
+  - `Output Group Counter`
+  - 두 Counter 사이의 간단한 화살표와 `end`, `next group`, `reset` 정도의 최소 표기로 반복 관계 표현(한 Output Group 내 Input Word Counter 반복 → 완료 시 Output Group Counter 증가 → Group 전환 시 Input Word Counter 초기화).
+  - Counter 값이 `Address Generation`과 `Control Signal Generation`으로 전달됨이 보이게 연결.
+- **3. Address Generation** (하나의 블록 또는 영역):
+  - Base Address와 Counter를 이용해 4개 주소를 생성하여 `Memory Wrapper`로 전달.
+  - 우측 출력: `Input Address`, `Weight Address`, `Bias Address`, `Output Address` (4개 출력으로 간결히 표시).
+- **4. Control Signal Generation** (하나의 블록 또는 영역):
+  - GEMM 진행 상태에 따라 주요 제어 신호(`SRAM Control`, `MAC Input Valid`, `Bias Load`, `Result Load`, `Output Write`, `Done`)를 생성.
+  - 제어 신호를 하나씩 길게 뽑지 않고 연결 대상별(`to Memory Wrapper`, `to MAC Array`, `to Accumulator & Postprocess`, `Done`)로 묶어서 간결하게 출력.
+- **블록 간 연결 관계 ("설정값 + 반복 정보 → 주소 / 제어 신호 생성"의 전체 흐름):**
+  - `Configuration` → `Loop Counters`
+  - `Configuration` → `Address Generation`
+  - `Configuration` → `Control Signal Generation`
+  - `Loop Counters` → `Address Generation`
+  - `Loop Counters` → `Control Signal Generation`
+  - `Address Generation` → `Memory Wrapper`
+  - `Control Signal Generation` → 각 대상 모듈 (`to Memory Wrapper`, `to MAC Array`, `to Accumulator & Postprocess`, `Done`)
 
 ## 제작 참고 (그림에 넣지 않아도 됨)
-- Input Word 반복 K/4, Output Group ceil(N/4); Input 주소는 그룹마다 시작점으로 복귀, Weight 주소는 연속 증가하고 4 Bank 공통. Bias/Output은 그룹마다 1 Word 증가. Output Group은 저장 시점에 맞게 지연. 실제 Word 주소 Input/Output/Bias 8b, Weight 15b. Read +1 MAC Valid, 그룹 마지막 Read +5 Result Load, +6 Output Write, 다음 Bias 초기화는 이전 결과 저장과 중첩, 그룹 전환 Read gap 1 cycle. 마지막 저장 후 Done. 이 시간·폭·수식은 화면에 반드시 넣을 정보가 아님.
+- Input Word 반복 횟수는 `K/4`(0 ~ `K/4−1`), Output Group 수는 `ceil(N/4)`(0 ~ `ceil(N/4)−1`)이다. Input 주소는 Output Group마다 시작점(`Input Base`)으로 복귀하고, Weight 주소는 `Weight Base`부터 연속 증가하며 4개 Weight Bank(`W0~W3`)에 공통 공급된다. Bias와 Output 주소는 Output Group마다 1 Word씩 증가하며 Output 주소는 저장 시점에 맞게 지연 적용된다. 실제 Word 주소 폭은 Input/Output/Bias 8b, Weight 15b이다. 타이밍 관계는 Read +1 cycle MAC Input Valid, 그룹 마지막 Read +5 cycle Result Load, +6 cycle Output Write이며, 다음 그룹 Bias Load는 이전 결과 저장과 중첩되고 그룹 전환 시 Read gap 1 cycle을 둔다. 마지막 Output 저장 완료 후 Done을 출력한다. 외부에서 GEMM Controller를 별도 시작시키며, GEMM Controller는 DMA나 ARGMAX를 직접 실행하거나 제어하지 않는다.
 
 ## 배치 및 생략
-- 개별 Counter 대신 Loop/Address Control 블록으로 묶기. 상세 FSM, delay flop, 주소 수식, 내부 필드 폭, 모든 Enable 이름, DMA/ARGMAX 제어, 외부 ISA/Instruction Controller 제외. 제어도이므로 기능적 출력 방향만 명확히.
+- 권장 배치(둘 중 더 단순하고 읽기 쉬운 구성을 선택):
+  - 배치 A: 왼쪽 `Configuration` / 가운데 위 `Loop Counters` / 가운데 아래 `Address Generation` / 오른쪽 `Control Signal Generation`
+  - 배치 B: 왼쪽 `Configuration` / 가운데 `Loop Counters` / 오른쪽 위 `Address Generation` / 오른쪽 아래 `Control Signal Generation`
+- 텍스트를 최소화하고 블록과 연결만으로 핵심 구조가 전달되게 구성하며, 좌우 여백과 밀도의 균형을 맞춘다.
+- **명시적 생략 항목:** 개별 작은 Configuration 레지스터 분리, Counter의 세부 범위·종료 조건·비교 회로 및 상세 제어 신호, 개별 Adder·Cursor·Delay Register, 주소 계산 수식과 연산식, 내부 Read/Issue Control·Pipeline Delay 및 구체적 파이프라인 타이밍 구조, 개별 FSM 상태, 모듈 내부 조합회로, 모든 출력 신호의 개별 연결선, 긴 설명 문장, DMA/ARGMAX 제어, 외부 ISA/Instruction Controller.
 
 ## 최종 확인
-- 공통 가이드에 맞는 최소한의 라벨, 실제 데이터 방향 및 저장/연산 경계인지 검토. 제작 참고의 정보를 모두 그림에 넣지 않는다.
+- 공통 가이드에 맞는 최소한의 라벨, 4개 핵심 블록(`Configuration`, `Loop Counters`, `Address Generation`, `Control Signal Generation`)과 블록 간 연결 및 대상 모듈별 출력 묶음이 단순하고 명확하게 드러나는지 검토. GEMM Controller가 DMA/ARGMAX를 제어하는 것처럼 표현하지 않았는지 확인하고, 제작 참고의 세부 구현을 그림에 넣지 않는다.
 
 ---
 
@@ -246,16 +279,27 @@
 **배치 및 레퍼런스:** 2-A; R01, R02
 
 ## 그림에 포함
-- 28×28 Image → Flatten / 784 → FC1 512 → ReLU → FC2 128 → ReLU → FC3 10 → ARGMAX → Class 0–9. Layer 숫자는 해당 출력 크기를 나타냄.
+- 전체 처리 흐름: `MNIST Image` → `Flatten` → `FC1` → `FC2` → `FC3` → `ARGMAX` → `Class 0–9` (Class Index).
+- 기존의 Flatten·FC·ReLU를 각각 독립된 사각형으로 나열하는 방식 대신, **`FC1`, `FC2`, `FC3` 세 개의 Layer를 중심으로** 시각적 비중을 높여 구성한다. 각 FC 블록은 일관된 크기와 내부 구성을 유지한다:
+  - **FC1**: `784 → 512` (Input 784, Output 512), **`ReLU`를 FC1 블록 내부에 포함**
+  - **FC2**: `512 → 128` (Input 512, Output 128), **`ReLU`를 FC2 블록 내부에 포함**
+  - **FC3**: `128 → 10` (Input 128, Output 10), **ReLU 없음**
+- **입력 및 출력:**
+  - 입력은 단순한 빈 격자가 아니라 **손글씨 숫자가 포함된 28×28 MNIST 형태의 이미지**로 표현한다.
+  - `Flatten` 결과는 `784`개 원소임을 간결하게 표시한다.
+  - `ARGMAX`는 `10`개 출력 중 최댓값의 Index를 선택하는 구조로 간결하게 표현한다.
+  - 최종 출력은 `Class 0–9`로 표시한다.
 
 ## 제작 참고 (그림에 넣지 않아도 됨)
-- 실제 모델 FC3 출력 10, 하드웨어는 12로 Padding하지만 모델 그림에는 10. FC3 이후 ReLU/Softmax 없음. 특정 분류값이나 Accuracy 없음.
+- 실제 모델의 FC3 출력 크기는 10이며, 하드웨어 구현에서는 4-Lane 정렬을 위해 12로 Padding하지만 모델 구조도에는 10으로 표기한다. FC3 이후에는 ReLU나 Softmax가 없다. 특정 예측 숫자 값 확정이나 Accuracy 수치는 포함하지 않는다.
 
 ## 배치 및 생략
-- 가로 한 줄, 동일 FC 블록 또는 간결한 뉴런 열. 모든 뉴런/연결을 그리지 않음. 실제 MNIST 이미지가 주어지지 않으면 격자 또는 28×28 라벨로 표시. Quantization 표, SRAM/PE, 학습 과정 제외.
+- 다른 Block Diagram과 동일하게 흰색 배경과 검은색 선을 사용한다.
+- `FC1`, `FC2`, `FC3`의 시각적 비중을 높이고 크기·내부 배치를 통일하여 전체 처리 순서, 각 Layer의 입출력 크기(`784 → 512`, `512 → 128`, `128 → 10`) 및 활성화 함수 유무가 한눈에 들어오도록 구성한다.
+- **불필요한 외곽 테두리와 전체 제목은 제거**한다. 별도의 독립된 큰 `ReLU` 블록을 만들지 않는다. 단순한 빈 격자 입력, 모든 뉴런과 연결선을 그리는 복잡한 신경망 구조, Quantization 표, SRAM/PE, 학습 과정은 제외한다.
 
 ## 최종 확인
-- 공통 가이드에 맞는 최소한의 라벨, 실제 데이터 방향 및 저장/연산 경계인지 검토. 제작 참고의 정보를 모두 그림에 넣지 않는다.
+- 손글씨 숫자가 포함된 28×28 MNIST 입력, Flatten(784), ReLU가 내장된 FC1/FC2와 ReLU 없는 FC3(128→10), ARGMAX 및 `Class 0–9` 출력이 외곽 테두리·제목 없이 간결하고 균형 있게 표현되는지 검토. 제작 참고의 정보를 모두 그림에 넣지 않는다.
 
 ---
 

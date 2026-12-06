@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="440" viewBox="0 0 1180 440">
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="510" viewBox="0 0 1420 510">
 <defs>
   <marker id="arr" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
     <path d="M 0 0.5 L 10 4 L 0 7.5 z" fill="#000000"/>
@@ -14,48 +14,74 @@
     <path d="M 10 0.8 L 0 4 L 10 7.2 z" fill="#000000"/>
   </marker>
 </defs>
-<rect width="1180" height="440" fill="#FFFFFF"/>
-<rect x="218" y="22" width="628" height="396" fill="#FFFFFF" stroke="#000000" stroke-width="2.0"/>
-<text x="232" y="40" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">GEMM Controller</text>
-<text x="24" y="148" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Configuration</text>
-<text x="24" y="167.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">K / N</text>
-<text x="24" y="184.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Base Addr</text>
-<text x="24" y="201.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Postprocess Config</text>
-<text x="24" y="330" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Start</text>
-<rect x="264" y="118" width="178" height="108" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
-<text x="276" y="172.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
-<text x="430" y="172.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
-<polyline points="345.3,226 353.0,215.0 360.7,226" fill="none" stroke="#000000" stroke-width="1.6"/>
-<text x="353.0" y="169.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Configuration</text>
-<polyline points="148,172 264,172" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<rect x="548" y="76" width="248" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="672.0" y="124.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Loop / Address Control</text>
-<text x="672.0" y="146.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(Input, Weight, Bias, Output)</text>
-<rect x="548" y="258" width="248" height="122" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="672.0" y="308.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Timing Control</text>
-<text x="672.0" y="330.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(Read/Write, Valid, Bias/Result)</text>
-<polyline points="442,172 492,172" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
-<circle cx="492" cy="172" r="3.5" fill="#000000"/>
-<polyline points="492,172 492,135 548,135" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<polyline points="492,172 492,296 548,296" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<polyline points="72,330 548,330" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<polyline points="300,330 300,226" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<circle cx="300" cy="330" r="3.5" fill="#000000"/>
-<text x="288" y="241" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">Load</text>
-<polyline points="672,194 672,258" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)" marker-start="url(#arr_sm_rev)"/>
-<text x="684" y="226.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Step / Done</text>
-<polyline points="796,112 915,112" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<text x="924" y="102" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Input / Weight / Bias / Output Addr</text>
-<text x="924" y="120" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">(to Memory Wrapper)</text>
-<polyline points="796,162 915,162" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<text x="924" y="154" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Buffer Select (A / B)</text>
-<text x="924" y="171" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">(to Memory Wrapper)</text>
-<polyline points="796,278 915,278" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<text x="924" y="278" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Read / Write  (to Memory Wrapper)</text>
-<polyline points="796,308 915,308" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<text x="924" y="308" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Valid  (to MAC Array)</text>
-<polyline points="796,338 915,338" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<text x="924" y="338" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Bias / Result / Postproc  (to Accumulator)</text>
-<polyline points="796,368 915,368" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<text x="924" y="368" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Done</text>
+<rect width="1420" height="510" fill="#FFFFFF"/>
+<rect x="122" y="20" width="954" height="470" fill="#FFFFFF" stroke="#000000" stroke-width="2.0"/>
+<text x="136" y="38" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">GEMM Controller</text>
+<text x="104" y="232" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">Config</text>
+<polyline points="112,232 156,232" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="104" y="438" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">Start</text>
+<rect x="156" y="102" width="224" height="260" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="170" y="232.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="366" y="232.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<text x="268.0" y="130" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Configuration</text>
+<polyline points="180,146 356,146" fill="none" stroke="#000000" stroke-width="1.0" stroke-linejoin="miter"/>
+<text x="268.0" y="192.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.2" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Input / Output Size (K, N)</text>
+<text x="268.0" y="220.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.2" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Input / Weight Base Addr</text>
+<text x="268.0" y="248.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.2" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Bias / Output Base Addr</text>
+<text x="268.0" y="276.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.2" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Bias / Output Shift</text>
+<text x="268.0" y="304.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.2" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">ReLU Enable / Buffer Sel</text>
+<polyline points="260.0,362 268.0,351.0 276.0,362" fill="none" stroke="#000000" stroke-width="1.6"/>
+<rect x="426" y="94" width="326" height="276" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="440" y="114" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Loop Counters</text>
+<rect x="448" y="166" width="178" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.6"/>
+<text x="537.0" y="185.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Input Word Counter</text>
+<text x="537.0" y="203.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(ICnt)</text>
+<rect x="448" y="244" width="178" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.6"/>
+<text x="537.0" y="263.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Output Group Counter</text>
+<text x="537.0" y="281.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(OCnt)</text>
+<text x="636" y="194.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">0 ... K/4 − 1</text>
+<text x="636" y="272.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">0 ... ceil(N/4) − 1</text>
+<polyline points="561.0,166 561.0,142 736,142 736,326 561.0,326 561.0,300" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<text x="648.5" y="131" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">ICnt = K/4 − 1</text>
+<text x="648.5" y="337.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">OCnt++</text>
+<text x="648.5" y="351.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(ICnt reset to 0)</text>
+<rect x="824" y="86" width="214" height="144" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="931.0" y="147.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Address</text>
+<text x="931.0" y="169.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Generation</text>
+<polyline points="931.0,54 931.0,86" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="931.0" y="42" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Base Addresses</text>
+<rect x="824" y="304" width="214" height="162" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="931.0" y="374.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Control Signal</text>
+<text x="931.0" y="396.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Generation</text>
+<polyline points="931.0,272 931.0,304" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="931.0" y="258" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Shift / ReLU / Buffer Sel</text>
+<polyline points="752,232 788,232" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<circle cx="788" cy="232" r="3.5" fill="#000000"/>
+<polyline points="788,232 788,158 824,158" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="788,232 788,362 824,362" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="112,438 824,438" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<polyline points="589,438 589,370" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<circle cx="589" cy="438" r="3.5" fill="#000000"/>
+<polyline points="1038,108 1130,108" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="1140" y="108" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Input Address</text>
+<polyline points="1038,142 1130,142" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="1140" y="142" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Weight Address</text>
+<polyline points="1038,176 1130,176" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="1140" y="176" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Bias Address</text>
+<polyline points="1038,210 1130,210" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="1140" y="210" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Output Address</text>
+<polyline points="1250,102 1258,102 1258,216 1250,216" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1326" y="150.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">to Memory</text>
+<text x="1326" y="168.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Wrapper</text>
+<polyline points="1038,324 1130,324" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="1140" y="316" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">SRAM Control, Output Write</text>
+<text x="1140" y="333" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">to Memory Wrapper</text>
+<polyline points="1038,366 1130,366" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="1140" y="358" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">MAC Input Valid</text>
+<text x="1140" y="375" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">to MAC Array</text>
+<polyline points="1038,408 1130,408" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="1140" y="400" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bias Load, Result Load</text>
+<text x="1140" y="417" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">to Accumulator &amp; Postprocess</text>
+<polyline points="1038,448 1130,448" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="1140" y="448" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Done</text>
 </svg>

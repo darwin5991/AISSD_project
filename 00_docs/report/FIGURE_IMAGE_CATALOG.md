@@ -725,11 +725,11 @@ I055
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I056](<../assets/report/report_images/Fig_1-B-3a.png>)
+I056
 
 원본 1600×900; 같은 픽셀 파일 2개.
 
-- [report_images/Fig_1-B-3a.png](<../assets/report/report_images/Fig_1-B-3a.png>)
+- report_images/Fig_1-B-3a.png
 - evidence/01_architecture/mac_parallel.png
 
 </details>
@@ -765,11 +765,11 @@ I058
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I059](<../assets/report/report_images/Fig_1-B-4_draft.png>)
+I059
 
 원본 2010×1021; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_1-B-4_draft.png](<../assets/report/report_images/Fig_1-B-4_draft.png>)
+- report_images/Fig_1-B-4_draft.png
 
 </details>
 
@@ -778,11 +778,11 @@ I058
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I060](<../assets/report/report_images/Fig_2-A_draft.png>)
+I060
 
 원본 2142×625; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_2-A_draft.png](<../assets/report/report_images/Fig_2-A_draft.png>)
+- report_images/Fig_2-A_draft.png
 
 </details>
 
@@ -791,11 +791,11 @@ I058
 
 설명용 Block Diagram/모델/주소 Map. 실제 schematic 캡처가 아님; 슬롯별 수정/적합성 표 참고.
 
-![I061](<../assets/report/report_images/Fig_2-Ca_draft.png>)
+I061
 
 원본 2273×1280; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_2-Ca_draft.png](<../assets/report/report_images/Fig_2-Ca_draft.png>)
+- report_images/Fig_2-Ca_draft.png
 
 </details>
 
@@ -1821,11 +1821,11 @@ I129
 
 이전 문서에서 추출한 설명 그림. 고해상도/수정된 대응 원본이 있어 그쪽을 우선.
 
-![I137](<../assets/report/report_images/image3.png>)
+I137
 
 원본 1774×887; 같은 픽셀 파일 1개.
 
-- [report_images/image3.png](<../assets/report/report_images/image3.png>)
+- report_images/image3.png
 
 </details>
 
@@ -1951,11 +1951,11 @@ I146
 
 이전 아키텍처/메모리 일정/모듈 설명 그림. Tester/IC·FSM 상세·별도 표 범위는 원본 Figure 요구와 대조.
 
-![I147](<../assets/report/evidence/01_architecture/architecture.png>)
+I147
 
 원본 1892×1284; 같은 픽셀 파일 1개.
 
-- [evidence/01_architecture/architecture.png](<../assets/report/evidence/01_architecture/architecture.png>)
+- evidence/01_architecture/architecture.png
 
 </details>
 
@@ -2016,11 +2016,11 @@ I151
 
 이전 아키텍처/메모리 일정/모듈 설명 그림. Tester/IC·FSM 상세·별도 표 범위는 원본 Figure 요구와 대조.
 
-![I152](<../assets/report/evidence/01_architecture/memory_detail.png>)
+I152
 
 원본 1600×900; 같은 픽셀 파일 1개.
 
-- [evidence/01_architecture/memory_detail.png](<../assets/report/evidence/01_architecture/memory_detail.png>)
+- evidence/01_architecture/memory_detail.png
 
 </details>
 

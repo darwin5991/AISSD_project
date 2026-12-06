@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="520" viewBox="0 0 1160 520">
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="585" viewBox="0 0 1340 585">
 <defs>
   <marker id="arr" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
     <path d="M 0 0.5 L 10 4 L 0 7.5 z" fill="#000000"/>
@@ -14,55 +14,77 @@
     <path d="M 10 0.8 L 0 4 L 10 7.2 z" fill="#000000"/>
   </marker>
 </defs>
-<rect width="1160" height="520" fill="#FFFFFF"/>
-<rect x="146" y="20" width="898" height="480" fill="#FFFFFF" stroke="#000000" stroke-width="2.0"/>
-<text x="160" y="38" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Accelerator Top (홍동의)</text>
-<text x="56" y="246.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">DMEM</text>
-<text x="56" y="264.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Interface</text>
-<rect x="178" y="207" width="114" height="96" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="235.0" y="244.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">DMA</text>
-<text x="235.0" y="266.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(최우은)</text>
-<rect x="362" y="170" width="170" height="175" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="447.0" y="246.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Memory Wrapper</text>
-<text x="447.0" y="268.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(권준형)</text>
-<rect x="626" y="220" width="134" height="108" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="693.0" y="263.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">MAC Array</text>
-<text x="693.0" y="285.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(최우은)</text>
-<rect x="860" y="170" width="160" height="158" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="940" y="228.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Accumulator &amp;</text>
-<text x="940" y="249.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Postprocess</text>
-<text x="940" y="270.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(서동민)</text>
-<rect x="860" y="50" width="160" height="62" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="940.0" y="70.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">ARGMAX</text>
-<text x="940.0" y="91.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(서동민)</text>
-<rect x="498" y="414" width="344" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-<text x="670.0" y="435.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">GEMM Controller</text>
-<text x="670.0" y="456.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(홍동의)</text>
-<polyline points="96,255 178,255" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
-<line x1="118" y1="261" x2="126" y2="249" stroke="#000000" stroke-width="1.5"/>
-<text x="122" y="240" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
-<polyline points="292,255 362,255" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
-<line x1="323" y1="261" x2="331" y2="249" stroke="#000000" stroke-width="1.5"/>
-<text x="327" y="240" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
-<polyline points="412,170 412,81 860,81" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<line x1="632" y1="87" x2="640" y2="75" stroke="#000000" stroke-width="1.5"/>
-<text x="636" y="67" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
-<polyline points="1020,81 1092,81" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<text x="1100" y="72" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Index</text>
-<text x="1100" y="90" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">4b</text>
-<polyline points="940,170 940,134 482,134 482,170" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<text x="710" y="121" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Output 32b</text>
-<polyline points="532,193 860,193" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<text x="694" y="180" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Bias 32b</text>
-<polyline points="532,251 626,251" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<text x="579" y="238" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Input 32b</text>
-<polyline points="532,299 626,299" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<text x="579" y="315" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Weight 128b</text>
-<polyline points="760,274 860,274" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
-<text x="810" y="259" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Partial Sum</text>
-<text x="810" y="289" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">4×32b</text>
-<polyline points="548,414 548,378 447,378 447,345" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<polyline points="693,414 693,328" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<polyline points="798,414 798,378 940,378 940,328" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
-<text x="742" y="365" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000" font-style="italic">Control</text>
+<rect width="1340" height="585" fill="#FFFFFF"/>
+<rect x="224" y="22" width="858" height="536" fill="#FFFFFF" stroke="#000000" stroke-width="2.0"/>
+<text x="238" y="40" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Accelerator Top (홍동의)</text>
+<rect x="258" y="226" width="114" height="96" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="315.0" y="263.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">DMA</text>
+<text x="315.0" y="285.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(최우은)</text>
+<rect x="448" y="190" width="170" height="175" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="533.0" y="266.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Memory Wrapper</text>
+<text x="533.0" y="288.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(권준형)</text>
+<rect x="712" y="240" width="134" height="108" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="779.0" y="283.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">MAC Array</text>
+<text x="779.0" y="305.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(최우은)</text>
+<rect x="910" y="190" width="148" height="158" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="984" y="248.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Accumulator &amp;</text>
+<text x="984" y="269.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Postprocess</text>
+<text x="984" y="290.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(서동민)</text>
+<rect x="910" y="52" width="148" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="984.0" y="74.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">ARGMAX</text>
+<text x="984.0" y="95.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(서동민)</text>
+<rect x="588" y="424" width="316" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="746.0" y="446.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">GEMM Controller</text>
+<text x="746.0" y="467.5" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(홍동의)</text>
+<text x="146" y="76" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">Clock / Reset</text>
+<polyline points="156,76 224,76" fill="none" stroke="#000000" stroke-width="1.4" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="136" y="265.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">External DMEM</text>
+<text x="136" y="283.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">Interface</text>
+<polyline points="148,274 258,274" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<line x1="182" y1="280" x2="190" y2="268" stroke="#000000" stroke-width="1.5"/>
+<text x="186" y="259" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<text x="146" y="439.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">Control /</text>
+<text x="146" y="457.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">Configuration</text>
+<text x="146" y="475.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">Input</text>
+<polyline points="156,457 588,457" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<polyline points="315,457 315,322" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<circle cx="315" cy="457" r="3.5" fill="#000000"/>
+<text x="323" y="386" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">DMA Ctrl</text>
+<polyline points="496,457 496,365" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<circle cx="496" cy="457" r="3.5" fill="#000000"/>
+<text x="486" y="408" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">Owner Sel</text>
+<polyline points="402,457 402,66 910,66" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<circle cx="402" cy="457" r="3.5" fill="#000000"/>
+<text x="650" y="54" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">ARGMAX Ctrl</text>
+<polyline points="372,274 448,274" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<line x1="418" y1="280" x2="426" y2="268" stroke="#000000" stroke-width="1.5"/>
+<text x="422" y="259" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<polyline points="498,190 498,96 910,96" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<line x1="696" y1="102" x2="704" y2="90" stroke="#000000" stroke-width="1.5"/>
+<text x="700" y="82" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<polyline points="984,190 984,148 566,148 566,190" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="775" y="135" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Output 32b</text>
+<polyline points="618,212 910,212" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="764" y="199" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Bias 32b</text>
+<polyline points="618,270 712,270" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="665" y="257" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Input 32b</text>
+<polyline points="618,318 712,318" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="665" y="334" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Weight 128b</text>
+<polyline points="846,294 910,294" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="878" y="272" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">PSUM</text>
+<text x="878" y="310" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">4×32b</text>
+<polyline points="640,424 640,392 545,392 545,365" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<polyline points="779,424 779,348" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<polyline points="860,424 860,392 984,392 984,348" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="822" y="378" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000" font-style="italic">GEMM Ctrl</text>
+<polyline points="1058,72 1142,72" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<line x1="1108" y1="78" x2="1116" y2="66" stroke="#000000" stroke-width="1.5"/>
+<text x="1112" y="58" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">4b</text>
+<text x="1152" y="72" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Prediction (Index)</text>
+<polyline points="1058,102 1142,102" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="1152" y="102" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">ARGMAX Done / Status</text>
+<polyline points="904,457 1142,457" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="1152" y="457" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">GEMM Done</text>
+<polyline points="282,322 282,522 1142,522" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="1152" y="522" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">DMA Done</text>
 </svg>
