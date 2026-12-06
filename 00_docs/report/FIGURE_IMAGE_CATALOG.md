@@ -293,11 +293,11 @@ I022
 
 기존 XDC/실제 routed report를 Terminal 또는 Vim에 표시. Vivado 결과 GUI와 구분.
 
-![I023](<../assets/report/report_images/4-B-2_utilization_logic_terminal.png>)
+I023
 
 원본 1935×1167; 같은 픽셀 파일 1개.
 
-- [report_images/4-B-2_utilization_logic_terminal.png](<../assets/report/report_images/4-B-2_utilization_logic_terminal.png>)
+- report_images/4-B-2_utilization_logic_terminal.png
 
 </details>
 
