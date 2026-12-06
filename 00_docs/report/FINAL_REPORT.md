@@ -291,69 +291,65 @@ Python에서 생성한 `dmem.hex`를 이용하여 가속기 외부의 DMEM을 �
 
 *Figure: Schematic of Full Processor (Captured Image)*
 
-![4-A-1](<../assets/report/rework_20261207/crop/4-A-1_top_full_reused.png>)
+![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_same_full.png>)
 
-![4-A-1](<../assets/report/rework_20261207/crop/4-A-1_top_zoom_reused.png>)
+![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_datapath_detail_final.png>)
+
+![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_control_detail_final.png>)
 
 
 #### 4-A-2) 권준형 학생 담당 블록: Memory Wrapper Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 1, Captured Image)*
 
-![4-A-2](<../assets/report/rework_20261207/crop/4-A-2_memory_full_reused.png>)
+![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-2_memory_stable_full.png>)
 
-![4-A-2](<../assets/report/rework_20261207/crop/4-A-2_memory_access_expanded.png>)
-
-![4-A-2](<../assets/report/rework_20261207/crop/4-A-2_memory_fanin_v5_closeup.png>)
+![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-2_memory_stable_zoom_bank_access.png>)
 
 
 #### 4-A-3) 서동민 학생 담당 블록: Accumulator & Postprocess, ARGMAX Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 2, Captured Image)*
 
-![4-A-3](<../assets/report/rework_20261207/crop/4-A-3_accumulator_full_reused.png>)
+![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-3_accumulator_stable_full.png>)
 
-![4-A-3](<../assets/report/rework_20261207/crop/4-A-3_accumulator_zoom_reused.png>)
+![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-3_accum_feedback_final.png>)
 
-![4-A-3](<../assets/report/rework_20261207/crop/4-A-3_bias_accumulate_final_v5_closeup.png>)
+![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-3_accum_adder_final.png>)
 
-![4-A-3](<../assets/report/rework_20261207/crop/4-A-3_postprocess_expanded.png>)
+![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-3_accumulator_stable_zoom_postprocess.png>)
 
-![4-A-3](<../assets/report/rework_20261207/crop/4-A-3_argmax_full_functional_reused.png>)
+![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-3_argmax_stable_full.png>)
 
-![4-A-3](<../assets/report/rework_20261207/crop/4-A-3_argmax_byte_v5_closeup.png>)
-
-![4-A-3](<../assets/report/rework_20261207/crop/4-A-3_argmax_compare_expanded.png>)
+![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-3_argmax_stable_zoom_byte_compare.png>)
 
 
 #### 4-A-4) 최우은 학생 담당 블록: MAC Array, DMA Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 3, Captured Image)*
 
-![4-A-4](<../assets/report/rework_20261207/crop/4-A-4_mac_full_reused.png>)
+![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_full.png>)
 
-![4-A-4](<../assets/report/rework_20261207/crop/4-A-4_mac_zoom_reused.png>)
+![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_zoom_products_legible_detail.png>)
 
-![4-A-4](<../assets/report/rework_20261207/crop/4-A-4_mac_multiply_expanded.png>)
+![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_zoom_adder_legible_detail.png>)
 
-![4-A-4](<../assets/report/rework_20261207/crop/4-A-4_adder_final_v5_closeup.png>)
+![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_full.png>)
 
-![4-A-4](<../assets/report/rework_20261207/crop/4-A-4_dma_full_compact_reused.png>)
+![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_zoom_address_legible_detail.png>)
 
-![4-A-4](<../assets/report/rework_20261207/crop/4-A-4_dma_zoom_compact_reused.png>)
-
-![4-A-4](<../assets/report/rework_20261207/crop/4-A-4_dma_address_v5_closeup.png>)
+![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_zoom_data.png>)
 
 
 #### 4-A-5) 홍동의 학생 담당 블록: Control Unit (GEMM Controller 및 Top) Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 4, Captured Image)*
 
-![4-A-5](<../assets/report/rework_20261207/crop/4-A-5_gemm_full_compact_reused.png>)
+![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_full.png>)
 
-![4-A-5](<../assets/report/rework_20261207/crop/4-A-5_gemm_counter_expanded.png>)
+![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_zoom_counter_legible_detail.png>)
 
-![4-A-5](<../assets/report/rework_20261207/crop/4-A-5_control_final_v5_closeup.png>)
+![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_zoom_control.png>)
 
 
 ### 4-B. 주요 성능 수치
@@ -362,30 +358,34 @@ Python에서 생성한 `dmem.hex`를 이용하여 가속기 외부의 DMEM을 �
 
 *Figure: Device Utilization Diagram 화면 캡처*
 
-![4-B-1](<../assets/report/recapture_20261207/crop/4-B-1_device.png>)
+![4-B-1](<../assets/report/project_mode_20261207/crop/4-B-1_project.png>)
 
 
 #### 4-B-2) Resource Usage Report
 
 *Figure: Resource Usage Report 화면 캡처 (Design Runs tab 화면 캡처 결과)*
 
+![4-B-2](<../assets/report/project_mode_20261207/crop/4-B-2_project.png>)
+
+
+
 #### 4-B-3) Timing Analysis Results (Timing Constraint Margin Check)
 
 *Figure: xdc 파일 캡처 화면 (Clock frequency 세팅 환경을 명시해야함)*
 
-![4-B-3a](<../assets/report/recapture_20261207/crop/4-B-3a_xdc.png>)
+![4-B-3a](<../assets/report/project_mode_20261207/crop/4-B-3a_project.png>)
 
 
 *Figure: Design Timing Summary 화면 캡처 결과 (Negative slack을 해결하지 못한 경우, 어느 block에서 어떤 회로의 문제인지를 따로 설명할 것)*
 
-![4-B-3b](<../assets/report/recapture_20261207/crop/4-B-3b_timing_summary.png>)
+![4-B-3b](<../assets/report/project_mode_20261207/crop/4-B-3b_project.png>)
 
 
 #### 4-B-4) Power
 
 *Figure: Power Summary 화면 캡처*
 
-![4-B-4](<../assets/report/recapture_20261207/crop/4-B-4_power_summary_breakdown.png>)
+![4-B-4](<../assets/report/project_mode_20261207/crop/4-B-4_project.png>)
 
 
 ## 5. 자체 평가 및 결론
