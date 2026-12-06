@@ -1,6 +1,6 @@
 # AISSD Final Project Report — 근거 및 검토 체크리스트
 
-단계 1 검토 및 사용자 확정 수정 반영: 2026-12-06. 이 문서는 보고서 본문에 삽입하지 않는 근거·검토 기록이다. 0~6절은 최초 검토 당시 기록이며, 이후 사용자 확정 수정·본문에서 이동한 세부 사항은 7절에 보존한다. 기존 지침과 본문 설명 수준이 다르면 7절의 최신 결정을 우선 적용한다. 원시 파일 부재 등 기존 재확인 한계는 유지. 다음 단계 미착수.
+보고서 검토 및 문장형 작성 기록: 2026-12-06. 이 문서는 보고서 본문에 삽입하지 않는 근거·검토 기록이다. 0~6절은 최초 검토, 7절은 사용자 확정 수정, 8절은 문장형 작성, 9절은 이후 사용자 검토에 따른 제출용 본문 정리 기록이다. 최신 본문 범위와 자체 검토 결과는 9절을 우선 적용하고 기존 기술 근거·확인 필요 상태는 보존한다. DOCX·Figure 제작 및 실험 등 후속 단계는 미착수.
 
 ## 0. 이번 단계의 실제 확인 결과
 
@@ -292,3 +292,215 @@
 - 두 문서의 상대 링크 73개 존재·표 열 수 일치 및 `git diff --check` 확인. Markdown 두 파일만 변경, 새 실행·코드 변경·Figure 제작 없음.
 - 확인 필요 사항 유지: FC2/FC3 동일 주소의 Output/Input 파형, Output Spatial Reuse 정의의 강의 대조, 최종 NPZ/HEX/WDB/DCP 확보, Input/Weight/Output F 선정 근거, Design Runs 대체 여부 및 표지 정보. 이번 수정에서 해결·검증 완료로 바꾸지 않음.
 - 사용자 검토 후 중지. 실제 Figure 첨부·제작과 Accuracy 구현/10,000장 실행 등 후속 작업은 별도 승인 전 진행하지 않음.
+
+## 8. 문장형 Markdown 보고서 작성 및 자체 검토 (2026-12-06)
+
+### 8-1. 최신 승인 범위와 산출물
+
+- 기준 HEAD `afd807572fb1f17620b9e6b38d9d84c9c0ab20ba`. 사용자가 1차 내용 검토 완료 후 문장형 Markdown 작성을 명시적으로 승인했다. 기존 단계표의 Figure 첨부 중심 Stage 2 대신 **이번에는 문장형 Markdown 작성만** 수행한다. 이후 DOCX/캡처/실험 승인이 포함된 것으로 해석하지 않음.
+- `00_docs/final_project/FINAL_REPORT.md` 신규 생성. 검토 완료된 `FINAL_REPORT_DRAFT.md`는 보존하고 수정하지 않음. 본 리뷰에 확인 필요 사항·작업 자료·자체 검토 결과를 별도 기록.
+- 항목 번호·제목·1-B 담당 및 4-A/4-B 구성·5-A의 여섯 분석 순서·6번 역할 유지. 4-A의 기존 캡처 항목은 각각의 소제목과 Caption으로 풀어 표시.
+- 기술적 키워드를 연결된 한국어 기술 보고서 문장으로 전환. 최소 Bit Width는 16/18/25/25/23-bit 및 실제 32-bit 구현을 문장으로 설명. 폭 선정 당시 의도·4×4/순차 Comparator의 역사적 선택 이유는 검증된 사실로 추가하지 않음.
+- 본문에서 작업용 Figure 표·제작 지침·evidence 경로·미확인 태그·Git/실행 로그를 제외. Figure 번호와 Caption만 배치하며 실제 이미지는 삽입하지 않음. 기존 초안의 Figure별 경로는 초안과 7-4에 보존.
+- 3-D는 기존 Accuracy 빈 표 및 Terminal Caption만 표시. 실제 Accuracy/정답 수·Terminal 이미지는 공란. 4번은 소제목·캡처 Caption만 유지하며 환경/자원/Timing/Power의 상세 문장과 수치는 작성하지 않음. 기존 측정 범위·OOC/Power 한계·환경은 0~7절 및 구현 증빙에 유지.
+- 새 Figure/캡처·DOCX·시뮬레이션·합성·배치배선·MNIST Accuracy 검증 및 RTL/Tester/TB/Python 코드 변경 없음. 이번 요청에 따른 commit/push 없음.
+
+### 8-2. 초안 대비 내용 대응 검토
+
+| 항목 | 문장형 반영 | 검토 판단 |
+|---|---|---|
+| 1-A | GEMV·설정 변경, Top 내/외부 제어, 4×4/shared input, signed Packing, Output Stationary, A/B, FC3 Padding·ARGMAX 제외 | 초안의 구조·사양 표 유지 |
+| 1-B-1 | 7 Banks·용량·Weight/Bias 배치·A/B 충돌 방지·Read Latency·owner MUX | BMG/Reset/비활성 세부 재도입 없음 |
+| 1-B-2 | Bias Alignment·유효 누산·별도 Result·중첩·후처리·32-bit 범위, 실제 SRAM read-data 기반 ARGMAX·13 cycles | 최소 폭 표만 문장으로 전환. 과거 선정 의도 단정 없음 |
+| 1-B-3 | Input/Product/Partial Sum Register, signed extension·Valid, 16 MACs/cycle·160 bits/cycle, DMA 양방향·4 Byte 증가·N+2 | 새로운 Pipeline/동작 추가 없음 |
+| 1-B-4 | 설정·그룹 Counter·주소 생성 표, 1/5/6 cycles 제어, Top 연결 | 세부 R+3/4·경계 타이밍은 작업 참고에 유지 |
+| 2-A | 모델·약어·FXP 해석·Fractional Bits 표·검증된 Bias 범위 선정 설명 | 상세 반올림·누산 F/Shift 숫자 및 미확인 최적성 주장 없음 |
+| 2-B | Weight/Input/Golden의 생성·Packing·주소 계산·코드 예제·Golden 표/FC3 기대값 | 실제 HEX 줄 재확인은 미완료. 주소 대응은 배치 계산으로 표현하고 직접 파일 확인 완료로 서술하지 않음 |
+| 2-C | 외부 DMEM 초기화·DMA 설정·Memory Map·LOAD/STORE·656 B 레코드·TB/Python 비교 | 내부 Weight offset0/Timer/SW/$fdisplay/내부 추출 설명 재도입 없음 |
+| 3-A~C | ID0/label7, CPU integer Golden, 두 적재 방식의 기존 일치 결과, 레이어별 전송/연산 cycles·일치 수·ARGMAX | Accuracy/새 실행과 구분. 전송 수치와 검증 개수 유지 |
+| 3-D | Accuracy 빈 표·GPU/RTL Terminal Caption | 구현/실행·진행 출력/저장 계약은 8-3 및 기존 CONTENT_PLAN에 보존 |
+| 4 | 전체/팀원별 Schematic, Device/Resource/Timing/Power의 캡처 제목·Caption | 상세 작성·실제 첨부 보류. Design Runs 미해결 상태 유지 |
+| 5-A | 연계 설계·Reuse/BW, Cycle/활용률 표·원인 표·FC3 Lane 분석, 간결한 Roofline, 범용성 | 내부 BW 분석 경계·단일 이미지 검증·미검증 확장 구분 |
+| 5-B/C | SRAM Weight 순차 재사용/병렬 공유 부재, 용량·Padding·배타적 DMA, 미구현 개선 여섯 방향 | 개선 효과는 가능성. 타 설계 대비 성능 우위 단정 없음 |
+| 6 | 팀원 이름·역할 표 | 초안의 확정 역할 그대로 유지, 미확인 학번 임의 기입 없음 |
+
+기존 초안의 Figure 제작 표에서만 쓰던 대표 Word(`00060201`, `FDD2DEFC`, 최종 `000002EF` 등), 파형 신호·표식·정확한 구간·현재 출력 형식은 캡처용 참고 자료에 남긴다. 본문은 데이터 준비/검증 결과 설명에 필요한 예제와 캡션만 사용하며, 아직 없는 이미지에서 값을 확인했다고 쓰지 않는다.
+
+### 8-3. Accuracy의 최종 구현·출력·저장 계약 보존
+
+아래는 초안의 계약 원문이다. 문장형 본문 3-D에서 제외한 작업 사항이며, 이번에 구현하거나 실행한 내용이 아니다. Python GPU·Vivado Terminal의 상세 예상 형식도 기존 `REPORT_CONTENT_PLAN.md` 3-D에서 유지한다.
+
+최종 단계 출력·저장 계약(이번에는 미구현):
+
+1. 동일 Checkpoint·전처리·순서의 MNIST test 10,000장. Python FP32/FXP 모두 CUDA 실행, FXP는 RTL wrap/shift/saturation의 정수 정확성 확인. 불가하면 제약 보고·사용자 결정 요청. Python 중간 진행 출력 없이 최종 정확도·정답 수 표시.
+2. TB가 `labels.hex`를 별도 Label Memory로 읽고 외부 DMEM의 이미지별 실제 ARGMAX와 직접 비교·정답 수 누적. 결과 순서·비교 시점·중복/누락/X·반복 실행·주소/메모리·Counter 범위 사전 검토. DUT 변경 없이 Tester/TB/소프트웨어 변경 우선.
+3. 개별 이미지 비교값 출력 없음. 1%(100장)마다 같은 줄 갱신, 10%(1,000장)마다 줄 확정. CR/flush 미지원이면 10%마다 출력. 완료 이미지 수·누적 GEMM+ARGMAX Compute Cycles(64-bit 이상)·실제 Wall-clock Runtime 표시. DMA/외부 명령 제어 제외, `$time`을 Runtime으로 사용하지 않음.
+4. 종료 후 DMEM ARGMAX 파일 보존. Python에서 RTL prediction 자동 cross-compare는 추가하지 않음. 원본 로그와 재구성 출력 구분.
+5. `labels.hex`, `rtl_predictions.hex`, `fp32_predictions.hex`, `fxp_predictions.hex`: 동일 순서, 각각 10,000개 32-bit Words. `rtl_metrics.json`: 진행별 누적 cycles/host Runtime·최종 결과·측정 기준. 원본 `xsim.log`, Python 로그, Dataset/Checkpoint 해시·설정·이미지 순서 Metadata 보존.
+
+### 8-4. 자체 검토 결과와 미완성 항목
+
+| 검토 기준 | 확인 결과 |
+|---|---|
+| 초안 보존 | `git diff --quiet -- FINAL_REPORT_DRAFT.md` 정상 종료. 기존 초안 변경 없음 |
+| 항목·구성 | 초안의 37개 제목·소제목을 모두 유지. 4-A의 기존 표 항목은 추가 소제목으로 구분 |
+| 표·수치 | 유지 대상 데이터 표 13개가 초안과 동일. 최소 Bit Width 표는 문장으로 전환. 각 레이어의 전송량·소요 cycles·일치 개수·ARGMAX 및 분석 수치를 본문과 대조 |
+| Figure | 번호·Caption 52개, 번호 중복 없음. 실제 이미지·경로·제작 지침 본문 미포함 |
+| 3-D / 4 | Accuracy 표의 결과 칸 공란, Terminal은 Caption만 유지. 4번은 제목·캡처 Caption 외 상세 본문 없음 |
+| 표현 오류 | MAC 부분합 생성/별도 누산, 16-bit 곱/32-bit 경로, SRAM read-data 유지, 주소 계산/실제 HEX 재검사, 엔진 cycles/전체 추론 시간 구분 확인 |
+| 중복 설명 | 1번 구조·동작, 2번 데이터 준비·전송, 3번 검증 사실, 5번 분석으로 설명 목적 구분. SRAM 배치·Packing/재사용 등 연결에 필요한 요약만 반복 |
+| 주장 범위 | 역사적 설계 의도·다른 설계 대비 성능 우위 추가 없음. 큰 모델·분할·Matmul/Conv·여섯 개선 방향은 미검증 가능성으로 표현 |
+| 문서 형식·범위 | 본문 개괄식 bullet·작업 메모·불확실성 태그 없음. 표 열 수·불필요한 줄끝 공백 검사 및 `git diff --check` 통과. 새 실행·코드 변경 없음 |
+
+- 자체 검토에서 주요 기술 내용의 새 누락·수치 변경은 발견하지 않았다. 작업 메타데이터·3-D 구현 계약·4번 상세 작성은 사용자 결정에 따라 본문에서 제외하고 초안/본 리뷰에 보존했다. Figure가 실제 삽입된 제출 완성본이라는 의미는 아니다.
+- **FC2/FC3 Input 파형:** 동일 Bank·주소의 이전 Output write와 다음 Input read를 대응시킨 실제 패널 선정은 미완료. 본문 Caption은 필요한 최종 내용을 지정한 것이며 캡처 완료 주장이 아님.
+- **Output Spatial Reuse:** 표의 기존 값 4를 유지하고 네 곱의 reduction이라는 해석 경계를 설명. 강의 자료와의 최종 정의·표현 대조는 이후 Figure 단계에서 필요하며 이번에 해결된 항목으로 바꾸지 않음.
+- **원본 증빙:** 최종 NPZ/HEX/WDB/DCP 미확보 상태, FP32/FXP 전체 8×8 출력·실제 HEX 줄 재확인, Terminal/Device/XDC/Timing/Power 캡처와 Design Runs 대체 여부는 기존 검토 목록 유지.
+- **선정 근거·표지:** Input/Weight/Output F 최종 선정 과정 및 당시 4×4·32-bit·순차 Comparator 선택 의도는 여전히 미확인. 팀 번호·학번은 확정하지 않고 본문에 임의 기입하지 않음.
+- 이번 범위는 문장형 Markdown 작성으로 종료. 사용자 검토와 별도 승인 전 DOCX·Figure 제작·캡처·Accuracy 구현/실행 및 다음 단계로 진행하지 않음.
+
+## 9. 제출용 본문 정리 (2026-12-06)
+
+### 9-1. 최신 사용자 결정 및 변경 범위
+
+- 사용자가 문장형 보고서를 검토한 뒤 제출 본문과 Figure 제작용 참고 정보를 더 엄격하게 구분하도록 확정했다. 기존 8절의 표 13개·5-A 소제목 유지 결정 중 이번 요청과 다른 부분은 이 절의 기준으로 갱신한다.
+- 수정 파일은 `FINAL_REPORT.md`와 본 리뷰뿐이며 `FINAL_REPORT_DRAFT.md`는 보존. 3-D/4/6과 Figure Caption 전체는 수정 전 문서와 동일하게 유지한다.
+- 1-A 설계 사양 표·GEMM 주소 생성 표·Golden HEX 줄 번호 표·Memory Map 표·FC3 그룹별 분석 표·개선 방향 표를 본문에서 제외한다. SRAM 용량·Fractional Bits·Accuracy 공란·5-A의 세 분석 표·역할 표는 유지한다.
+- 5-A의 ①~⑥ 추가 번호/소제목을 제거하고 연계 설계→Reuse/BW→cycles/활용률→추가 cycles/FC3 Padding→Roofline→범용성 순서의 문단으로 연결한다. FC3의 1,024/256 MAC, 16/8 MACs/cycle, 64/32 cycles, 100%/50%, 80/96/9/105 cycles 및 83.33%/91.43%/76.19% 계산 결과는 문장으로 유지한다.
+- 구체적인 데이터·HEX·주소·Offset·결과 레코드 크기, 최대 정수값 계산 등은 아래와 기존 초안에 보존하고 본문에서 반복하지 않는다. 2-B는 항목별 데이터 추출·양자화·Packing·HEX 저장 과정 두 문단으로 정리한다.
+- 2-C는 DMA LOAD/STORE 및 외부 DMEM의 TB 비교를 설명한다. Activation Output은 DMA STORE로 회수하지만 ARGMAX Index는 외부 제어로 별도 기록한다고 구분한다. 실제 SW 구현 세부는 기존 7-3에 유지하고 본문에는 재도입하지 않는다.
+- 2-A에는 보고서에서 사용하는 GEMV/DMA/TB 등 약어의 명칭을 보완하되, 새 연산 기능·모델·설계 의도·성능 분석을 추가하지 않는다.
+- 5-B는 재사용·Padding·용량/전송·Logic 자원 제약 중심으로 축약한다. 5-C는 기존 여섯 개선 방향을 세 문단으로 통합하며 Output Stationary 유지와 가능성 표현을 따른다. 미측정·미검증·타 가속기 미비교라는 부가 문구를 본문에 반복하지 않는다.
+- 실제 Figure 제작·첨부·캡처, DOCX, 시뮬레이션/합성/배치배선, RTL/TB/Python 수정 및 Accuracy 실행 없음. 현재 요청에 따른 commit/push 없음.
+
+### 9-2. 축소한 기술 정보의 보존 위치
+
+| 본문 변경 | 보존 위치 |
+|---|---|
+| 1-A 사양 표·1-B 최대 정수값/주소 생성 표 | 기존 초안 1-A/1-B 및 아래 원문 보존 |
+| FXP 복원식·8-bit Bias F9 설명 | 기존 초안 2-A 및 아래 원문 보존 |
+| 2-B의 정수/실수·HEX·주소/줄 번호 예제 | 기존 초안 2-B, 7절의 파형/데이터 참고 및 아래 수정 전 문장 보존 |
+| 2-C Memory Map·Offset·656 B 레코드 | 기존 초안 2-C, 7-3 및 아래 원문 보존 |
+| 3-B의 개별 Output·HEX와 파형 전달 세부 | 기존 초안 3-B/3-C, 7-4의 같은 주소 패널 검토 및 아래 원문 보존 |
+| FC3 그룹별 분석 표·5-C 세부 구현 조건 | 기존 초안 5-A/5-C 및 아래 원문 보존 |
+| 5-A 상세 Roofline·지원 범위/미검증 상태 | 기존 0~7절 및 `analysis/` 원자료. 본문에서는 내부 경계/측정점·가능성 표현 유지 |
+
+### 9-3. Figure 및 계산 검토용 기존 정보 (본문 제외)
+
+아래는 이번 수정 전 문장형 문서에서 옮긴 참고 정보이다. 새로운 측정·캡처 결과가 아니며, 파일 가용성·동일 주소 파형·Output Spatial Reuse 정의 등 기존 확인 필요 상태는 그대로이다.
+
+**기존 표: 항목 | 설계 사양**
+
+| 항목 | 설계 사양 |
+|---|---|
+| 병렬 연산 | 4×4 PE, 최대 16 MACs/cycle |
+| 데이터 / 누산 | Signed 8-bit FXP / signed 32-bit Partial Sum·Accumulator |
+| SRAM | 7 Banks, logical capacity 470,428 B = 459.4 KiB |
+| MAC 피연산자 공급 | Input 32 + Weight 128 = 160 bits/cycle |
+| DMA | 연속 전송 구간 최대 32 bits/cycle |
+
+**기존 표: 데이터 | 주소 생성 원리**
+
+| 데이터 | 주소 생성 원리 |
+|---|---|
+| Input | 그룹 내 순차 증가, 새 그룹에서 시작 위치로 복귀 |
+| Weight | 네 Bank가 같은 주소 사용, 그룹을 넘어 순차 증가 |
+| Bias | 그룹마다 한 Word read |
+| Output | 그룹마다 한 Word 저장, Input과 반대 A/B 사용 |
+
+**기존 표: FC3**
+
+| FC3 | 처음 8 Output (2개 그룹) | 마지막 2 Output (1개 그룹) |
+|---|---:|---:|
+| 필요한 유효 MAC | 1,024 | 256 |
+| 발행 cycle당 유효 MAC | 16 | 8 |
+| 연산 발행 cycles | 64 | 32 |
+| 발행 중 유효 비율 | 100% | 50% |
+
+**기존 표: 개선 방향**
+
+| 개선 방향 | 방법·기대 효과 | 필요한 조건 / 제약 |
+|---|---|---|
+| Batch 병렬 처리 | MAC·Accumulator·Activation Buffer 복제, Weight Bank 공유를 통한 Batch 간 Weight Spatial Reuse 확대 가능성 | 추가 Activation 용량/BW·동기 제어, 필요 시 Bias 공급 확대 |
+| Input/Weight 데이터 재사용 확대 | 입력 Buffer/cache 및 Weight 보존·공유 공급으로 그룹/Batch 간 재사용 확대 가능성 | 재사용 범위 저장 공간·일정 필요. 작은 Tile은 loop 순서·추가 PSUM 상태 검토, SRAM 상주와 구분 |
+| Convolution Adapter 추가 | Window 추출·재배치 경로로 기존 MAC/Accumulator·Weight Banking 재사용 가능성 | Window/stride/padding·Activation 용량·정수 형식 검토 |
+| Accumulator Partial Sum 유지·재입력 | 32-bit PSUM 보존·재입력 및 마지막 Tile 후처리로 분할 연산 확장 가능성 | 추가 상태·저장/입력 경로 필요 |
+| DMA 전송과 연산 중첩 | 추가 Buffer·Bank별 제어로 다음 데이터 선적재 가능성 | 배타적 owner 확장, Single-port 충돌·BW 검증 |
+| DSP 활용 | 기존 곱셈기 DSP mapping으로 LUT 부담 완화 가능성 | 자원·배선·Timing 실제 비교 필요 |
+
+**최소 Bit Width 계산**
+
+Signed 8-bit 전체 범위에서 곱셈 결과를 표현하려면 최소 16-bit가 필요하며, 네 곱의 합에는 최소 18-bit가 필요하다. 최대 양수 곱은 16,384이고 네 곱의 합은 65,536이다. 목표 레이어의 K와 현재 Bias Alignment를 포함해 계산하면 FC1과 FC2의 누산에는 각각 최소 25-bit, FC3에는 최소 23-bit가 필요하다. 실제 구현은 16-bit 곱을 32-bit로 sign extension하고 이후 합산·누산 경로를 32-bit로 구성하므로, 계산한 목표 모델의 Worst-case 범위를 수용한다.
+
+**FXP 해석**
+
+데이터에는 signed 8-bit FXP(Fixed-point) Per-tensor Quantization을 적용한다. FP32 값을 지정된 Fractional Bits(F)의 정수 코드로 양자화하며, 저장 코드는 `2^(−F)`를 곱해 실수로 해석한다. F는 저장 Bit Width와 별개이므로 8-bit Bias에도 F9를 사용할 수 있다.
+
+**FC2 Output 예제**
+
+Weight는 Bank마다 4,096 Words를 적재하며 LOAD에 Bank당 4,098 cycles, 네 Bank 합계 16,392 cycles가 소요된다. Bias는 32 Words로 LOAD에 34 cycles가 소요된다. GEMM은 4,134 cycles, Output STORE는 34 cycles이다. TB에서 Output 128개가 모두 Golden과 일치하였고 mismatch는 0이었다. 첫 네 정수 코드는 [23,62,0,0]이며 Packed Word는 `00003E17`이다.
+
+**2-B-1 기존 추출·Packing 예제**
+
+학습된 PyTorch Checkpoint에서 FC1~FC3의 Weight와 Bias를 추출한 뒤, 지정된 F에 따라 signed 8-bit FXP로 양자화한다. Weight는 Output Row에 따라 네 Bank로 분배하고, 각 Row에서 연속된 네 값을 32-bit Word로 Packing한다. FC3의 마지막 두 Row에는 Weight와 Bias를 Zero Padding한다. 이렇게 준비한 파라미터를 외부 DMEM에 적재할 `dmem.hex`에 배치한다.
+
+Packing은 첫 값을 [7:0], 다음 값을 [15:8]에 저장하는 little-endian byte 순서를 따른다. 예를 들어 FC2 W0의 첫 네 정수 코드 [12,15,2,30]은 `1E020F0C`가 된다. 같은 레이어의 첫 Bias 네 개 [−66,−46,−34,16]은 `10DED2BE`로 저장된다.
+
+DMEM Address는 Bank Base Address, Layer Offset 및 Data Offset(Bytes)의 합으로 계산한다. HEX의 1-based Line 번호는 `(DMEM Address − DMEM Base Address)/4 + 1`이다. 이 배치에서 FC2 W1의 첫 Word 주소는 `0x1001C980 + 0x18800 = 0x10035180`이며 Line 54,369에 대응한다. FC2 W0의 첫 Word는 Line 25,089에 대응한다.
+
+Bank 내 Word Offset은 해당 레이어의 시작을 기준으로 한다. FC2는 한 Row가 128 Words이므로, 같은 Bank에 배치된 Row0와 Row4의 시작 Word Offset은 128만큼 차이 난다.
+
+**2-B-2 기존 Input 예제**
+
+MNIST 픽셀은 `(pixel/255 − 0.1307)/0.3081`로 정규화한 뒤 signed 8-bit FXP F5로 양자화한다. 784개 값을 네 개씩 Packing하여 196 Words를 구성하고 `dmem.hex`에 저장한다.
+
+검증 이미지 ID0의 첫 네 정수 코드는 모두 −14이며, F5로 복원한 값은 각각 −0.4375이다. 이 네 값을 Packing한 Word는 `F2F2F2F2`이다. Input Base Address는 `0x1007288C`이므로 첫 Word는 HEX Line 117,284에 대응하며, 이후 Word마다 Data Offset이 4 Byte씩 증가한다.
+
+FC2와 FC3의 실제 Input은 이전 레이어가 생성한 F2 Output이다. Python Golden에서 추출한 후속 레이어의 Input HEX는 검증과 설명에 사용하며, 실제 가속기에는 이전 RTL Output을 그대로 연결한다.
+
+**2-B-3 기존 Golden 예제**
+
+기대 Output은 양자화된 Input, Weight 및 Bias를 사용하는 독립 Python integer Golden Model로 계산한다. 이 모델은 주소와 Packing에 의존하지 않고 32-bit wrap, Bias Alignment, 선택적 ReLU, Arithmetic Right Shift 및 signed 8-bit Saturation을 반영한다.
+
+기대 결과는 FC1, FC2, FC3 및 ARGMAX 순서로 Packing하여 `golden.hex`에 저장한다. 총 164 Words이며 TB의 결과 비교에 사용한다.
+
+| 기대 결과 | Words | HEX Line(1-based) |
+|---|---:|---|
+| FC1 | 128 | 1~128 |
+| FC2 | 32 | 129~160 |
+| FC3 (Padding 포함) | 3 | 161~163 |
+| ARGMAX | 1 | 164 |
+
+ID0의 FC3 기대 정수 코드는 [−62,−20,−6,−1,−5,−33,−60,53,−17,2]이다. 이를 F2로 복원하면 [−15.50,−5.00,−1.50,−0.25,−1.25,−8.25,−15.00,13.25,−4.25,0.50]이며, 기대 ARGMAX는 7이다. Padding을 포함한 FC3의 Packed Words는 `FFFAECC2`, `35C4DFFB`, `000002EF`이고, ARGMAX Word는 `00000007`이다.
+
+**2-C 기존 Memory Map·Offset**
+
+검증 환경은 `dmem.hex`를 External DMEM에 적재한다. 외부 제어는 DMA에 Source/Destination Address, Length(Bytes), LOAD/STORE 및 시작 요청을 전달한다. DMA LOAD는 외부의 Input, Weight 및 Bias를 지정된 내부 SRAM으로 옮긴다. Memory Wrapper는 전송 주소로 Bank를 선택하고 Word 주소로 변환한다. 주소와 길이는 Byte 단위이며 4 Byte 정렬된 범위를 사용한다.
+
+| External DMEM | Base Address | Internal SRAM | Base Address |
+|---|---|---|---|
+| W0 | 0x10000000 | A | 0x80000000 |
+| W1 | 0x1001C980 | B | 0x80020000 |
+| W2 | 0x10039300 | W0 | 0x80040000 |
+| W3 | 0x10055C80 | W1 | 0x80060000 |
+| Bias | 0x10072600 | W2 | 0x80080000 |
+| Input | 0x1007288C | W3 | 0x800A0000 |
+| Result | 0x10072B9C | Bias | 0x800C0000 |
+
+위 표는 단일 이미지 검증의 주소 배치이다. 외부의 각 Weight Bank 영역과 Bias 영역은 FC1, FC2, FC3 순서로 배치한다. Weight의 Layer Offset은 각각 `0`, `0x18800`, `0x1C800` Bytes이고, Bias는 `0`, `0x200`, `0x280` Bytes이다. 내부 SRAM 주소 공간은 Bank 접근을 위한 구분이며, 실제 저장 용량은 Bank별 Word 수에 따른다.
+
+
+연산 결과는 DMA STORE를 통해 Output이 저장된 A/B Buffer에서 외부 Result 영역으로 전송한다. FC1, FC2 및 FC3의 Result Offset은 각각 0, 512, 640 Bytes이며 ARGMAX 결과 Offset은 652이다. 전체 결과 레코드는 656 Bytes, 즉 164 Words이다.
+
+레이어별 STORE 이후에도 내부 Output은 유지되므로 다음 레이어는 A/B Buffer의 이전 결과를 직접 사용한다. 전체 종료 후 TB는 별도 Golden Memory와 외부 DMEM을 비교하여 FC1 512개, FC2 128개, FC3 10개와 Padding 2개, ARGMAX 1 Word를 검사한다. 결과 파일도 보존하며, 기존 검증에서는 Python이 독립 Reference와 strict 비교를 추가로 수행하였다. DMA의 양방향 접근은 7개 SRAM Bank 모두에 적용된다.
+
+### 9-4. 수정 후 자체 검토 결과
+
+- 본문 표는 총 7개이며 SRAM 용량·Fractional Bits·Accuracy 공란·Reuse/BW·cycles/활용률·추가 cycles 원인·역할 표를 기존 초안과 동일하게 유지했다. 5-A의 표는 지정한 3개뿐이며 ①~⑥ 소제목, FC3 그룹별 표와 5-C 개선 표는 제거했다.
+- 1-B의 1/5/6 cycles 제어 관계, 최소 필요 Bit Width와 32-bit 구현, SRAM read-data 기반 ARGMAX, A/B·Weight Banking을 유지했다. 2-A의 복원식/F9 부가 설명 및 2-B/2-C의 구체 주소·HEX 예시는 본문에서 제외했다.
+- 2-B-1~3은 각각 두 문단이다. 기존 Figure Caption 52개는 번호·문구·순서를 수정 전과 동일하게 유지했다. 2-C는 Activation Output의 DMA STORE와 ARGMAX의 별도 외부 기록을 구분한다.
+- 레이어별 Input/Output, Weight/Bias Word 수, DMA/GEMM cycles, 일치 개수·mismatch0·ARGMAX7과 GEMM/ARGMAX 합계를 대조했다. FC3의 1,024/256 MAC, 64/32 issue cycles, 유효 Lane 차이와 80/96/9/105 cycles, 83.33%/91.43%/76.19% 계산 결과를 문장에 유지했다.
+- 5-A의 기존 분석 순서와 내부 BW 경계·Roofline 지표를 유지하고 상세 계산/미비교 문구를 반복하지 않았다. 범용성과 여섯 개선 방향은 가능성으로 표현하며 구현 성과로 바꾸지 않았다. 5-B는 같은 수치·세부 제약을 반복하는 대신 제한 요인을 요약했다.
+- 3-D 공란·4번 캡처 자리·6번 내용의 동일성을 확인했다. `FINAL_REPORT_DRAFT.md` 변경 없음, 본문 표 열 수 및 줄끝 공백 검사와 `git diff --check` 통과. 문서 검토이며 새 하드웨어/모델 검증 결과가 아니다.
+- 주요 합의 내용의 누락이나 새로운 성능 주장 추가는 발견하지 않았다. 원시 증빙·동일 주소 파형·Output Spatial Reuse 정의·Design Runs·표지 등의 기존 확인 필요 항목은 이번에 해결된 것으로 처리하지 않는다.
+- Markdown 정리 후 종료한다. 사용자 승인 전 실제 Figure/DOCX 제작이나 실험·Accuracy 실행 등 다음 단계로 진행하지 않는다.
