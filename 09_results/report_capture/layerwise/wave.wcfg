@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_layerwise_20261203_074932_230104/logs/controls_capture_final/wave.wdb" id="1">
+         <top_modules>
+            <top_module name="npu_isa_pkg" />
+            <top_module name="tb_npu_top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+   </zoom_setting>
+   <column_width_setting>
+   </column_width_setting>
+   <WVObjectSize size="57" />
+   <wvobject fp_name="/tb_npu_top/dut/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/rst_n" type="logic">
+      <obj_property name="ElementShortName">rst_n</obj_property>
+      <obj_property name="ObjectShortName">rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/start" type="logic">
+      <obj_property name="ElementShortName">start</obj_property>
+      <obj_property name="ObjectShortName">start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/owner" type="array">
+      <obj_property name="ElementShortName">owner[1:0]</obj_property>
+      <obj_property name="ObjectShortName">owner[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dmem_en" type="logic">
+      <obj_property name="ElementShortName">dmem_en</obj_property>
+      <obj_property name="ObjectShortName">dmem_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dmem_we" type="logic">
+      <obj_property name="ElementShortName">dmem_we</obj_property>
+      <obj_property name="ObjectShortName">dmem_we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dmem_addr" type="array">
+      <obj_property name="ElementShortName">dmem_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dmem_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dmem_wdata" type="array">
+      <obj_property name="ElementShortName">dmem_wdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dmem_wdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dmem_rdata" type="array">
+      <obj_property name="ElementShortName">dmem_rdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dmem_rdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dma_start" type="logic">
+      <obj_property name="ElementShortName">dma_start</obj_property>
+      <obj_property name="ObjectShortName">dma_start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dma_store" type="logic">
+      <obj_property name="ElementShortName">dma_store</obj_property>
+      <obj_property name="ObjectShortName">dma_store</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dma_src" type="array">
+      <obj_property name="ElementShortName">dma_src[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dma_src[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dma_dst" type="array">
+      <obj_property name="ElementShortName">dma_dst[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dma_dst[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dma_len" type="array">
+      <obj_property name="ElementShortName">dma_len[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dma_len[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dma_active" type="logic">
+      <obj_property name="ElementShortName">dma_active</obj_property>
+      <obj_property name="ObjectShortName">dma_active</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dma_done" type="logic">
+      <obj_property name="ElementShortName">dma_done</obj_property>
+      <obj_property name="ObjectShortName">dma_done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/gemm_start" type="logic">
+      <obj_property name="ElementShortName">gemm_start</obj_property>
+      <obj_property name="ObjectShortName">gemm_start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/gemm_active" type="logic">
+      <obj_property name="ElementShortName">gemm_active</obj_property>
+      <obj_property name="ObjectShortName">gemm_active</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/gemm_done" type="logic">
+      <obj_property name="ElementShortName">gemm_done</obj_property>
+      <obj_property name="ObjectShortName">gemm_done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/src0" type="array">
+      <obj_property name="ElementShortName">src0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">src0[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/src1" type="array">
+      <obj_property name="ElementShortName">src1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">src1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dst" type="array">
+      <obj_property name="ElementShortName">dst[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dst[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/bias" type="array">
+      <obj_property name="ElementShortName">bias[31:0]</obj_property>
+      <obj_property name="ObjectShortName">bias[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dim" type="array">
+      <obj_property name="ElementShortName">dim[20:0]</obj_property>
+      <obj_property name="ObjectShortName">dim[20:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/cfg" type="array">
+      <obj_property name="ElementShortName">cfg[11:0]</obj_property>
+      <obj_property name="ObjectShortName">cfg[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/arg_start" type="logic">
+      <obj_property name="ElementShortName">arg_start</obj_property>
+      <obj_property name="ObjectShortName">arg_start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/arg_src" type="array">
+      <obj_property name="ElementShortName">arg_src[31:0]</obj_property>
+      <obj_property name="ObjectShortName">arg_src[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/arg_len" type="array">
+      <obj_property name="ElementShortName">arg_len[3:0]</obj_property>
+      <obj_property name="ObjectShortName">arg_len[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/arg_done" type="logic">
+      <obj_property name="ElementShortName">arg_done</obj_property>
+      <obj_property name="ObjectShortName">arg_done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/arg_result" type="array">
+      <obj_property name="ElementShortName">arg_result[3:0]</obj_property>
+      <obj_property name="ObjectShortName">arg_result[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/de" type="logic">
+      <obj_property name="ElementShortName">de</obj_property>
+      <obj_property name="ObjectShortName">de</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dw" type="logic">
+      <obj_property name="ElementShortName">dw</obj_property>
+      <obj_property name="ObjectShortName">dw</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/da" type="array">
+      <obj_property name="ElementShortName">da[31:0]</obj_property>
+      <obj_property name="ObjectShortName">da[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/dd" type="array">
+      <obj_property name="ElementShortName">dd[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dd[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/read_en" type="logic">
+      <obj_property name="ElementShortName">read_en</obj_property>
+      <obj_property name="ObjectShortName">read_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/bias_en" type="logic">
+      <obj_property name="ElementShortName">bias_en</obj_property>
+      <obj_property name="ObjectShortName">bias_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/mac_input_valid" type="logic">
+      <obj_property name="ElementShortName">mac_input_valid</obj_property>
+      <obj_property name="ObjectShortName">mac_input_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/psum_valid" type="logic">
+      <obj_property name="ElementShortName">psum_valid</obj_property>
+      <obj_property name="ObjectShortName">psum_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/bias_load" type="logic">
+      <obj_property name="ElementShortName">bias_load</obj_property>
+      <obj_property name="ObjectShortName">bias_load</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/result_load" type="logic">
+      <obj_property name="ElementShortName">result_load</obj_property>
+      <obj_property name="ObjectShortName">result_load</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/out_we" type="logic">
+      <obj_property name="ElementShortName">out_we</obj_property>
+      <obj_property name="ObjectShortName">out_we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/in_addr" type="array">
+      <obj_property name="ElementShortName">in_addr[7:0]</obj_property>
+      <obj_property name="ObjectShortName">in_addr[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/out_addr" type="array">
+      <obj_property name="ElementShortName">out_addr[7:0]</obj_property>
+      <obj_property name="ObjectShortName">out_addr[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/weight_addr" type="array">
+      <obj_property name="ElementShortName">weight_addr[14:0]</obj_property>
+      <obj_property name="ObjectShortName">weight_addr[14:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/bias_addr" type="array">
+      <obj_property name="ElementShortName">bias_addr[7:0]</obj_property>
+      <obj_property name="ObjectShortName">bias_addr[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/buf_sel" type="logic">
+      <obj_property name="ElementShortName">buf_sel</obj_property>
+      <obj_property name="ObjectShortName">buf_sel</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/in_word" type="array">
+      <obj_property name="ElementShortName">in_word[31:0]</obj_property>
+      <obj_property name="ObjectShortName">in_word[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/out_word" type="array">
+      <obj_property name="ElementShortName">out_word[31:0]</obj_property>
+      <obj_property name="ObjectShortName">out_word[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/bias_word" type="array">
+      <obj_property name="ElementShortName">bias_word[31:0]</obj_property>
+      <obj_property name="ObjectShortName">bias_word[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/ae" type="logic">
+      <obj_property name="ElementShortName">ae</obj_property>
+      <obj_property name="ObjectShortName">ae</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/aa" type="array">
+      <obj_property name="ElementShortName">aa[7:0]</obj_property>
+      <obj_property name="ObjectShortName">aa[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/ab" type="logic">
+      <obj_property name="ElementShortName">ab</obj_property>
+      <obj_property name="ObjectShortName">ab</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/u_dma/issue" type="logic">
+      <obj_property name="ElementShortName">issue</obj_property>
+      <obj_property name="ObjectShortName">issue</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/u_dma/read_valid" type="logic">
+      <obj_property name="ElementShortName">read_valid</obj_property>
+      <obj_property name="ObjectShortName">read_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/u_dma/write_valid" type="logic">
+      <obj_property name="ElementShortName">write_valid</obj_property>
+      <obj_property name="ObjectShortName">write_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_npu_top/dut/u_core/u_arg/compare" type="logic">
+      <obj_property name="ElementShortName">compare</obj_property>
+      <obj_property name="ObjectShortName">compare</obj_property>
+   </wvobject>
+</wave_config>

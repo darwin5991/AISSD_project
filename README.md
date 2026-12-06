@@ -23,3 +23,12 @@ Python은 기존 Conda 환경 `aissd`를 사용합니다. 원본 체크포인트
 ```powershell
 conda run -n aissd python 90_scripts/verification/run_verification.py verify --scenario 01_configs/scenarios/v1.json
 ```
+
+전체 TB의 실행 순서별 검증:
+
+```powershell
+conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode layerwise --no-wave
+conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode resident --no-wave
+```
+
+보고서 제어 파형은 32모듈 구성에서 얻은 캡처이며 원본 source manifest를 함께 보존합니다. 저장된 결과는 각 기록의 소스와 입력에 대한 증거이므로, 다른 구성의 검증 결과로 사용하지 않습니다.

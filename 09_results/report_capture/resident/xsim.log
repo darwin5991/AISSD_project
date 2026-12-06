@@ -1,0 +1,60 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 08:10:11 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/npu_snapshot/xsim_script.tcl
+# xsim {npu_snapshot} -testplusarg IMEM=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/input/imem.hex -testplusarg DMEM=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/input/dmem.hex -testplusarg GOLDEN=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/input/golden.hex -testplusarg OUTPUT=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/logs/controls_capture_final/results.hex -testplusarg TRACE=D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/logs/controls_capture_final/events.csv -testplusarg IMEM_WORDS=168 -testplusarg DMEM_WORDS=117655 -testplusarg DUMP_BASE=268905372 -testplusarg DUMP_WORDS=176 -testplusarg LIMIT=300000 -wdb {D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/logs/controls_capture_final/wave.wdb} -autoloadwcfg -tclbatch {D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/logs/controls_capture_final/capture.tcl} -onerror quit
+Time resolution is 1 ps
+source D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/logs/controls_capture_final/capture.tcl
+## log_wave /tb_npu_top/dut/clk /tb_npu_top/dut/rst_n /tb_npu_top/dut/start /tb_npu_top/dut/done /tb_npu_top/dut/owner /tb_npu_top/dut/dmem_en /tb_npu_top/dut/dmem_we /tb_npu_top/dut/dmem_addr /tb_npu_top/dut/dmem_wdata /tb_npu_top/dut/dmem_rdata /tb_npu_top/dut/dma_start /tb_npu_top/dut/dma_store /tb_npu_top/dut/dma_src /tb_npu_top/dut/dma_dst /tb_npu_top/dut/dma_len /tb_npu_top/dut/dma_active /tb_npu_top/dut/dma_done /tb_npu_top/dut/gemm_start /tb_npu_top/dut/gemm_active /tb_npu_top/dut/gemm_done /tb_npu_top/dut/src0 /tb_npu_top/dut/src1 /tb_npu_top/dut/dst /tb_npu_top/dut/bias /tb_npu_top/dut/dim /tb_npu_top/dut/cfg /tb_npu_top/dut/arg_start /tb_npu_top/dut/arg_src /tb_npu_top/dut/arg_len /tb_npu_top/dut/arg_done /tb_npu_top/dut/arg_result /tb_npu_top/dut/de /tb_npu_top/dut/dw /tb_npu_top/dut/da /tb_npu_top/dut/dd /tb_npu_top/dut/u_core/read_en /tb_npu_top/dut/u_core/bias_en /tb_npu_top/dut/u_core/mac_input_valid /tb_npu_top/dut/u_core/psum_valid /tb_npu_top/dut/u_core/bias_load /tb_npu_top/dut/u_core/result_load /tb_npu_top/dut/u_core/out_we /tb_npu_top/dut/u_core/in_addr /tb_npu_top/dut/u_core/out_addr /tb_npu_top/dut/u_core/weight_addr /tb_npu_top/dut/u_core/bias_addr /tb_npu_top/dut/u_core/buf_sel /tb_npu_top/dut/u_core/in_word /tb_npu_top/dut/u_core/out_word /tb_npu_top/dut/u_core/bias_word /tb_npu_top/dut/u_core/ae /tb_npu_top/dut/u_core/aa /tb_npu_top/dut/u_core/ab /tb_npu_top/dut/u_core/u_dma/issue /tb_npu_top/dut/u_core/u_dma/read_valid /tb_npu_top/dut/u_core/u_dma/write_valid /tb_npu_top/dut/u_core/u_arg/compare
+## add_wave /tb_npu_top/dut/clk /tb_npu_top/dut/rst_n /tb_npu_top/dut/start /tb_npu_top/dut/done /tb_npu_top/dut/owner /tb_npu_top/dut/dmem_en /tb_npu_top/dut/dmem_we /tb_npu_top/dut/dmem_addr /tb_npu_top/dut/dmem_wdata /tb_npu_top/dut/dmem_rdata /tb_npu_top/dut/dma_start /tb_npu_top/dut/dma_store /tb_npu_top/dut/dma_src /tb_npu_top/dut/dma_dst /tb_npu_top/dut/dma_len /tb_npu_top/dut/dma_active /tb_npu_top/dut/dma_done /tb_npu_top/dut/gemm_start /tb_npu_top/dut/gemm_active /tb_npu_top/dut/gemm_done /tb_npu_top/dut/src0 /tb_npu_top/dut/src1 /tb_npu_top/dut/dst /tb_npu_top/dut/bias /tb_npu_top/dut/dim /tb_npu_top/dut/cfg /tb_npu_top/dut/arg_start /tb_npu_top/dut/arg_src /tb_npu_top/dut/arg_len /tb_npu_top/dut/arg_done /tb_npu_top/dut/arg_result /tb_npu_top/dut/de /tb_npu_top/dut/dw /tb_npu_top/dut/da /tb_npu_top/dut/dd /tb_npu_top/dut/u_core/read_en /tb_npu_top/dut/u_core/bias_en /tb_npu_top/dut/u_core/mac_input_valid /tb_npu_top/dut/u_core/psum_valid /tb_npu_top/dut/u_core/bias_load /tb_npu_top/dut/u_core/result_load /tb_npu_top/dut/u_core/out_we /tb_npu_top/dut/u_core/in_addr /tb_npu_top/dut/u_core/out_addr /tb_npu_top/dut/u_core/weight_addr /tb_npu_top/dut/u_core/bias_addr /tb_npu_top/dut/u_core/buf_sel /tb_npu_top/dut/u_core/in_word /tb_npu_top/dut/u_core/out_word /tb_npu_top/dut/u_core/bias_word /tb_npu_top/dut/u_core/ae /tb_npu_top/dut/u_core/aa /tb_npu_top/dut/u_core/ab /tb_npu_top/dut/u_core/u_dma/issue /tb_npu_top/dut/u_core/u_dma/read_valid /tb_npu_top/dut/u_core/u_dma/write_valid /tb_npu_top/dut/u_core/u_arg/compare
+## save_wave_config D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/logs/controls_capture_final/wave.wcfg
+## open_vcd D:/Data/Local/Desktop/programing/AISSD/project/07_runs/npu/final_resident_20261203_075031_dccd5f/logs/controls_capture_final/wave.vcd
+## log_vcd /tb_npu_top/dut/clk /tb_npu_top/dut/rst_n /tb_npu_top/dut/start /tb_npu_top/dut/done /tb_npu_top/dut/owner /tb_npu_top/dut/dmem_en /tb_npu_top/dut/dmem_we /tb_npu_top/dut/dmem_addr /tb_npu_top/dut/dmem_wdata /tb_npu_top/dut/dmem_rdata /tb_npu_top/dut/dma_start /tb_npu_top/dut/dma_store /tb_npu_top/dut/dma_src /tb_npu_top/dut/dma_dst /tb_npu_top/dut/dma_len /tb_npu_top/dut/dma_active /tb_npu_top/dut/dma_done /tb_npu_top/dut/gemm_start /tb_npu_top/dut/gemm_active /tb_npu_top/dut/gemm_done /tb_npu_top/dut/src0 /tb_npu_top/dut/src1 /tb_npu_top/dut/dst /tb_npu_top/dut/bias /tb_npu_top/dut/dim /tb_npu_top/dut/cfg /tb_npu_top/dut/arg_start /tb_npu_top/dut/arg_src /tb_npu_top/dut/arg_len /tb_npu_top/dut/arg_done /tb_npu_top/dut/arg_result /tb_npu_top/dut/de /tb_npu_top/dut/dw /tb_npu_top/dut/da /tb_npu_top/dut/dd /tb_npu_top/dut/u_core/read_en /tb_npu_top/dut/u_core/bias_en /tb_npu_top/dut/u_core/mac_input_valid /tb_npu_top/dut/u_core/psum_valid /tb_npu_top/dut/u_core/bias_load /tb_npu_top/dut/u_core/result_load /tb_npu_top/dut/u_core/out_we /tb_npu_top/dut/u_core/in_addr /tb_npu_top/dut/u_core/out_addr /tb_npu_top/dut/u_core/weight_addr /tb_npu_top/dut/u_core/bias_addr /tb_npu_top/dut/u_core/buf_sel /tb_npu_top/dut/u_core/in_word /tb_npu_top/dut/u_core/out_word /tb_npu_top/dut/u_core/bias_word /tb_npu_top/dut/u_core/ae /tb_npu_top/dut/u_core/aa /tb_npu_top/dut/u_core/ab /tb_npu_top/dut/u_core/u_dma/issue /tb_npu_top/dut/u_core/u_dma/read_valid /tb_npu_top/dut/u_core/u_dma/write_valid /tb_npu_top/dut/u_core/u_arg/compare
+## run all
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.u_a.u_bmem.g_a.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.u_b.u_bmem.g_b.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[2].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[3].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[4].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[5].u_w.u_bmem.g_w.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.u_bias.u_bmem.g_bias.u_ip.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+GOLDEN_VALUE sample=0 layer=fc1 index=0 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc1 index=1 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc1 index=2 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc1 index=3 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc1 index=4 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc1 index=5 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc1 index=6 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc1 index=7 expected=0 actual=0
+GOLDEN_COMPARE sample=0 layer=fc1 logical=512 matches=512 padding_matches=0 mismatch=0
+GOLDEN_VALUE sample=0 layer=fc2 index=0 expected=23 actual=23
+GOLDEN_VALUE sample=0 layer=fc2 index=1 expected=62 actual=62
+GOLDEN_VALUE sample=0 layer=fc2 index=2 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc2 index=3 expected=0 actual=0
+GOLDEN_VALUE sample=0 layer=fc2 index=4 expected=18 actual=18
+GOLDEN_VALUE sample=0 layer=fc2 index=5 expected=2 actual=2
+GOLDEN_VALUE sample=0 layer=fc2 index=6 expected=21 actual=21
+GOLDEN_VALUE sample=0 layer=fc2 index=7 expected=0 actual=0
+GOLDEN_COMPARE sample=0 layer=fc2 logical=128 matches=128 padding_matches=0 mismatch=0
+GOLDEN_VALUE sample=0 layer=fc3 index=0 expected=-62 actual=-62
+GOLDEN_VALUE sample=0 layer=fc3 index=1 expected=-20 actual=-20
+GOLDEN_VALUE sample=0 layer=fc3 index=2 expected=-6 actual=-6
+GOLDEN_VALUE sample=0 layer=fc3 index=3 expected=-1 actual=-1
+GOLDEN_VALUE sample=0 layer=fc3 index=4 expected=-5 actual=-5
+GOLDEN_VALUE sample=0 layer=fc3 index=5 expected=-33 actual=-33
+GOLDEN_VALUE sample=0 layer=fc3 index=6 expected=-60 actual=-60
+GOLDEN_VALUE sample=0 layer=fc3 index=7 expected=53 actual=53
+GOLDEN_COMPARE sample=0 layer=fc3 logical=10 matches=10 padding_matches=2 mismatch=0
+GOLDEN_COMPARE sample=0 layer=argmax matches=1 mismatch=0 expected=7 actual=7
+NPU_EXTERNAL_PASS
+$finish called at time : 1480230 ns : File "D:/Data/Local/Desktop/programing/AISSD/project/05_tb/npu/tb_npu_top.sv" Line 29
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 230.098 ; gain = 0.000
+## close_vcd
+## quit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 08:10:18 2026...
