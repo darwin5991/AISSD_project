@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="565" viewBox="0 0 1180 565">
+<defs>
+  <marker id="arr" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
+    <path d="M 0 0.5 L 10 4 L 0 7.5 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_rev" viewBox="0 0 10 8" refX="0.8" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
+    <path d="M 10 0.5 L 0 4 L 10 7.5 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_sm" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="7" markerHeight="5.8" orient="auto">
+    <path d="M 0 0.8 L 10 4 L 0 7.2 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_sm_rev" viewBox="0 0 10 8" refX="0.8" refY="4" markerWidth="7" markerHeight="5.8" orient="auto">
+    <path d="M 10 0.8 L 0 4 L 10 7.2 z" fill="#000000"/>
+  </marker>
+</defs>
+<rect width="1180" height="565" fill="#FFFFFF"/>
+<rect x="172" y="20" width="812" height="524" fill="#FFFFFF" stroke="#000000" stroke-width="2.0"/>
+<text x="186" y="38" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Memory Wrapper</text>
+<rect x="206" y="94" width="130" height="420" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="271" y="262.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Memory</text>
+<text x="271" y="284.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Access</text>
+<text x="271" y="306.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">MUX</text>
+<text x="271" y="344.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(DMA / GEMM /</text>
+<text x="271" y="360.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">ARGMAX)</text>
+<polyline points="28,134 206,134" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<text x="94" y="114" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">DMA (All Banks)</text>
+<line x1="124" y1="140" x2="132" y2="128" stroke="#000000" stroke-width="1.5"/>
+<text x="128" y="150" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<polyline points="28,218 206,218" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="94" y="200" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Output</text>
+<line x1="124" y1="224" x2="132" y2="212" stroke="#000000" stroke-width="1.5"/>
+<text x="128" y="234" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<text x="70" y="236" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">(Opposite A/B)</text>
+<polyline points="28,328 206,328" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="94" y="313" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">GEMM Addr / Ctrl</text>
+<polyline points="28,412 206,412" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="94" y="397" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">ARGMAX Addr</text>
+<polyline points="314,68 314,94" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="314" y="56" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">A/B Sel</text>
+<rect x="456" y="88" width="200" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="556.0" y="104" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Bank A</text>
+<text x="556.0" y="121" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">196 Words</text>
+<rect x="456" y="148" width="200" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="556.0" y="164" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Bank B</text>
+<text x="556.0" y="181" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">128 Words</text>
+<rect x="456" y="236" width="200" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="556.0" y="252" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Bank W0</text>
+<text x="556.0" y="269" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<rect x="456" y="292" width="200" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="556.0" y="308" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Bank W1</text>
+<text x="556.0" y="325" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<rect x="456" y="348" width="200" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="556.0" y="364" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Bank W2</text>
+<text x="556.0" y="381" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<rect x="456" y="404" width="200" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="556.0" y="420" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Bank W3</text>
+<text x="556.0" y="437" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<rect x="456" y="468" width="200" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="556.0" y="484" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Bank Bias</text>
+<text x="556.0" y="501" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">163 Words</text>
+<polyline points="336,111 456,111" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<polyline points="336,171 456,171" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<text x="396" y="141" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">A/B Write &amp; DMA</text>
+<polyline points="336,343 388,343" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<polyline points="388,259 388,427" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<polyline points="388,259.0 456,259.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<polyline points="388,315.0 456,315.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<circle cx="388" cy="315.0" r="3.5" fill="#000000"/>
+<polyline points="388,371.0 456,371.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<circle cx="388" cy="371.0" r="3.5" fill="#000000"/>
+<polyline points="388,427.0 456,427.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<circle cx="388" cy="343" r="3.5" fill="#000000"/>
+<text x="396" y="218" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">Shared Word Addr</text>
+<polyline points="336,491 456,491" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)" marker-start="url(#arr_rev)"/>
+<polygon points="774,78 820,89 820,143 774,154" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="797.0" y="116.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000" transform="rotate(-90,797.0,116.0)">MUX</text>
+<polyline points="797,52 797,83" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4" marker-end="url(#arr_sm)"/>
+<text x="797" y="40" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">A/B Sel</text>
+<polygon points="774,168 820,177 820,215 774,224" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="797.0" y="196.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">MUX</text>
+<polyline points="656,111 708,111 708,102 774,102" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="708,111 708,184 774,184" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<circle cx="708" cy="111" r="3.5" fill="#000000"/>
+<polyline points="656,171 740,171 740,134 774,134" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="740,171 740,210 774,210" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<circle cx="740" cy="171" r="3.5" fill="#000000"/>
+<polyline points="820,116 1048,116" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<line x1="886" y1="122" x2="894" y2="110" stroke="#000000" stroke-width="1.5"/>
+<text x="890" y="102" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<text x="1056" y="116" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Input</text>
+<polyline points="820,196 1048,196" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<line x1="886" y1="202" x2="894" y2="190" stroke="#000000" stroke-width="1.5"/>
+<text x="890" y="182" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<text x="1056" y="196" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">ARGMAX Word</text>
+<polyline points="656,259 1022,259" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<line x1="886" y1="265" x2="894" y2="253" stroke="#000000" stroke-width="1.5"/>
+<text x="890" y="245" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<polyline points="656,315 1022,315" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="656,371 1022,371" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="656,427 1022,427" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="1034,259 1044,259 1044,427 1034,427" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter"/>
+<text x="1056" y="333" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Weight</text>
+<text x="1056" y="352" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">4×32b (16×8b)</text>
+<polyline points="656,491 1048,491" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<line x1="886" y1="497" x2="894" y2="485" stroke="#000000" stroke-width="1.5"/>
+<text x="890" y="477" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<text x="1056" y="491" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bias</text>
+</svg>

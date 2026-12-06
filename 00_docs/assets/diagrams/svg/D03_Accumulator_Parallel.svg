@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="560" viewBox="0 0 1260 560">
+<defs>
+  <marker id="arr" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
+    <path d="M 0 0.5 L 10 4 L 0 7.5 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_rev" viewBox="0 0 10 8" refX="0.8" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
+    <path d="M 10 0.5 L 0 4 L 10 7.5 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_sm" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="7" markerHeight="5.8" orient="auto">
+    <path d="M 0 0.8 L 10 4 L 0 7.2 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_sm_rev" viewBox="0 0 10 8" refX="0.8" refY="4" markerWidth="7" markerHeight="5.8" orient="auto">
+    <path d="M 10 0.8 L 0 4 L 10 7.2 z" fill="#000000"/>
+  </marker>
+</defs>
+<rect width="1260" height="560" fill="#FFFFFF"/>
+<rect x="152" y="20" width="962" height="520" fill="#FFFFFF" stroke="#000000" stroke-width="2.0"/>
+<text x="166" y="38" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="15.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Accumulator &amp; Postprocess</text>
+<text x="22" y="106" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bias</text>
+<polyline points="60,106 198,106" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<line x1="98" y1="112" x2="106" y2="100" stroke="#000000" stroke-width="1.5"/>
+<text x="102" y="92" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">4×8b</text>
+<text x="16" y="444" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Partial Sum</text>
+<polyline points="100,444 242,444" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<line x1="120" y1="450" x2="128" y2="438" stroke="#000000" stroke-width="1.5"/>
+<text x="124" y="460" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">4×32b</text>
+<polyline points="198,106 198,460" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<circle cx="198" cy="106" r="3.5" fill="#000000"/>
+<polyline points="242,132 242,486" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<circle cx="242" cy="444" r="3.5" fill="#000000"/>
+<rect x="986" y="62" width="96" height="452" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="1034.0" y="288.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Pack</text>
+<rect x="306" y="62" width="616" height="98" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="318" y="77" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Lane 0</text>
+<polyline points="198,106 340,106" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="274" y="94" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">8b</text>
+<polyline points="242,132 340,132" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="274" y="145" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<rect x="340" y="92.0" width="150" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="352" y="120.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="478" y="120.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="407.3,148.0 415.0,137.0 422.7,148.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="415.0" y="117.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Accumulator</text>
+<polyline points="490,120 548,120" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="519.0" y="108" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<rect x="548" y="92.0" width="134" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="560" y="120.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="670" y="120.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="607.3,148.0 615.0,137.0 622.7,148.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="615.0" y="117.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Result</text>
+<polyline points="682,120 740,120" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="711.0" y="108" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<rect x="740" y="92.0" width="152" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="816.0" y="120.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Postprocess</text>
+<polyline points="892,120 986,120" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<text x="954.0" y="108" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">8b</text>
+<rect x="306" y="180" width="616" height="98" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="318" y="195" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Lane 1</text>
+<polyline points="198,224 340,224" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<circle cx="198" cy="224" r="3.5" fill="#000000"/>
+<polyline points="242,250 340,250" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<circle cx="242" cy="250" r="3.5" fill="#000000"/>
+<rect x="340" y="210.0" width="150" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="352" y="238.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="478" y="238.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="407.3,266.0 415.0,255.0 422.7,266.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="415.0" y="235.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Accumulator</text>
+<polyline points="490,238 548,238" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="548" y="210.0" width="134" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="560" y="238.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="670" y="238.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="607.3,266.0 615.0,255.0 622.7,266.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="615.0" y="235.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Result</text>
+<polyline points="682,238 740,238" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="740" y="210.0" width="152" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="816.0" y="238.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Postprocess</text>
+<polyline points="892,238 986,238" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="306" y="298" width="616" height="98" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="318" y="313" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Lane 2</text>
+<polyline points="198,342 340,342" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<circle cx="198" cy="342" r="3.5" fill="#000000"/>
+<polyline points="242,368 340,368" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<circle cx="242" cy="368" r="3.5" fill="#000000"/>
+<rect x="340" y="328.0" width="150" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="352" y="356.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="478" y="356.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="407.3,384.0 415.0,373.0 422.7,384.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="415.0" y="353.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Accumulator</text>
+<polyline points="490,356 548,356" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="548" y="328.0" width="134" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="560" y="356.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="670" y="356.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="607.3,384.0 615.0,373.0 622.7,384.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="615.0" y="353.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Result</text>
+<polyline points="682,356 740,356" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="740" y="328.0" width="152" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="816.0" y="356.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Postprocess</text>
+<polyline points="892,356 986,356" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="306" y="416" width="616" height="98" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="318" y="431" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Lane 3</text>
+<polyline points="198,460 340,460" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="242,486 340,486" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="340" y="446.0" width="150" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="352" y="474.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="478" y="474.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="407.3,502.0 415.0,491.0 422.7,502.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="415.0" y="471.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Accumulator</text>
+<polyline points="490,474 548,474" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="548" y="446.0" width="134" height="56" fill="#CDE5F4" stroke="#000000" stroke-width="1.8"/>
+<text x="560" y="474.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">D</text>
+<text x="670" y="474.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Q</text>
+<polyline points="607.3,502.0 615.0,491.0 622.7,502.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<text x="615.0" y="471.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Result</text>
+<polyline points="682,474 740,474" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<rect x="740" y="446.0" width="152" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="816.0" y="474.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Postprocess</text>
+<polyline points="892,474 986,474" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<polyline points="1082,288.0 1162,288.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arr)"/>
+<line x1="1134" y1="294.0" x2="1142" y2="282.0" stroke="#000000" stroke-width="1.5"/>
+<text x="1138" y="273.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000">32b</text>
+<text x="1168" y="288.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Output</text>
+<text x="1168" y="306.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Word</text>
+</svg>

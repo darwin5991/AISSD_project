@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600">
+<defs>
+  <marker id="arr" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
+    <path d="M 0 0.5 L 10 4 L 0 7.5 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_rev" viewBox="0 0 10 8" refX="0.8" refY="4" markerWidth="8.5" markerHeight="7" orient="auto">
+    <path d="M 10 0.5 L 0 4 L 10 7.5 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_sm" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="7" markerHeight="5.8" orient="auto">
+    <path d="M 0 0.8 L 10 4 L 0 7.2 z" fill="#000000"/>
+  </marker>
+  <marker id="arr_sm_rev" viewBox="0 0 10 8" refX="0.8" refY="4" markerWidth="7" markerHeight="5.8" orient="auto">
+    <path d="M 10 0.8 L 0 4 L 10 7.2 z" fill="#000000"/>
+  </marker>
+</defs>
+<rect width="1160" height="600" fill="#FFFFFF"/>
+<text x="335" y="32" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">External DMEM (Byte Address)</text>
+<text x="915" y="32" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#000000">Internal SRAM (Byte Address)</text>
+<text x="1126" y="32" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000" font-style="italic">Not to scale</text>
+<text x="151" y="58" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000" font-style="italic">Low</text>
+<rect x="165" y="70" width="345" height="240" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="151" y="85" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x10000000</text>
+<text x="183" y="100.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Weight W0</text>
+<text x="492" y="100.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">117,120 B</text>
+<polyline points="165,130 510,130" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="151" y="145" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x1001C980</text>
+<text x="183" y="160.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Weight W1</text>
+<text x="492" y="160.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">117,120 B</text>
+<polyline points="165,190 510,190" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="151" y="205" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x10039300</text>
+<text x="183" y="220.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Weight W2</text>
+<text x="492" y="220.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">117,120 B</text>
+<polyline points="165,250 510,250" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="151" y="265" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x10055C80</text>
+<text x="183" y="280.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Weight W3</text>
+<text x="492" y="280.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">117,120 B</text>
+<rect x="165" y="328" width="345" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="151" y="343" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x10072600</text>
+<text x="183" y="358.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bias</text>
+<text x="492" y="358.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">652 B</text>
+<rect x="165" y="388" width="345" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="151" y="403" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x1007288C</text>
+<text x="183" y="418.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Input</text>
+<text x="492" y="418.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">784 B</text>
+<rect x="165" y="466" width="345" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="151" y="481" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x10072B9C</text>
+<text x="183" y="496.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Result (Verification)</text>
+<text x="492" y="496.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">656 B</text>
+<text x="151" y="542" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000" font-style="italic">High</text>
+<text x="716" y="58" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000" font-style="italic">Low</text>
+<rect x="730" y="70" width="370" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="716" y="85" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x80000000</text>
+<text x="748" y="92" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bank A</text>
+<text x="748" y="112" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Input / Output</text>
+<text x="1082" y="100.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">196 Words</text>
+<rect x="730" y="142" width="370" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="716" y="157" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x80020000</text>
+<text x="748" y="164" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bank B</text>
+<text x="748" y="184" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#000000">Input / Output</text>
+<text x="1082" y="172.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">128 Words</text>
+<rect x="730" y="214" width="370" height="240" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="716" y="229" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x80040000</text>
+<text x="748" y="244.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bank W0</text>
+<text x="1082" y="244.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<polyline points="730,274 1100,274" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="716" y="289" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x80060000</text>
+<text x="748" y="304.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bank W1</text>
+<text x="1082" y="304.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<polyline points="730,334 1100,334" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="716" y="349" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x80080000</text>
+<text x="748" y="364.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bank W2</text>
+<text x="1082" y="364.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<polyline points="730,394 1100,394" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="716" y="409" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x800A0000</text>
+<text x="748" y="424.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bank W3</text>
+<text x="1082" y="424.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">29,280 Words</text>
+<rect x="730" y="466" width="370" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+<text x="716" y="481" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="end" dominant-baseline="central" fill="#000000">0x800C0000</text>
+<text x="748" y="496.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#000000">Bank Bias</text>
+<text x="1082" y="496.0" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000">163 Words</text>
+<text x="716" y="542" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#000000" font-style="italic">High</text>
+<text x="915.0" y="552" font-family="Segoe UI, Malgun Gothic, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#000000" font-style="italic">0x20000 address slot stride  |  32b Word</text>
+</svg>
