@@ -1,137 +1,102 @@
-# AI Semiconductor and System Design — Final Project Report 1차 초안
+# AI Semiconductor and System Design
 
-- 작성 기준: 2026-12-06. 기술적 키워드·개괄식, 과제 1~6번 구성 및 최신 팀원 분담 유지.
-- 대상: MNIST MLP용 GEMV 가속기. 기존 단일 이미지 기능 검증과 구현 증빙을 근거로 작성.
-- 팀 번호·표지 이름/학번: [사용자 결정 필요] 공동 작성 원본의 기재 사항 최종 확인.
-- Figure는 종류·내용·기존 위치만 지정. 4번은 캡처 자리, 3-D Accuracy는 공란 유지.
-- 근거와 미해결 사항: [REPORT_REVIEW](<REPORT_REVIEW.md>). 과거 원시 NPZ/HEX/WDB/DCP는 현재 기록된 경로에 없어 보존 로그·CSV·리포트·이미지로 확인한 범위를 구분.
+# Final Project Report
+
+팀 번호: ___ 조
+
+| | 학번 | 이름 |
+|---|---|---|
+| 팀원1 | | 권준형 |
+| 팀원2 | | 서동민 |
+| 팀원3 | | 최우은 |
+| 팀원4 | | 홍동의 |
 
 ## 1. 설계한 AI 가속기 구조
 
 ### 1-A. AI 가속기 전체 구조 (Block Diagram)
 
-- 단일 Input Vector의 FC Layer 연산. Input Channel 수 K, Output Channel 수 N, 시작 주소와 후처리 설정을 바꾸어 동일 하드웨어 재사용.
-- Datapath와 Control Logic 분리. 연산 모듈은 전달된 데이터·제어에 따라 동작하고, 레이어 실행 순서는 Top 외부 제어에서 설정.
-- 4×4 PE: Input 4개를 4개 Output Lane이 공유(shared input), Weight 16개와 병렬 곱셈. Lane별 네 곱의 합을 누산하여 Output Channel 4개 생성.
-- Input/Weight/Bias/Output은 signed 8-bit FXP, 한 32-bit Word에 4개 저장. Weight Bank 4개와 Output Lane 4개 대응. 같은 Bank 주소의 Word 하나는 해당 Output Channel의 연속 Input 4개에 대한 Weight.
-- Output Stationary: Partial Sum은 Lane별 Accumulator Register에 유지. Output 4개를 Input과 같은 형식으로 저장하여 다음 레이어에 재배치 없이 연결.
-- A/B Ping-pong: FC1 A→B, FC2 B→A, FC3 A→B. 목표 모델 전체 Weight/Bias 상주 가능. 정상 추론의 중간 Activation 외부 전송 불필요; 검증용 STORE와 구분.
-- FC3: 실제 Output 10개에 Weight/Bias 두 채널을 0으로 Padding하여 12개 연산. 동일한 그룹 제어 유지, ARGMAX는 유효한 10개만 비교.
+*Figure: Block Diagram of AI Accelerator*
 
-| 항목 | 설계 사양 |
-|---|---|
-| 병렬 연산 | 4×4 PE, 최대 16 MACs/cycle |
-| 데이터 / 누산 | Signed 8-bit FXP / signed 32-bit Partial Sum·Accumulator |
-| SRAM | 7 Banks, logical capacity 470,428 B = 459.4 KiB |
-| MAC 피연산자 공급 | Input 32 + Weight 128 = 160 bits/cycle |
-| DMA | 연속 전송 구간 최대 32 bits/cycle |
-
-> **Figure 1-A 자리 — 전체 Block Diagram.** 기존 전체도는 구성 참고. Top 내부 Memory Wrapper·MAC Array·Accumulator & Postprocess·GEMM Controller·DMA·ARGMAX 및 주요 데이터/제어 연결 표시. Tester/Instruction Controller와 External DMEM은 Top 밖. 6번의 학생별 담당 영역 표시 필요. [의도적 보류] 최신 분담·간결한 표현에 맞춘 Figure 정리는 후속 단계.
+- MNIST MLP의 FC Layer 가속을 위한 GEMV 기반 설계. 연산 크기, 데이터 시작 주소 및 후처리 설정을 변경하여 동일한 하드웨어 재사용.
+- 주요 구성: Memory Wrapper, MAC Array, Accumulator & Postprocess, GEMM Controller, DMA, ARGMAX.
+- DMA를 통해 Input, Weight 및 Bias를 내부 SRAM에 적재. GEMM Controller의 제어에 따라 Memory Wrapper에서 피연산자를 공급하고, MAC Array에서 Partial Sum을 생성하여 Accumulator & Postprocess에서 누산 및 후처리. 연산 결과는 내부 SRAM에 저장하며 마지막 FC Layer 이후 ARGMAX 수행.
+- Datapath와 Control Logic 분리. 각 연산 모듈은 입력 데이터 및 제어 신호를 기준으로 동작하며 모델 구조나 현재 레이어 정보를 별도로 관리하지 않음.
+- 설계 및 검증 환경: Artix-7(xc7a100tcsg324-1), Vivado 2025.2, XSim RTL Simulation, BMG 기반 합성 및 배치배선, 목표 주파수 100 MHz.
+- 주요 설계 사양: 4×4 PE, 최대 16 MACs/cycle, Input·Weight·Bias·Output은 Signed 8-bit FXP, Partial Sum 및 Accumulator는 32-bit. 7개의 내부 SRAM Bank, 총 논리 용량 약 459.4 KiB. 피연산자 공급량 160 bits/cycle, DMA 연속 전송량 32 bits/cycle.
+- 4개의 Output Channel을 동시에 연산하는 구조에 맞추어 32-bit Word 단위의 Packing과 Weight Banking 적용. Input과 Output의 저장 형식을 일치시켜 별도의 데이터 재배치 없이 다음 레이어에서 사용.
+- 목표 모델의 전체 Weight 및 Bias를 내부 SRAM에 적재 가능. A/B Activation Buffer를 이용하여 중간 Activation의 외부 전송 없이 목표 모델의 End-to-End 추론 수행 가능.
+- FC3의 Output Channel 10개는 4개 단위로 나누어지지 않으므로 Weight 및 Bias에 2개 Output Channel의 Zero Padding 적용. 별도의 예외 연산 회로 없이 동일한 구조로 연산하고 ARGMAX에서는 유효한 10개만 비교.
 
 ### 1-B. 주요 블록별 (학생별) 구조 (Block Diagram)
 
 #### 1-B-1) 권준형 학생 담당 블록: Memory Wrapper
 
-- 역할: Weight/Bias/Activation 저장, 연산 피연산자 공급, DMA 양방향 전송. Partial Sum은 Accumulator에 보관하여 별도 PSUM SRAM 불필요.
-- 7개 독립 Single-port SRAM Bank. 각 Bank는 32-bit Word, 첫 signed byte가 [7:0]에 위치.
-- Weight Banking: Output Channel을 4개씩 묶어 각 Lane의 Row를 W0~W3에 배분. 각 Word에는 해당 Row의 연속 Weight 4개 저장. Bias Word 하나에는 같은 그룹의 Bias 4개 저장.
-- A/B를 분리하여 Input read와 Output write를 서로 다른 SRAM에서 처리. 레이어 간 버퍼 역할 교환으로 복사·재배치 제거.
-- 용량: 목표 모델 전체 파라미터 및 최대 Activation 요구 기준, FC3 Padding 포함.
+*Figure: Block Diagram of Essential Blocks (Student 1)*
 
-| Bank | Word 수 | Word 폭 | 용량 |
-|---|---:|---:|---:|
-| A | 196 | 32-bit | 784 B |
-| B | 128 | 32-bit | 512 B |
-| W0~W3 | 각 29,280 | 32-bit | 총 468,480 B = 457.5 KiB |
-| Bias | 163 | 32-bit | 652 B |
-| 합계 | 117,607 | 32-bit | 470,428 B = 459.4 KiB |
-
-- Single-port SRAM, Read Latency 1 cycle.
-- 외부에서 전달받은 owner로 DMA/GEMM/ARGMAX 접근 MUX 선택. DMA는 주소에 따라 7개 Bank 모두 read/write 가능. GEMM은 Input/Weight/Bias read와 반대 Activation Bank write, ARGMAX는 A/B read.
-
-> **Figure 1-B-1 자리 — Bank/MUX와 Packing.** 공동 DOCX의 Memory Wrapper 설명·도식 재사용 후보. 기존 Memory 상세와 함께 Bank 용량, Weight Row/Word 대응, A/B 흐름 표시. DMA read-data 반환은 실제 RTL의 요청 Bank 선택 경로에 맞춰 확인. 포트·개별 주소선 나열 생략.
+- Weight, Bias, Input 및 Output Activation 저장과 각 연산 모듈로의 데이터 공급. DMA를 통한 외부 메모리와의 데이터 전송. Partial Sum은 Accumulator Register에 유지하므로 별도의 Partial Sum SRAM 불필요.
+- Activation Buffer 2개, Weight Bank 4개, Bias Bank 1개의 독립적인 32-bit SRAM 구성. 모든 데이터는 연속된 8-bit 값 4개를 하나의 Word로 Packing하며 첫 번째 값은 하위 8-bit에 저장.
+- Weight 행렬에서 하나의 Output Channel에 대응하는 연속된 Weight 4개를 하나의 Word에 저장. 연속된 4개 Output Channel에 대응하는 Weight 행을 각각 W0~W3에 분배. 네 Bank에 동일한 주소를 전달하여 Weight 16개를 동시에 읽고, Input Word 하나를 네 Output Lane에서 공유. 매 cycle Input 32-bit 및 Weight 128-bit 공급 가능. Bias는 연속된 Output Channel 4개의 값을 하나의 Word에 저장.
+- A/B Activation Buffer의 Ping-pong 구조. Single-port SRAM의 Input 읽기 및 Output 쓰기 충돌 방지. FC1(A→B), FC2(B→A), FC3(A→B) 순으로 Buffer 역할을 전환하여 별도의 복사 및 재배치 없이 중간 Activation 재사용.
+- 목표 모델의 전체 파라미터 및 각 Buffer의 최대 Activation 크기에 맞춰 용량 결정. Buffer A 196 Words(784 B), Buffer B 128 Words(512 B), Weight Bank 각각 29,280 Words(4개 합계 457.5 KiB), Bias Bank 163 Words(652 B). 총 470,428 B(약 459.4 KiB), FC3의 Padding 포함.
+- Block Memory Generator(BMG) IP를 사용한 Single-port SRAM, 1-cycle Read Latency. 외부에서 입력된 접근 선택 신호에 따라 Multiplexer로 DMA, GEMM 및 ARGMAX의 메모리 접근 경로 선택. DMA는 주소에 따라 7개 Bank 모두 읽기 및 쓰기 가능.
 
 #### 1-B-2) 서동민 학생 담당 블록: Accumulator & Postprocess, ARGMAX
 
+*Figure: Block Diagram of Essential Blocks (Student 2)*
+
 **Accumulator & Postprocess**
 
-- 4개 Lane, Lane마다 32-bit Accumulator Register·Result Register·후처리 회로. 입력 4×32-bit Partial Sum → 출력 4×8-bit.
-- 그룹 시작: signed 8-bit Bias를 32-bit로 sign extension, Fractional Bits 차이만큼 signed shift하여 Accumulator 초기화(Bias Alignment).
-- 유효 Partial Sum 반복 누산, 그 외 유지. 그룹 완료 후 별도 Result Register가 최종 누산값 보존.
-- 별도 Result Register로 이전 그룹의 결과를 보존하여, 이전 결과의 후처리·저장과 다음 그룹의 Bias 초기화·누산을 중첩하는 구조.
-- 후처리: 선택적 ReLU → Arithmetic Right Shift → signed 8-bit Saturation [−128,127]. FC1/2 ReLU 사용, FC3 미사용. 조합 논리 결과 4개를 32-bit Word로 Packing.
-- 출력 주소·Write Enable은 GEMM Controller가 생성. Accumulator는 레이어 번호를 관리하지 않음.
-
-| 대상 | Worst-case 최소 signed Bit Width | 실제 구현 |
-|---|---:|---|
-| 8×8 곱셈 | 16 | 16-bit 곱 → 32-bit sign extension |
-| 네 곱의 합 | 18 | 32-bit Adder Tree·Partial Sum Register |
-| FC1 누산, K=784 | 25 | 32-bit |
-| FC2 누산, K=512 | 25 | 32-bit |
-| FC3 누산, K=128 | 23 | 32-bit |
-
-> **작성 지침 — 최소 Bit Width.** 현재 초안의 분석표는 유지. 최종 보고서에서는 표 대신 문장으로 설명하고, 계산 근거는 검토 자료에 보존.
-
-- 최소 폭은 signed 8-bit 전체 범위와 현재 Bias Shift를 포함한 계산값. 최대 양수 곱 16,384, 네 곱의 합 65,536. 32-bit 통일은 목표 모델 Worst-case 수용이라는 **공학적 해석**; 폭 선정 당시의 이유는 [확인 필요].
-
-> **Figure 1-B-2a/b 자리 — 4 Lane 및 Single Lane.** 기존 병렬 구성, Lane. Bias Alignment·누산 피드백·별도 Result Register·ReLU/shift/saturation을 연속 배치. Register만 제한적 색 사용.
+- 4개의 독립적인 병렬 연산 Lane. 각 Lane에 32-bit Accumulator Register, Result Register 및 후처리 회로 구성. 32-bit Partial Sum 4개 입력, 8-bit Output 4개 출력.
+- Bias 초기화 신호에 따라 8-bit Bias를 32-bit로 Sign Extension하고 Fractional Bits 차이만큼 Shift하여 Accumulator 초기값으로 저장. 유효한 Partial Sum이 입력될 때마다 누산하며 결과 저장 신호에 따라 최종 누산값을 Result Register에 저장. 모듈 자체에서 필요한 누산 횟수를 관리하지 않음.
+- Result Register를 분리하여 이전 출력의 후처리 및 저장과 다음 출력의 Bias 초기화 및 누산을 중첩하여 수행 가능.
+- Signed 8-bit 피연산자의 전체 표현 범위 및 현재 Bias 정렬 조건을 고려한 최소 누산 Bit Width: FC1 25-bit, FC2 25-bit, FC3 23-bit. 32-bit Accumulator로 목표 모델의 누산 범위 수용 및 여유 확보.
+- 후처리 회로에서 외부 설정 신호에 따라 ReLU 적용 여부 선택. FC1·FC2는 ReLU 적용, FC3는 미적용. Arithmetic Right Shift로 출력 Fractional Bits에 맞게 변환한 뒤 Saturation으로 Signed 8-bit 표현 범위(−128~127) 제한.
+- 8-bit 결과 4개를 32-bit Word로 Packing하여 Memory Wrapper에 전달. 출력 주소 및 Write Enable은 GEMM Controller에서 생성. 현재 레이어 정보를 직접 관리하지 않고 외부 신호 및 설정값에 따라 동작.
 
 **ARGMAX**
 
-- SRAM Word read → 유지된 Word에서 매 cycle signed byte 하나 선택 → Max/Index 갱신 → 다음 Word 순회.
-- Comparator 하나 반복 사용. 첫 값으로 초기화하고 더 큰 값에서만 갱신하여 동점이면 먼저 나온 Index 유지.
-- Word는 SRAM read-data 출력에서 유지. ARGMAX 내부에 별도 32-bit Word Register가 추가된 구조는 아님.
-- 실제 10개 대상: 3 Word read + 10개 byte 처리 = 13 cycles. Padding 2개 제외, 최종 Index 4-bit.
-- 작은 대상에 순차 Comparator를 사용하는 구조적 이점은 분석 가능하나 선택 당시 의도는 [확인 필요].
-
-> **Figure 1-B-2c 자리 — ARGMAX.** 기존 ARGMAX 상세, 공동 DOCX 참고. SRAM read-data 유지·Byte 선택·signed Comparator·Max/Index Register 중심. 추가 Word Register를 그리지 않음.
+- 지정된 시작 주소에서 SRAM의 32-bit Word를 읽고 유지된 읽기 데이터의 8-bit Signed 값 4개를 한 cycle에 하나씩 순차 비교. 더 큰 값이 입력되면 최댓값과 Index 갱신. 해당 Word의 비교를 마치면 다음 Word 읽기.
+- 외부에서 설정한 비교 개수만큼 연산한 후 최댓값의 Index 출력. 연산량이 작으므로 하나의 Comparator를 반복 사용하는 구조로 자원 사용 절약. FC3의 유효 출력 10개는 3 Word 읽기 및 10개 비교를 통해 총 13 cycles에 처리하며 Padding 2개는 제외.
 
 #### 1-B-3) 최우은 학생 담당 블록: MAC Array, DMA
 
+*Figure: Block Diagram of Essential Blocks (Student 3)*
+
 **MAC Array**
 
-- 4개 signed 8-bit Input과 16개 signed 8-bit Weight. Lane마다 곱셈기 4개와 Adder Tree, 4×32-bit Partial Sum 생성.
-- shared input으로 Input SRAM 추가 read 없이 16개 곱셈기에 공급. 4 Weight Bank와 함께 160 bits/cycle 피연산자 제공.
-- Input/Weight Register → Product Register → Adder Tree/Partial Sum Register. 16-bit signed 곱을 32-bit로 sign extension하여 저장. Valid를 데이터와 함께 지연하여 입력·결과 대응 유지.
-- 연속 유효 입력에서 매 cycle 새 묶음 처리, 최대 16 MACs/cycle. 시간에 걸친 누산은 별도 Accumulator에서 수행.
-- [확인 필요] 4×4 선정 당시 대안 비교 기록 미확보. Word·Bank·Lane 대응 효과는 5-A에서 분석.
-
-> **Figure 1-B-3a/b 자리 — 4×4 연결 및 Single Lane.** 기존 병렬 구성, Lane, 공동 DOCX 참고. shared input, Weight 128-bit, Partial Sum 4×32-bit와 Register 경계 표시. 개별 Register Index 나열 생략.
+- Signed 8-bit Input 4개 및 Weight 16개 입력. 4×4 PE 구조, 16개의 병렬 곱셈기 및 4개의 Output Lane. 각 Lane의 곱셈 결과 4개를 Adder Tree에서 합산하여 32-bit Partial Sum 4개 생성.
+- 동일한 Input 4개를 공유하여 4개의 Output Channel을 병렬 연산. Input Spatial Reuse를 통한 SRAM 접근량 감소. 4개의 Weight Bank 및 Activation Buffer로 필요한 피연산자를 공급.
+- Input 및 Weight를 입력 Register에 저장. 8×8-bit 곱셈으로 생성된 16-bit 결과를 32-bit로 Sign Extension하여 Product Register에 저장한 후 Adder Tree를 통해 합산하여 Partial Sum Register에 저장. 네 곱셈 결과 합산에 필요한 최소 Bit Width는 18-bit이며, 32-bit 데이터 경로를 사용.
+- 매 cycle 새로운 Input 및 Weight를 입력받아 연속적으로 Partial Sum 생성 가능. 최대 16 MACs/cycle.
+- 입력 데이터에 대응하는 유효한 Partial Sum의 출력 시점을 표시하기 위해 Valid 신호 지연. 레이어 정보나 전체 연산 크기와 관계없이 입력된 데이터의 연산 수행.
 
 **DMA**
 
-- External DMEM↔Internal SRAM LOAD/STORE. 외부에서 방향·Source/Destination Address·Length(Bytes)·시작 전달, 마지막 Write 후 완료 반환.
-- Source read → 다음 cycle 데이터와 목적지 주소 capture → 그다음 cycle Destination write. 주소는 Word마다 4 Byte 증가.
-- 읽기·캡처·쓰기를 중첩하여 연속 구간 1 Word/cycle, 최대 32 bits/cycle. N Words 전송은 N+2 cycles(시작 수락 edge 제외, 마지막 write edge 포함).
-- 데이터 종류·레이어에 독립적인 전송 경로. 정해진 synchronous 응답 지연 사용.
-
-> **Figure 1-B-3c 자리 — DMA.** 기존 DMA 상세. 양방향 데이터·주소 경로, 주소/데이터 보존·완료 조건 중심으로 단순화. 상세 FSM 설명 생략.
+- 외부 DMEM과 내부 SRAM 간 32-bit Word 단위 데이터 전송. LOAD는 DMEM→SRAM, STORE는 SRAM→DMEM 방향.
+- 전송 방향, Source Address, Destination Address 및 Length를 입력받아 동작. 읽기 요청 → 읽은 데이터와 목적지 주소 저장 → 목적지에 데이터 쓰기. Source 및 Destination Address는 Word마다 4 Bytes씩 증가.
+- 읽기 및 쓰기 과정의 중첩을 통해 연속 전송 구간에서 매 cycle 1 Word 전송. N Words 전송 시 N+2 cycles 소요. 마지막 Word 쓰기 완료 후 완료 신호 출력.
+- 데이터 종류 및 레이어 정보와 관계없이 전달된 전송 설정을 기준으로 주소 생성 및 메모리 접근 제어.
 
 #### 1-B-4) 홍동의 학생 담당 블록: Control Unit (GEMM Controller 및 Top)
 
-- 시작 시 K/N, Input/Weight/Bias/Output 시작 주소, A/B 선택, Bias/Output Shift와 ReLU 설정 수락. 한 번 시작할 때 FC Layer 하나 수행; FC1→FC2→FC3 순서는 외부 제어.
-- Output Channel 4개를 한 그룹으로 처리. 그룹 안에서 Input 4개와 Weight 16개를 매 cycle 공급, Counter로 Input 묶음·Output Group 반복 제어.
+*Figure: Block Diagram of Essential Blocks (Student 4)*
 
-| 데이터 | 주소 생성 원리 |
-|---|---|
-| Input | 그룹 내 순차 증가, 새 그룹에서 시작 위치로 복귀 |
-| Weight | 네 Bank가 같은 주소 사용, 그룹을 넘어 순차 증가 |
-| Bias | 그룹마다 한 Word read |
-| Output | 그룹마다 한 Word 저장, Input과 반대 A/B 사용 |
-
-- 각 모듈의 고정된 처리 지연을 고려하여 제어 신호 생성. SRAM 읽기 요청 이후 1 cycle에 MAC 입력.
-- 그룹의 마지막 피연산자 읽기 요청 이후 5 cycles에 Result Register 저장, 6 cycles에 SRAM 결과 저장. 마지막 결과 저장 완료 시 GEMM 종료.
-- Top은 메모리·연산·전송·ARGMAX 연결과 Word/byte 변환 담당. 외부 Instruction Controller의 ISA 내부 설명 제외.
-
-> **Figure 1-B-4 자리 — GEMM 제어 원리.** 기존 GEMM 상세는 참고용. 설정 보관→Counter 반복/주소 생성→고정 지연 제어 표시. FSM 세부·Top 전체도 중복 생략.
+- 각 연산 모듈의 동작 및 메모리 접근 제어. 연산 시작 시 Input/Output Channel 수(K, N), Input·Weight·Bias·Output 시작 주소, Activation Buffer 선택 및 Bias Shift·Output Shift·ReLU 설정을 입력받아 하나의 FC Layer 연산 수행.
+- 연속된 4개 Output Channel을 동시에 계산. 매 cycle Input 4개와 Weight 16개를 읽어 반복 연산 및 누산. Counter로 Input Channel 수에 따른 누산 횟수와 Output Channel 수에 따른 전체 반복 횟수 관리. 4개 출력의 연산이 끝나면 다음 4개에 대해 반복.
+- 메모리 주소 생성: Input은 순차 증가 후 다음 4개 출력 연산 시 시작 주소로 복귀. Weight는 전체 연산 동안 순차 증가하며 4개 Bank에 동일한 주소 전달. Bias 및 Output은 Output Channel 4개마다 한 Word씩 이동.
+- SRAM 읽기 및 쓰기 신호, MAC 입력 Valid, Bias 초기화, Result Register 저장 신호 등을 각 모듈의 고정된 처리 지연에 맞추어 생성. SRAM 읽기 요청 이후 1 cycle에 MAC 입력, 마지막 피연산자 읽기 요청 이후 5 cycles에 Result Register 저장, 6 cycles에 SRAM 결과 저장. 마지막 출력 저장 완료 후 연산 완료 신호 출력.
+- 매 cycle 새로운 피연산자 읽기 요청을 생성하여 연속 연산. 다음 4개 출력 연산으로 전환할 때 1 cycle의 읽기 공백 발생. 이전 결과 저장 및 후처리와 다음 출력의 Bias 초기화 및 누산 중첩.
+- Top 모듈에서 Memory Wrapper, 연산 모듈 및 DMA 연결. 외부에서 전달된 설정값 및 제어 신호에 따라 데이터 전송, FC Layer 연산 및 ARGMAX 수행.
 
 ## 2. Target AI 모델 설명 및 검증용 데이터 추출 방법 및 결과
 
 ### 2-A. Target AI 모델 개요
 
-- MNIST 손글씨 0~9 분류 MLP(Multi-Layer Perceptron). 28×28 픽셀 → 784 Input → FC1 512/ReLU → FC2 128/ReLU → FC3 10 → ARGMAX.
-- FC: Fully Connected Layer, PE: Processing Element, MAC: Multiply-Accumulate, FXP: Fixed-point, F: Fractional Bits. MAC Array는 부분합 생성, Accumulator는 누산 담당.
-- Signed 8-bit FXP Per-tensor Quantization. 저장 정수 코드에 `2^(−F)`를 곱하여 실수 해석. F는 저장 Bit Width와 별개이므로 8-bit Bias에 F9 사용 가능.
+*Figure: AI Model Overview*
+
+- MNIST 손글씨 숫자 분류 MLP(Multi-Layer Perceptron). 28×28 이미지, Input Channel 784개. FC1(784→512) → ReLU → FC2(512→128) → ReLU → FC3(128→10) → ARGMAX.
+- FC: Fully Connected Layer, GEMV: General Matrix-Vector Multiplication, PE: Processing Element, MAC: Multiply-Accumulate, FXP: Fixed-point, PSUM: Partial Sum, DMA: Direct Memory Access, SRAM: Static Random-Access Memory, DMEM: Data Memory, TB: Testbench.
+- Signed 8-bit FXP 기반 Per-tensor Quantization. Weight, Bias 및 Activation을 양자화하고 곱셈 결과 및 Bias를 32-bit로 Sign Extension. Fractional Bits를 일치시켜 32-bit 누산 후 설정된 Output Bit Width 및 Fractional Bits에 맞춰 Requantization.
 
 | Fractional Bits | FC1 | FC2 | FC3 |
 |---|---:|---:|---:|
@@ -140,306 +105,193 @@
 | Bias | 9 | 8 | 7 |
 | Output Activation | 2 | 2 | 2 |
 
-- FP32 데이터를 지정 F의 signed 8-bit FXP로 양자화. 연산 시 Bias Alignment, 32-bit 누산, 출력 Requantization 수행. 이전 Output과 다음 Input의 F 동일.
-- F 선정: 기존 설계 문서는 Bias F9/8/7을 관측 분포의 비포화 표현 범위 기준으로 선택했다고 기록.
-
-> **Figure 2-A 자리 — Model Overview.** 784→512→128→10과 ReLU 위치. [의도적 보류] 전용 Figure 정리, 신규 실험 없음.
+- 이전 레이어의 Output Activation이 다음 레이어의 Input Activation이므로 동일한 Fractional Bits 적용. Fractional Bits는 전체 Bit Width보다 크게 설정 가능(FC1 Bias의 F9).
+- Bias의 Fractional Bits는 관측된 값의 분포와 비포화 표현 범위를 고려하여 설정.
 
 ### 2-B. AI 모델 데이터 추출 방법 및 결과
 
 #### 2-B-1) AI 모델 가중치
 
-- PyTorch Checkpoint → FC1/2/3 Weight·Bias 추출 → 지정 F로 signed 8-bit 양자화 → Output Row별 Bank 분배 → 연속 네 값 32-bit Packing → FC3 두 Row Weight/Bias Zero Padding → `dmem.hex`.
-- Little-endian byte 순서: 첫 값 [7:0], 다음 값 [15:8]. 보존 Packing CSV의 FC2 W0 첫 네 정수 `[12,15,2,30]` → `1E020F0C`, Bias `[-66,-46,-34,16]` → `10DED2BE`.
-- DMEM Address = Bank Base Address + Layer Offset + Data Offset(Bytes). HEX Line(1-based) = (DMEM Address − DMEM Base Address)/4 + 1.
-- FC2 W1 첫 Word: `0x1001C980 + 0x18800 = 0x10035180`, line 54,369. FC2 W0 첫 Word line 25,089. 주소는 Manifest·생성 소스로 확인; 실제 HEX 줄 재대조는 [확인 필요].
+*Figure: Python 상에서 본 AI 모델 가중치 및 Verilog 로 넣어줄 hex 파일 비교 + hex 파일 리스트*
 
-| Figure 자리 | 필요한 내용 | 기존 근거 / 미확보 사항 |
-|---|---|---|
-| 2-B-1a Python Terminal | FC2 Weight shape (128,512), F7, `[0:8,0:8]` FP32와 decoded FXP+8-bit HEX, W0~W3 packed Word; Bias 일부 | Packing CSV, 파일 목록·해시. 전체 8×8 실제 값 출력 미확보 |
-| 2-B-1b 실제 HEX Editor | `dmem.hex` 대응 Weight/Bias 줄, 줄 번호·Word 값 | 원본 HEX 현재 미확보. 확보 후 캡처, 임의 dump 생성 금지 |
-
-- Terminal의 Word Offset은 Bank 내 해당 레이어 시작 기준. FC2는 Row당 128 Words이므로 같은 Bank Row0→Row4 등 사이 생략 표시. FP32/FXP와 Word를 같은 실제 데이터로 대응.
-- 원본 위치 계약: 과거 BMEM layer-wise run의 `extracted/original_fp32.npz`, `quantized.npz`, `input/dmem.hex`. 정확한 run 경로·현재 부재는 리뷰에 보존.
+- 학습된 PyTorch 모델에서 FC Layer별 Weight 및 Bias 추출. 2-A의 Fractional Bits에 따라 Signed 8-bit FXP로 양자화.
+- SRAM Banking 구조에 맞추어 Weight 행 분배. 연속된 8-bit 데이터 4개를 하나의 32-bit Word로 Packing. FC3의 Weight 및 Bias에 Zero Padding 적용.
+- 각 Weight Bank 및 Bias 데이터를 레이어 순서대로 배치하여 DMEM 초기화용 `dmem.hex` 파일 생성.
+- DMEM Address = Bank Base Address + Layer Offset + Data Offset(Byte 단위). HEX 파일은 한 줄에 32-bit Word 하나를 저장하므로 HEX Line = (DMEM Address − DMEM Base Address) / 4 + 1.
 
 #### 2-B-2) Input Activation (Input Neuron)
 
-- Pixel 정규화 `(pixel/255 − 0.1307)/0.3081` → signed 8-bit FXP F5 → 784개를 4개씩 Packing, 196 Words → `dmem.hex`.
-- ID0 첫 네 정수 `[-14,-14,-14,-14]`, decoded FXP `[-0.4375,...]`, Packed Word `F2F2F2F2`는 CSV 근거. 원본 Pixel/FP32 출력은 [확인 필요].
-- Input Base `0x1007288C`, 첫 Word HEX line 117,284. Data Offset은 Word마다 4 Byte 증가.
-- FC2/3 실제 입력은 이전 RTL Output F2. Python의 `fc2_input.hex`/`fc3_input.hex`는 검증·설명용이며 DUT에 재LOAD하지 않음.
+*Figure: Python 상에서 본 AI 모델 Input 및 Verilog 로 넣어줄 hex 파일 비교 + hex 파일 리스트*
 
-| Figure 자리 | 필요한 내용 | 출처 / 상태 |
-|---|---|---|
-| 2-B-2a Python Terminal | ID0 첫 8 Pixel, normalized FP32, decoded FXP+HEX, packed Word/Index; 원본 이미지 선택 | 생성 소스·CSV. 원본 NPZ/입력 파일 확보 필요 |
-| 2-B-2b 실제 HEX Editor | `dmem.hex` line 117,284 등, 같은 Word 대응 | 원본 HEX 미확보, 후속 단계 보류 |
+- MNIST 이미지의 픽셀값을 (pixel/255 − 0.1307) / 0.3081로 정규화하고 784개 Input Channel로 변환.
+- Signed 8-bit FXP(F5)로 양자화 후 연속된 Activation 4개를 32-bit Word로 Packing. 196 Words를 `dmem.hex`의 Input 영역에 저장. Input Base Address와 Data Offset을 이용하여 접근 주소 결정.
+- FC2 및 FC3의 Input은 각각 이전 FC Layer의 Output Activation을 사용. 별도로 추출한 Input HEX는 검증용이며 실제 연산 중 외부에서 다시 적재하지 않음.
 
 #### 2-B-3) 올바른 연산 검증을 위해 추출한 Output Activation (Output Neuron)
 
-- 양자화 Input/Weight/Bias → 주소·Packing에 독립적인 Python integer Golden → 32-bit wrap, Bias Alignment, 선택적 ReLU, Arithmetic Right Shift, signed 8-bit Saturation → 기대 Output.
-- `golden.hex`: FC1→FC2→FC3→ARGMAX 순서, TB 비교용 164 Words. 가속기에 주입하는 Input과 구분.
+*Figure: Python 상에서 본 AI 모델 레이어별 Output 및 Verilog 에서 출력을 비교할 hex 파일 비교 + hex 파일 리스트*
 
-| 기대 결과 | Words | HEX Line(1-based) |
-|---|---:|---|
-| FC1 | 128 | 1~128 |
-| FC2 | 32 | 129~160 |
-| FC3 (Padding 포함) | 3 | 161~163 |
-| ARGMAX | 1 | 164 |
+- Python에서 양자화된 Weight, Bias 및 Input Activation을 이용하여 레이어별 Golden Output 계산. 가속기와 동일한 Fixed-point 연산 및 Requantization 규칙 적용.
+- 연속된 Output Activation 4개를 32-bit Word로 Packing. FC1 128 Words, FC2 32 Words, FC3 3 Words(Padding 포함), ARGMAX 1 Word 순으로 검증용 `golden.hex` 파일에 저장.
+- Testbench에서 별도로 읽은 Golden 데이터와 실제 가속기의 연산 결과를 비교하여 각 레이어의 연산 정확성 검증.
 
-- ID0 FC3 정수 `[-62,-20,-6,-1,-5,-33,-60,53,-17,2]`, F2 실수 `[-15.50,-5.00,-1.50,-0.25,-1.25,-8.25,-15.00,13.25,-4.25,0.50]`, ARGMAX 7.
-- 기대 Packed Words: `FFFAECC2`, `35C4DFFB`, `000002EF`, `00000007`. 보존 검증 기록·CSV·FC3 종료 GUI와 부합. [확인 필요] 원본 `golden.hex` 마지막 네 줄 직접 확인은 확보 후 수행.
+### 2-C. AI 모델 연산을 위해 Input Activation, Weight, Output Activation 을 AI 가속기 내부에 저장, 가속기 연산 결과를 읽는 방법
 
-| Figure 자리 | 필요한 내용 | 출처 / 상태 |
-|---|---|---|
-| 2-B-3a Python Terminal | FC1/2 일부, FC3 전체 10개 decoded FXP+HEX, packed Output·ARGMAX | 검증 기록, 실제 출력 형식 보완은 후속 단계 |
-| 2-B-3b 실제 HEX Editor | `golden.hex` 각 레이어 일부·마지막 네 Word | 원본 미확보. 기존 [Packing 그림](<../assets/report_figures/packing_examples.png>)은 참고표이며 Terminal/Editor 캡처를 대신하지 않음 |
+*Figure: AI 연산용 메모리 접근 방법 및 과정*
 
-### 2-C. AI 모델 연산을 위해 Input Activation, Weight, Output Activation을 AI 가속기 내부에 저장, 가속기 연산 결과를 읽는 방법
-
-- 외부 DMEM만 `dmem.hex`로 초기화. 외부 제어가 DMA의 Source/Destination Address·Length(Bytes)·LOAD/STORE·시작 전달.
-- DMA LOAD: DMEM Input/Weight/Bias → 지정 내부 SRAM. Memory Wrapper에서 Bank 선택·Word 주소 변환. 주소·길이는 Byte 기준, 유효한 4 Byte 정렬 범위 사용.
-
-| External DMEM | Base Address | Internal SRAM | Base Address |
-|---|---|---|---|
-| W0 | 0x10000000 | A | 0x80000000 |
-| W1 | 0x1001C980 | B | 0x80020000 |
-| W2 | 0x10039300 | W0 | 0x80040000 |
-| W3 | 0x10055C80 | W1 | 0x80060000 |
-| Bias | 0x10072600 | W2 | 0x80080000 |
-| Input | 0x1007288C | W3 | 0x800A0000 |
-| Result | 0x10072B9C | Bias | 0x800C0000 |
-
-- 단일 이미지 검증 Memory Map. 내부 주소는 SRAM 접근용 공간이며 용량 비례 그림 아님.
-- 외부 Weight/Bias 영역은 FC1/FC2/FC3 순서. Layer Offset(Bytes): Weight `0 / 0x18800 / 0x1C800`, Bias `0 / 0x200 / 0x280`.
-- 연산 후 DMA STORE: Output A/B 주소 → 외부 Result 영역. FC1/FC2/FC3 Offset 0/512/640 Bytes, ARGMAX 결과 Offset 652. 총 656 Bytes(164 Words).
-- 레이어별 STORE는 관측용이며 내부 Output을 제거하지 않음. 다음 레이어는 A/B의 실제 이전 Output 직접 사용.
-- 종료 후 TB가 별도 Golden Memory와 외부 DMEM 비교. FC1 512개, FC2 128개, FC3 10개+Padding 2개, ARGMAX 1 Word 검사. 결과 파일 보존, 기존 실행은 Python도 독립 Reference와 strict 비교.
-- DMA는 7개 Bank의 양방향 접근 지원.
-
-> **Figure 2-Ca 자리 — Memory Map.** 외부 영역·내부 Bank·Layer Offset. Manifest 확인 완료, Figure 제작 보류.
->
-> **Figure 2-Cb 자리 — 메모리 접근 과정.** `dmem.hex`→External DMEM↔Top 내부 DMA↔Memory Wrapper의 7 Banks. 외부 Control→DMA 설정, LOAD/STORE 양방향, 결과 DMEM→TB 비교. 기존 [적재 순서](<../assets/diagrams/png/layerwise_schedule.png>)는 참고용. ISA/Metadata 상세 생략.
+- Python에서 생성한 `dmem.hex`를 외부 DMEM에 적재. 외부 DMEM에 Weight Bank별 영역, Bias, Input 및 Result 영역을 할당하고 내부 SRAM은 Buffer A/B, Weight Bank 0~3 및 Bias Bank별 주소 공간으로 구분.
+- 데이터 종류별 Base Address와 레이어별 Offset을 이용하여 접근 주소 계산. 가속기 외부에서 DMA에 Source Address, Destination Address, Length 및 LOAD/STORE 방향 전달. 주소와 전송 길이는 Byte 단위이며 4 Byte 단위로 접근.
+- DMA LOAD를 이용하여 외부 DMEM의 Input, Weight 및 Bias를 지정된 내부 SRAM에 적재. Memory Wrapper에서 전달된 주소를 기준으로 접근할 Bank와 Word 위치 선택.
+- 연산 후 Output Activation이 저장된 SRAM의 주소와 전송 길이를 지정하여 DMA STORE 수행. 레이어별 연산 결과를 외부 DMEM의 Result 영역에 저장하고, Testbench에서 Golden Memory와 비교. 실제 연산 결과는 파일로도 추출하여 추가 검증에 활용.
 
 ## 3. AI 가속기를 통한 모델 연산 검증 (GPU 연산과의 비교 결과)
 
-- 기존 실제 비교 기준은 **Python CPU integer FXP Golden**. 제목은 과제 양식 유지, GPU FP32 비교 결과로 해석하지 않음.
-- MNIST test ID0, label 7, 유일한 이미지 1장 기능 검증. BMEM layer-wise/resident의 보존 비교 결과 모두 일치. 데이터셋 Accuracy와 구분.
-- Cycles: 엔진 시작 수락 edge 제외, 최종 write edge 포함. GEMM은 마지막 Output SRAM 저장까지. 활용률·차이 원인은 5번에서 분석.
-- Figure 공통: Clock, 실제 Address/Data/Enable, 관련 start/done. DMA는 같은 Word 외부 read→내부 write, 연산은 시작·종료 확대 각각. FC2/3 Input은 동일 주소의 이전 Output write와 다음 Input read 대응. 정확한 캡처 구간은 검토 자료에서 관리, 이미지 첨부·표식 보류.
-- 실제 비교 xsim.log의 `GOLDEN_VALUE`, `GOLDEN_COMPARE`, `NPU_EXTERNAL_PASS` 확인. 새 표 모양 Terminal 출력은 미구현.
-
 ### 3-A. FC1 연산 결과 (Output Activation, Output Neuron) 비교
 
-- 784 Input→512 Output. Input 784 B를 A에 최초 LOAD, Weight 각 Bank 25,088 Words·Bias 128 Words LOAD, GEMM A→B, 검증 STORE.
-- Input LOAD 198 cycles. Weight LOAD Bank당 25,090/4 Banks 합 100,360 cycles. Bias LOAD 130, GEMM 25,222, Output STORE 130 cycles.
-- TB 결과: **512/512 일치, mismatch 0**. Input/Output 196/128 Words.
+*FC1 연산에 필요한 Input data 전송 Waveform*
 
-| Figure 자리 | 기존 후보 | 표시·확인 내용 |
-|---|---|---|
-| 3-A-1 Input 전송 | start; end | DMEM read→A write 동일 Word·주소·Enable·시작/완료 |
-| 3-A-2 Weight 전송 | W0 start; end | W0 대표 LOAD, 첫 Word `00060201`; 나머지 Bank 반복 생략 |
-| 3-A-3 Computing Start | start | start→SRAM read→MAC Input→유효 Partial Sum/누산 |
-| 3-A-4 Computing End | end | 마지막 피연산자 처리→Result 저장→SRAM 결과 저장→done |
-| 3-A-5 Output Group 전환 | group | 이전 결과 저장과 다음 Bias 초기화·누산 중첩 |
-| 3-A-6 비교 Terminal | 기존 xsim.log FC1 행, 실제 화면 미확보 | 첫 8개 실제 값·전체 512개 비교 수·mismatch 0. 예시 화면 생성 금지 |
+*FC1 연산에 필요한 Weight data 전송 Waveform*
+
+*Figure: AI FC1 layer 연산과정을 보여주는 Waveform*
+
+*Figure: AI FC1 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
 
 ### 3-B. FC2 연산 결과 (Output Activation, Output Neuron) 비교
 
-- FC1이 B에 저장한 512 Input→128 Output, GEMM B→A. Input 외부 재LOAD 없음.
-- Weight 각 Bank 4,096 Words, LOAD Bank당 4,098/합 16,392 cycles. Bias 32 Words/34 cycles, GEMM 4,134, Output STORE 34 cycles.
-- TB 결과: **128/128 일치, mismatch 0**. 첫 Output 정수 23,62,0,0 → `00003E17`.
+*FC2 연산에 필요한 Input data 전송 Waveform*
 
-| Figure 자리 | 기존 후보 | 표시·확인 내용 |
-|---|---|---|
-| 3-B-1 Input 전송 | 이전 B write 후보 + FC2 start | FC1 Output→FC2 Input을 B의 동일 주소·Word로 대응. 기존 후보의 동일 주소 패널 선정 [확인 필요] |
-| 3-B-2 Weight 전송 | W0 start; end | 외부 FC2 Weight→내부 W0, 첫 Word `1E020F0C` |
-| 3-B-3 Computing Start | 위 FC2 start | B read→MAC/누산. 새 Input LOAD로 표시하지 않음 |
-| 3-B-4 Computing End | end | 마지막 피연산자 처리→A 결과 저장→done |
-| 3-B-5 비교 Terminal | 기존 xsim.log FC2 행, 실제 화면 미확보 | 실제 첫 8개·전체 128개 비교·mismatch 0 |
+*FC2 연산에 필요한 Weight data 전송 Waveform*
+
+*Figure: AI FC2 layer 연산과정을 보여주는 Waveform*
+
+*Figure: AI FC2 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
 
 ### 3-C. FC3 연산 결과 (Output Activation, Output Neuron) 비교
 
-- FC2가 A에 저장한 128 Input→10 Output(Padding 포함 12), GEMM A→B. Input 외부 재LOAD 없음.
-- Weight 각 Bank 96 Words, LOAD Bank당 98/합 392 cycles. Bias 3 Words/5 cycles, GEMM 105, Output STORE 5 cycles.
-- TB 결과: **10/10 및 Padding 2/2 일치, mismatch 0**. ARGMAX expected 7 = actual 7, 13 cycles.
-- 세 GEMM 합 29,461 cycles, ARGMAX 포함 29,474 cycles는 이 단일 이미지의 엔진 구간 합. 전체 추론 시간·Accuracy와 구분.
+*FC3 연산에 필요한 Input data 전송 Waveform*
 
-| Figure 자리 | 기존 후보 | 표시·확인 내용 |
-|---|---|---|
-| 3-C-1 Input 전송 | 이전 A write 후보 + FC3 start | FC2 Output→FC3 Input을 A의 동일 주소·Word로 대응. 기존 후보의 동일 주소 패널 선정 [확인 필요] |
-| 3-C-2 Weight 전송 | W0 start; end | FC3 Weight LOAD, 첫 Word `FDD2DEFC`, Zero Padding 설명 |
-| 3-C-3 Computing Start | 위 FC3 start | A Input read와 valid/누산 |
-| 3-C-4 Computing End | end | 마지막 피연산자 처리→B 결과 저장, 최종 Word `000002EF`, done |
-| 3-C-5 비교 Terminal | 기존 xsim.log FC3·ARGMAX 행, 실제 화면 미확보 | 현재 첫 8개 출력·전체 10+2개 비교·ARGMAX 7. 전체 10개 표 출력은 후속 승인 필요 |
+*FC3 연산에 필요한 Weight data 전송 Waveform*
+
+*Figure: AI FC3 layer 연산과정을 보여주는 Waveform*
+
+*Figure: AI FC3 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
 
 ### 3-D. FP32 기반 MNIST 수행 및 가속기의 MNIST 수행 Test Accuracy 비교
 
-**[의도적 보류] 최종 단계 별도 승인 후 구현·실행. 현재 수치 미기입.**
-
-| 항목 | FP32 | FXP | RTL |
-|---|---|---|---|
-| 정답 수 / 10,000 |  |  |  |
-| Test Accuracy |  |  |  |
-
-> **Figure 3-D-1 자리 — 실제 Python GPU Terminal.** FP32/FXP 정답 수·Accuracy·감소량(%p), 수치 공란.
->
-> **Figure 3-D-2 자리 — 실제 Vivado TB Terminal.** 진행률·누적 Compute Cycles·실제 Runtime·최종 정답 수/Accuracy, 수치 공란.
-
-최종 단계 출력·저장 계약(이번에는 미구현):
-
-1. 동일 Checkpoint·전처리·순서의 MNIST test 10,000장. Python FP32/FXP 모두 CUDA 실행, FXP는 RTL wrap/shift/saturation의 정수 정확성 확인. 불가하면 제약 보고·사용자 결정 요청. Python 중간 진행 출력 없이 최종 정확도·정답 수 표시.
-2. TB가 `labels.hex`를 별도 Label Memory로 읽고 외부 DMEM의 이미지별 실제 ARGMAX와 직접 비교·정답 수 누적. 결과 순서·비교 시점·중복/누락/X·반복 실행·주소/메모리·Counter 범위 사전 검토. DUT 변경 없이 Tester/TB/소프트웨어 변경 우선.
-3. 개별 이미지 비교값 출력 없음. 1%(100장)마다 같은 줄 갱신, 10%(1,000장)마다 줄 확정. CR/flush 미지원이면 10%마다 출력. 완료 이미지 수·누적 GEMM+ARGMAX Compute Cycles(64-bit 이상)·실제 Wall-clock Runtime 표시. DMA/외부 명령 제어 제외, `$time`을 Runtime으로 사용하지 않음.
-4. 종료 후 DMEM ARGMAX 파일 보존. Python에서 RTL prediction 자동 cross-compare는 추가하지 않음. 원본 로그와 재구성 출력 구분.
-5. `labels.hex`, `rtl_predictions.hex`, `fp32_predictions.hex`, `fxp_predictions.hex`: 동일 순서, 각각 10,000개 32-bit Words. `rtl_metrics.json`: 진행별 누적 cycles/host Runtime·최종 결과·측정 기준. 원본 `xsim.log`, Python 로그, Dataset/Checkpoint 해시·설정·이미지 순서 Metadata 보존.
+*Figure: GPU vs AI 가속기 Test Accuracy 비교 (Test Accuracy 를 증명할 수 있는 terminal 창 함께 첨부)*
 
 ## 4. AI 가속기 하드웨어 설계 주요 결과
 
-**[의도적 보류] 1차는 캡처 항목·위치·필요 자료만 표시. 기존 측정값은 리뷰에 보존.**
-
-- 공통 설명 자리: Vivado 2025.2 Build 6299465, XSim RTL simulation, Artix-7 `xc7a100tcsg324-1`, BMEM 기반 `accelerator_top` non-project OOC 합성·배치배선, clock 10.000 ns(100 MHz).
-- 경계: Tester/Instruction Controller 합성 제외. 내부 register 경로 OOC timing, 외부 command/DMEM/board I/O·reset 전환의 물리 검증과 구분. Power는 routed vectorless estimate.
-- 원시 DCP 현재 미확보. 기존 실제 GUI·PDF·raw report 존재. 새 캡처/합성/측정은 수행하지 않음.
-
 ### 4-A. Schematic
 
-| 과제 항목 / Figure 자리 | 기존 실제 자료 후보 | 후속 확인 |
-|---|---|---|
-| 4-A-1) 전체 AI 가속기 (프로세서) Schematic | Core GUI, [Core PDF](<../assets/schematics/exports/core_overview.pdf>) | 실제 6개 주요 블록·합성 경계, 전체/확대 가독성 |
-| 4-A-2) 권준형: Memory Wrapper | Bank GUI, BMEM A, [Memory PDF](<../assets/schematics/exports/memory_inside.pdf>) | Bank/MUX·BMG 실제 회로 |
-| 4-A-3) 서동민: Accumulator & Postprocess, ARGMAX | Accumulator, Lane, 후처리, ARGMAX | 모듈별 전체/주요 회로 연속 배치 |
-| 4-A-4) 최우은: MAC Array, DMA | MAC, 곱셈부, DMA 부분, [DMA PDF](<../assets/schematics/exports/dma_inside.pdf>) | DMA GUI는 valid FF 일부, 전체 경로 자료 병행 |
-| 4-A-5) 홍동의: Control Unit / GEMM Controller | GEMM 부분, [GEMM PDF](<../assets/schematics/exports/gemm_inside.pdf>) | GUI 일부 상태 FF/비교기, 전체 자료 별도 선정 |
+#### 4-A-1) 전체 AI 가속기 (프로세서) Schematic
+
+*Figure: Schematic of Full Processor (Captured Image)*
+
+#### 4-A-2) 권준형 학생 담당 블록: Memory Wrapper Schematic
+
+*Figure: Schematic of Each Student’s IP Block (Student 1, Captured Image)*
+
+#### 4-A-3) 서동민 학생 담당 블록: Accumulator & Postprocess, ARGMAX Schematic
+
+*Figure: Schematic of Each Student’s IP Block (Student 2, Captured Image)*
+
+#### 4-A-4) 최우은 학생 담당 블록: MAC Array, DMA Schematic
+
+*Figure: Schematic of Each Student’s IP Block (Student 3, Captured Image)*
+
+#### 4-A-5) 홍동의 학생 담당 블록: Control Unit (GEMM Controller 및 Top) Schematic
+
+*Figure: Schematic of Each Student’s IP Block (Student 4, Captured Image)*
 
 ### 4-B. 주요 성능 수치
 
 #### 4-B-1) Device Utilization Diagram
 
-> **실제 Device View 캡처 자리.** 물리 BRAM/Logic 배치 화면 필요. 현재 미확보, 자원 표로 대체하지 않음. 원시 routed DCP 확보 필요.
+*Figure: Device Utilization Diagram 화면 캡처*
 
 #### 4-B-2) Resource Usage Report
 
-> **실제 Design Runs tab / Resource Usage 캡처 자리.** 보존 utilization 확인용. [사용자 결정 필요] non-project OOC에는 완료 Design Runs row 없음. 실제 Utilization Report로 대체할지, 별도 project-mode OOC 재현을 승인할지 후속 결정 필요.
+*Figure: Resource Usage Report 화면 캡처 (Design Runs tab 화면 캡처 결과)*
 
 #### 4-B-3) Timing Analysis Results (Timing Constraint Margin Check)
 
-> **XDC clock / Design Timing Summary 실제 캡처 자리.** [XDC](<../../06_fpga/constraints/accelerator_top_ooc.xdc>), Timing Summary. 실제 Negative Slack이 있을 때만 문제 Block/Circuit 설명. 내부 timing·외부 미제약 범위와 DRC 경고 확인.
+*Figure: xdc 파일 캡처 화면 (Clock frequency 세팅 환경을 명시해야함)*
+
+*Figure: Design Timing Summary 화면 캡처 결과 (Negative slack을 해결하지 못한 경우, 어느 block에서 어떤 회로의 문제인지를 따로 설명할 것)*
 
 #### 4-B-4) Power
 
-> **실제 Power Summary / On-Chip Components 캡처 자리.** Power Report. Vectorless, activity file 없음, Confidence Medium 표시. 보드 측정·MNIST switching 기반 전력으로 표현하지 않음.
+*Figure: Power Summary 화면 캡처*
 
 ## 5. 자체 평가 및 결론
 
 ### 5-A. 설계한 프로세서의 강점
 
-#### ① 목표 모델에 적합한 연산/메모리/제어 연계 설계
+**목표 모델에 적합한 연산 및 메모리 구조**
 
-- 8-bit 4개/32-bit Word, 4 Weight Bank, 4 Output Lane, 4×4 MAC Array의 처리 단위 대응. Input/Output 형식 통일로 다음 FC Layer에 재배치 없이 연결.
-- Weight Bank는 같은 주소 사용. Input 주소는 그룹마다 반복, Weight는 순차 증가, Bias/Output은 그룹마다 한 Word 이동. Counter·순차 주소 중심의 규칙적 제어.
-- 목표 모델 전체 Weight/Bias 상주 가능, A/B Ping-pong으로 중간 Activation 외부 전송·내부 복사 제거. 구조 분석이며 타 설계와 자원량 실측 비교를 했다는 주장은 아님.
+- 8-bit FXP, 32-bit SRAM Word, 4개의 Weight Bank, 4개의 Output Lane 및 4×4 MAC Array의 연산·저장 단위를 일치시킨 설계.
+- 네 Weight Bank에 동일한 주소 사용. Input 주소의 반복, Weight 주소의 순차 증가, 4개 Output Channel 단위의 Bias 및 Output 주소 이동을 통해 규칙적인 주소 생성. 데이터 공급과 제어 로직 단순화.
+- Input 및 Output의 Packing 형식 통일, A/B Ping-pong 구조, 전체 Weight/Bias 상주를 통해 목표 모델의 중간 Activation 복사 및 외부 메모리 전송 제거.
 
-#### ② Dataflow 및 Spatial/Temporal Reuse, Bandwidth 분석
+**Dataflow 및 데이터 재사용**
 
-- 경계: PE와 누산 경로. SRAM 모델 상주와 PE에서 같은 값을 재사용하는 것을 구분.
+- Input Spatial Reuse 4, Temporal Reuse 1. 동일한 Input 4개를 4개 Output Lane에서 공유하여 필요한 Input 공급량을 16 / 4 × 8 = 32 bits/cycle로 감소.
+- Weight Spatial Reuse 1, Temporal Reuse 1. 필요한 Weight 공급량은 16 × 8 = 128 bits/cycle.
+- Output Stationary: 한 Output에 대응하는 네 곱셈 결과를 합산하고 Partial Sum을 Accumulator Register에서 K/4회 연속 처리(Input Channel 수 K). Output/PSUM의 Spatial Reuse 4 및 Temporal Reuse K/4. 별도의 PSUM SRAM과 반복적인 SRAM 읽기·쓰기 불필요.
+- 누산 완료 시 8-bit Output 4개를 하나의 Word로 저장. 이상적인 연산 구간의 평균 Output 쓰기량 = 32 / (K/4) bits/cycle. FC1 약 0.163, FC2 0.250, FC3 1.000 bits/cycle(Padding 포함). Input Channel 수가 큰 목표 모델에 적합한 Output Stationary 구조.
 
-| 항목 | Input | Weight | Output/PSUM |
-|---|---:|---:|---:|
-| Spatial Reuse | 4 | 1 | 4 |
-| Temporal Reuse | 1 | 1 | K/4 |
-| 이상적 B/W (bits/cycle) | 32 | 128 | 32/(K/4) |
+**이상적인 연산 cycles와 실제 연산 cycles 비교**
 
-- Input: 16 MACs / Spatial Reuse 4 × 8-bit = 32 bits/cycle. Weight: 16 × 8-bit = 128 bits/cycle.
-- Output Spatial Reuse=4는 네 곱을 하나의 Output Partial Sum으로 reduction하는 해석으로 기재. [확인 필요] Figure 제작 단계에서 강의 자료와 대조하여 정의·표현 최종 확인.
-- PSUM은 32-bit Accumulator에서 K/4회 발행 동안 유지, 최종 8-bit Output 4개만 한 Word 저장. PSUM SRAM 왕복 제거.
-- 최종 Output 평균 write B/W: FC1 0.163, FC2 0.250, FC3 1.000 bits/cycle(Padding 포함). Bias·공백 제외한 발행 구간 기준 계산, 순간 write 폭 32-bit. PSUM 폭과 최종 Output 폭 구분.
-- Input/Weight의 PE 공급 경로 Temporal Reuse는 1. 긴 K의 Output/PSUM 재사용 효과와 Input SRAM 재읽기 trade-off.
+- 이상적인 연산 cycles = 전체 유효 MAC 연산 수 / 16. 실제 연산 cycles의 측정 구간은 GEMM Start 수락 직후부터 마지막 Output의 SRAM 저장 완료까지. 유효 MAC 활용률 = 이상적인 cycles / 실제 cycles × 100.
+- FC1: 784 × 512 = 401,408 MACs. 이상적인 25,088 cycles, 실제 25,222 cycles, 유효 MAC 활용률 99.47%.
+- FC2: 512 × 128 = 65,536 MACs. 이상적인 4,096 cycles, 실제 4,134 cycles, 유효 MAC 활용률 99.08%.
+- FC3: 128 × 10 = 1,280 MACs. 이상적인 80 cycles, 실제 105 cycles, 유효 MAC 활용률 76.19%.
+- FC1·FC2에서 99% 이상의 유효 MAC 활용률 확보. 주어진 16개 PE의 이론적인 연산 성능 상한에 근접.
+- 전체 추론의 Compute Cycles: Weight/Bias 사전 적재를 기준으로 FC1~FC3의 연산 합계 29,461 cycles, ARGMAX 13 cycles 포함 시 29,474 cycles.
 
-> **Figure 5-A-② 자리(선택).** 강의 reuse_01, reuse_02의 정의를 적용한 4 Input×4 Output·PSUM 유지 그림. 현재는 표 중심, 제작 보류.
+**이론적인 cycles와 실제 cycles의 차이**
 
-#### ③ 이상적인 연산 cycles와 실제 측정값 비교
+- 최초 연산 준비 1 cycle, 마지막 피연산자 읽기부터 최종 결과 저장까지 6 cycles. 4개 출력 연산이 끝나고 다음 4개 출력 연산으로 전환할 때 Bias 초기화 및 누산 시점 조율을 위한 1 cycle의 읽기 공백 발생. 첫 Bias 초기화는 초기 데이터 처리와 중첩.
+- FC1: 출력 연산 그룹 128개, 전환 공백 127 cycles, 총 제어 및 처리 지연 1 + 127 + 6 = 134 cycles. FC2: 32개 그룹, 1 + 31 + 6 = 38 cycles. FC3: 3개 그룹, 1 + 2 + 6 = 9 cycles.
+- FC3의 처음 8개 Output Channel은 16개 MAC 모두 유효하게 사용하여 128 × 8 / 16 = 64 cycles 필요. 마지막 2개 Output Channel은 Padding으로 인해 8개 MAC만 유효하게 사용하여 128 × 2 / 8 = 32 cycles 필요.
+- FC3의 실제 연산 발행 cycles는 64 + 32 = 96. 발행 중 유효 MAC 비율 80 / 96 = 83.33%, 전체 연산 시간 중 발행 비율 96 / 105 = 91.43%. 제어 및 처리 지연과 Padding에 따른 활용률 감소를 구분하면 최종 유효 MAC 활용률은 76.19%.
 
-- 이상적 cycles = 유효 MAC 수(K×N) / 16. 16개 MAC을 모두 유효하게 사용하는 하한.
-- 실제 구간: **GEMM Start 수락 직후부터 마지막 Output의 SRAM 저장 완료까지**. 시작 수락 edge 제외, 마지막 write edge 포함.
+**Roofline 분석**
 
-| 항목 | FC1 | FC2 | FC3 |
-|---|---:|---:|---:|
-| 유효 MAC 수 | 401,408 | 65,536 | 1,280 |
-| 이상적 cycles | 25,088 | 4,096 | 80 |
-| 실제 cycles | 25,222 | 4,134 | 105 |
-| 유효 MAC 활용률 | 99.47% | 99.08% | 76.19% |
+- 내부 Input/Weight 공급 경로 기준 최대 연산 성능 16 MACs/cycle 및 최대 피연산자 공급량 20 Bytes/cycle. Ridge Point = 16 / 20 = 0.8 MACs/Byte.
+- FC1~FC3 전체 유효 MAC 연산 수와 연산 발행 횟수에 따른 피연산자 읽기량을 기준으로 Arithmetic Intensity 약 0.7996 MACs/Byte. GEMM 실측 cycles 기준 유효 처리량 약 15.89 MACs/cycle. Bias 및 최종 Output 저장은 해당 피연산자 공급량 분석에서 제외.
+- 목표 모델의 연산과 내부 데이터 공급 구조가 균형을 이루며, 자체 이론적인 성능 상한에 근접. 절대적인 연산 속도가 아닌 주어진 연산 자원의 활용 효율을 기준으로 평가.
 
-- 유효 활용률 = 이상적 cycles / 실제 cycles ×100. FC1/2는 99% 이상으로 자체 연산 상한에 근접. 타 설계 대비 절대 속도 우위는 미비교.
+**범용성 및 확장 가능성**
 
-#### ④ 차이 원인 분석
-
-| 비발행 원인 | FC1 | FC2 | FC3 |
-|---|---:|---:|---:|
-| 최초 연산 준비 | 1 | 1 | 1 |
-| Output Group 전환 read gap | 127 | 31 | 2 |
-| 마지막 결과 처리/저장 | 6 | 6 | 6 |
-| 합계 (cycles) | 134 | 38 | 9 |
-
-- 그룹마다 Bias 초기화·결과 보존/저장 시점 정렬, 그룹 사이 1 cycle read gap. 최초 Bias 초기화는 첫 MAC Input과 겹치므로 Bias 횟수를 전부 추가 stall로 세지 않음.
-- 누산·Result capture·write는 다른 묶음 발행과 겹침. 위 tail 외에 중복 cycle을 더하지 않음.
-- FC3 Padding은 별도 stall이 아닌 마지막 그룹의 유효 Lane 감소.
-
-| FC3 | 처음 8 Output (2개 그룹) | 마지막 2 Output (1개 그룹) |
-|---|---:|---:|
-| 필요한 유효 MAC | 1,024 | 256 |
-| 발행 cycle당 유효 MAC | 16 | 8 |
-| 연산 발행 cycles | 64 | 32 |
-| 발행 중 유효 비율 | 100% | 50% |
-
-- FC3: 유효 연산만의 하한 80 cycles → 현 구조 발행 96(64+32) → 비발행 9 → 실제 105 cycles.
-- 발행 중 유효 MAC 비율 83.33%, 전체 cycle 발행률 91.43%, 최종 유효 활용률 76.19%. Padding 물리 연산과 제어 gap 구분.
-
-#### ⑤ Roofline 분석
-
-- 내부 Input/Weight 공급 경로 기준. Peak 16 MACs/cycle, Operand BW 20 Bytes/cycle, Ridge 0.8 MACs/Byte.
-- Arithmetic Intensity 약 0.79956 MACs/Byte, 실측 기반 약 15.893 MACs/cycle. 내부 Operand 공급과 연산 상한의 관계를 그래프로 설명. Bias/Output은 분석 경계에서 제외.
-
-> **Figure 5-A-⑤ 자리 — Roofline.** x축 MACs/Byte, y축 MACs/cycle. BW limit·Compute Peak·위 측정점. 최종 보고서는 그래프 중심으로 간략히 설명하고 계산·해석 범위는 검토 자료에 보존. [기존 Roofline](<../analysis/ROOFLINE_ANALYSIS.md>)은 후속 승인 후 재표현. 현재 그래프 제작 보류.
-
-#### ⑥ 범용성 및 확장 가능성
-
-- 연산 크기, 데이터 시작 주소 및 Quantization 설정 변경 가능.
-- 소프트웨어의 데이터 Packing·Encoding·연산 순서 변경으로 하드웨어 재사용.
-- 실제 검증된 목표 MLP의 전체 상주/레이어별 적재를 바탕으로, 레이어별 적재 및 분할 연산을 통한 더 큰 모델 처리 가능성.
-- Matrix Multiplication 및 Convolution 적용 가능성. 분할·확장 연산은 실제 지원 검증 결과와 구분한 **미검증 가능성**으로 표현.
+- 연산 크기, 데이터 시작 주소, Quantization 및 후처리 설정 변경 가능. 모델과 독립적인 연산 모듈 및 제어 구조.
+- 하드웨어 변경 없이 소프트웨어에서 데이터 Packing, Encoding, 제어 설정 및 실행 순서를 변경하여 다양한 크기의 FC Layer에 적용 가능. 레이어별 적재 및 분할 연산을 통해 더 큰 모델로 확장 가능성.
+- GEMV 반복 수행 및 데이터 재구성을 통한 Matrix Multiplication, Convolution 등의 적용 가능성. 목표 모델과 같은 기능·정확도·효율이 검증된 결과가 아니라 지원 범위와 정밀도 제약을 고려한 활용 방향.
 
 ### 5-B. 설계한 프로세서의 단점 (설계에서 아쉬운 점)
 
-- Output Stationary Trade-off: Input/Weight의 PE 공급 경로 Temporal Reuse 부재. Output Group마다 Input Vector를 SRAM에서 반복 읽고, 단일 이미지의 Weight는 각 연산에서 한 번 소비. SRAM 상주와 PE reuse 구분.
-- 단일 벡터 GEMV: Weight를 내부 SRAM에 유지하여 여러 이미지의 순차 연산에 재사용 가능. 여러 이미지를 병렬 연산하며 Weight를 공유하는 기능은 현재 없음.
-- 고정 4 Output Lane: 4의 배수가 아닌 Output에서 일부 Lane Padding. FC3 유효 활용률 76.19%, 원인은 5-A 참조.
-- SRAM·Counter·정렬 제약: A/B 용량 비대칭. 큰 모델은 Layer/Tile 적재 필요, K/N field 폭만으로 지원 크기 판단 불가.
-- DMA 32 bits/cycle와 내부 Operand 160 bits/cycle은 다른 경계. 모델 재적재가 잦으면 전송 병목 가능. 목표 모델 상주 후에는 Weight 외부 재전송 불필요하므로 항상 memory-bound라고 단정하지 않음.
-- DMA/GEMM 순차 실행: 다음 데이터 선적재와 현재 연산 중첩 불가.
-- DSP 사용 없이 곱셈을 Logic으로 매핑한 기존 구현. PE/Batch 확대 시 LUT 부담 증가 가능성은 예상, 확장 효과 미측정.
+- Output Stationary의 Trade-off: Input과 Weight의 연산 경로 내 Temporal Reuse 없음. 4개 Output Channel 연산마다 동일한 Input Vector를 SRAM에서 반복하여 읽고 Weight는 단일 입력 벡터 연산에서 한 번씩 사용.
+- 단일 입력 벡터의 GEMV 중심 구조. 내부 SRAM에 Weight를 유지하고 여러 이미지를 순차 처리할 수 있으나, 서로 다른 Batch의 연산을 병렬 수행하면서 동일한 Weight를 공유하는 구조는 없음.
+- 고정된 4개 Output Lane으로 인해 Output Channel 수가 4의 배수가 아닐 경우 일부 MAC이 유효한 연산에 사용되지 않음. FC3의 Padding 및 그룹 전환 공백에 따른 유효 MAC 활용률 감소(5-A).
+- 목표 모델에 맞춰 결정된 SRAM 용량 및 A/B Buffer 크기로 인해 더 큰 모델의 전체 Weight 적재와 연산 크기에 제약. 레이어별 또는 분할 적재 필요.
+- DMA는 연속 전송 구간에서 매 cycle 1 Word만 전송하며 GEMM 연산과 동시에 동작할 수 없음. 더 큰 모델에서 Weight 재적재가 잦아질 경우 외부 데이터 전송이 전체 처리 성능의 병목이 될 수 있음.
+- 현재 FPGA 구현은 DSP를 사용하지 않는 LUT 기반 곱셈기. PE 및 Batch 처리 구조 확장 시 Logic Resource 부담 증가 가능.
 
 ### 5-C. 개선 가능성
 
-**기존 Output Stationary와 주요 연산 모듈 유지. 아래 효과는 미구현·미측정 제안.**
-
-| 개선 방향 | 방법·기대 효과 | 필요한 조건 / 제약 |
-|---|---|---|
-| Batch 병렬 처리 | MAC·Accumulator·Activation Buffer 복제, Weight Bank 공유를 통한 Batch 간 Weight Spatial Reuse 확대 가능성 | 추가 Activation 용량/BW·동기 제어, 필요 시 Bias 공급 확대 |
-| Input/Weight 데이터 재사용 확대 | 입력 Buffer/cache 및 Weight 보존·공유 공급으로 그룹/Batch 간 재사용 확대 가능성 | 재사용 범위 저장 공간·일정 필요. 작은 Tile은 loop 순서·추가 PSUM 상태 검토, SRAM 상주와 구분 |
-| Convolution Adapter 추가 | Window 추출·재배치 경로로 기존 MAC/Accumulator·Weight Banking 재사용 가능성 | Window/stride/padding·Activation 용량·정수 형식 검토 |
-| Accumulator Partial Sum 유지·재입력 | 32-bit PSUM 보존·재입력 및 마지막 Tile 후처리로 분할 연산 확장 가능성 | 추가 상태·저장/입력 경로 필요 |
-| DMA 전송과 연산 중첩 | 추가 Buffer·Bank별 제어로 다음 데이터 선적재 가능성 | 배타적 owner 확장, Single-port 충돌·BW 검증 |
-| DSP 활용 | 기존 곱셈기 DSP mapping으로 LUT 부담 완화 가능성 | 자원·배선·Timing 실제 비교 필요 |
-
-> **Figure 5-C 자리(선택).** 공유 Weight Bank→복제된 Input/Output Buffer+MAC+Accumulator의 Batch 확장 개념. 제안과 현재 구현 Figure 구분.
+- Batch 병렬 처리: 기존 MAC Array, Accumulator & Postprocess 및 Activation Buffer를 병렬로 확장하고 Weight Bank를 공유. 같은 Weight를 여러 입력 벡터에 동시 공급하여 Batch 간 Weight Spatial Reuse 및 처리량 확대 가능. 기존 Output Stationary 유지.
+- Input/Weight 재사용 개선: 입력 데이터 보관용 Buffer 또는 Register를 추가하여 여러 Output Channel 연산에 동일 Input을 재사용하고 SRAM 반복 접근 감소. Batch 간 Weight 공급 경로를 공유하거나 데이터를 보관하여 재사용 확대. 기존 연산 순서에 필요한 보관 용량과 추가 제어 고려.
+- Convolution 지원: Input Feature Map에서 Convolution Window를 추출·재배치하는 Adapter를 추가하여 기존 MAC Array, Accumulator 및 Weight Banking을 재사용하는 연산 구조로 확장 가능.
+- Accumulator 확장: 32-bit Partial Sum을 보존하거나 재입력하여 분할된 Input Channel의 연산을 이어서 누산하고 마지막 분할에서만 Requantization. 중간 8-bit 변환에 따른 정밀도 손실 없이 더 큰 행렬 연산 지원 가능성.
+- DMA/GEMM 동시 실행: 추가 Buffer와 Bank별 메모리 접근 제어로 다음 데이터의 전송과 현재 연산을 중첩. Single-port SRAM의 접근 충돌을 고려한 제어 필요.
+- DSP 활용: 기존 곱셈기의 DSP Mapping을 검토하여 LUT 부담 완화 및 연산 모듈 확장 가능성 확보.
 
 ## 6. 팀원 별 역할 설명
 
-| 팀원 | 담당 역할 |
+| 팀원 이름 | 역할 설명 |
 |---|---|
 | 권준형 | Memory Wrapper 설계, 발표 준비 |
-| 서동민 | Accumulator & Postprocess, ARGMAX 설계, 보고서 제작 |
-| 최우은 | MAC Array, DMA 설계, 발표자료(PPT) 제작 |
+| 서동민 | Accumulator & Postprocess 및 ARGMAX 설계, 보고서 제작 |
+| 최우은 | MAC Array 및 DMA 설계, 발표자료(PPT) 제작 |
 | 홍동의 | GEMM Controller 및 Top 모듈 설계, 전체 모듈 통합, Tester 및 Testbench를 포함한 검증 환경 구축 |
-
-- 최신 사용자 확정 분담 적용, 1-B·4-A와 동일. [사용자 결정 필요] 표지 팀 번호와 학번·이름 최종 확인.
