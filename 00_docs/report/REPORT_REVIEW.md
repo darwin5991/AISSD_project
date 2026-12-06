@@ -1,6 +1,6 @@
 # AISSD Final Project Report — 근거 및 검토 체크리스트
 
-단계 1 검토 완료: 2026-12-06. 이 문서는 보고서 본문에 삽입하지 않는 근거·검토 기록이다. 아래 초기 근거 목록과 알려진 값은 실제 소스·보존 증빙에 대조했으며, 원시 파일 부재 등 재확인 한계는 0절 및 4절에 명시했다. `REPORT_GUIDELINES.md`/`REPORT_CONTENT_PLAN.md`의 승인 범위를 따른다. 다음 단계 미착수.
+단계 1 검토 및 사용자 확정 수정 반영: 2026-12-06. 이 문서는 보고서 본문에 삽입하지 않는 근거·검토 기록이다. 0~6절은 최초 검토 당시 기록이며, 이후 사용자 확정 수정·본문에서 이동한 세부 사항은 7절에 보존한다. 기존 지침과 본문 설명 수준이 다르면 7절의 최신 결정을 우선 적용한다. 원시 파일 부재 등 기존 재확인 한계는 유지. 다음 단계 미착수.
 
 ## 0. 이번 단계의 실제 확인 결과
 
@@ -144,7 +144,7 @@
 | 4-A/B | 실제 캡처 [의도적 보류] | schematic12·waveform29 보존, Device/Terminal/XDC/Timing/Power 실제 화면 부족 | Stage1 제목·자리·실제 출처만 반영. DCP/WDB 미확보 고려 | 높음 | 단계 2 |
 | 4-B-2 | Design Runs 완료 row [사용자 결정 필요] | non-project flow, source-review xpr를 완료 run으로 표현 불가 | 실제 Utilization Report 대체 허용 또는 별도 project-mode OOC 재현 승인 | 높음 | 미해결 |
 | 4-B | OOC·Power·DRC 해석 | raw timing WNS/WHS 양수, I/O delay 미제약216/75, DRC43, activity 없는 power 확인 | 본문4 캡처 자리·범위만, 실제 값은 본 리뷰 보존 | 높음 | 확인 완료 |
-| 5-A | Reuse/BW | 강의 PNG 모두 확인, reduction convention과 현재 4×4/Output Stationary 대조 | Input/Weight/Output S4/1/4, T1/1/(K/4), 최종 Output 평균 BW 반영 | 중간 | 확인 완료 |
+| 5-A | Reuse/BW / Output Spatial Reuse [확인 필요] | 최초 강의 PNG 기초 대조·수치 계산 완료. 사용자 결정으로 Output Spatial Reuse 정의는 Figure 단계 최종 대조 필요 | 표의 S4/1/4, T1/1/(K/4)는 유지. Figure 제작 시 Output reduction 정의·표현 재확인 | 중간 | 기초 검토 완료 / 정의 최종 확인 보류 |
 | 5-A/B | cycles/FC3/Roofline | CSV 수치·독립 산술 재계산 일치, residual0 | 5-A 결과표/원인표 분리, 주파수 환산 단위 제거 | 높음 | 확인 완료 |
 | 5-A/C | 범용성/개선 | 전체 상주·layer-wise 실검증과 기타 가능성 구분 | 큰 모델/분할/Matmul/Conv/Batch는 미검증·조건부, Output Stationary 유지안 반영 | 중간 | 본문 반영 완료 |
 
@@ -167,3 +167,128 @@
 - 읽기 검사 결과 JSON: ignored `99_build/report_stage1_review/stage1_audit.json`. 현재 runtime, 32/10/41개 해시 대조·55개 링크·누산 범위 재계산·최종 raw 경로 부재 상태 보존. 원본 증빙을 대체하는 실험 결과 파일이 아님.
 - 사용자 검토 후 가능한 다음 작업: 원시 NPZ/HEX/WDB/DCP 확보 범위 확인 → 기존 Figure 첨부·실제 Terminal/HEX 대응 및 FC2/3 같은 주소 파형 보완 → 4번 실제 화면 검토. Design Runs 대체/재현 방식과 표지는 사용자 결정 사항. **현재 실행하지 않음.**
 - Stage 3 Figure 디자인/표현 통일·최종 DOCX, 최종 단계 Accuracy 구현/실행은 각각 별도 승인 대상.
+
+## 7. 사용자 검토 후 확정 수정 반영 (2026-12-06)
+
+### 7-1. 적용 범위 및 작성 지침
+
+- 수정 기준 HEAD: `1963bc8d253821187aaed464bb96560587d3e5ab`. 이전 0~6절은 최초 Stage 1 검토 당시 기록이며, 이 절은 그 이후의 사용자 확정 수정이다. 기존 지침·기획 중 본문에 넣을 세부 수준이 다르면 이 절의 최신 결정을 우선 적용.
+- 이번 수정은 `FINAL_REPORT_DRAFT.md`와 본 리뷰의 Markdown 편집만. 기술적 키워드·개괄식 유지. 새 시뮬레이션/합성/배치배선/Accuracy/캡처·Figure 제작, RTL/Tester/TB/Python 연산 코드 변경 없음. 다음 단계 미착수.
+- 1-A, 1-B-3, 2-B-1~3의 구성, 3-D 전체 계약, 4번 상태 및 6번 역할 유지. 3-A~C의 기존 측정값과 Figure 구성도 유지.
+- 최소 Bit Width 표는 현재 초안에 유지하되 **최종 보고서에서는 문장으로 설명**. 최소 폭의 계산 근거와 실제 32-bit 선택 의도의 미확인 상태는 보존.
+- 1-B-2의 중첩은 Result Register 분리와 이전 결과 저장/다음 Bias 초기화·누산이라는 설계 특징 중심. ARGMAX의 실제 SRAM read-data 유지 방식은 변경하지 않음.
+- 1-B-4 본문은 고정 처리 지연을 고려한 제어, read 후 1 cycle MAC 입력, 그룹 마지막 read 후 5 cycles Result 저장/6 cycles SRAM 저장만 명시. 아래 세부 타이밍은 작업 참고.
+- 2-A는 모델 구조·Quantization·Fractional Bits 표 중심. 상세 반올림·누산 F/Shift 수치·미확인 F 선정 과정은 작업 참고로 이동. Bias의 비포화 범위 선정 기록만 본문에 간략히 유지. 2-B에도 상세 반올림 설명을 추가하지 않음.
+- 2-C는 Memory Map·DMA 전송 설정·LOAD/STORE·TB 비교 중심. 내부 Weight Offset, Timer, ARGMAX SW, 파일 저장 구현 및 내부 SRAM 추출 관련 부가 설명은 아래에 보존.
+- 3-A~C 본문은 입력/출력·검증 결과·소요 cycles를 유지. 정확한 캡처 cycle 범위와 세부 이벤트는 7-4에서 관리. FC2/3은 **동일 Bank·주소·Word의 이전 Output write와 다음 Input read**를 대응시켜야 하며, 기존 이미지 두 장만으로 완료 처리하지 않음.
+- Output Spatial Reuse 표의 값은 현재 유지하되 **Figure 제작 단계에서 강의 자료와 정의·표현을 최종 대조**. 기존 기초 대조와 별개인 최종 확인 항목으로 유지.
+- Roofline은 최종 보고서에서 그래프 중심으로 간략히 설명. 계산·분석 경계·상한 해석은 7-5에 보존. 지금은 그래프를 만들지 않음.
+- 범용성 본문은 크기/주소/Quantization 설정, Packing/Encoding/연산 순서에 의한 재사용, 큰 모델 및 Matmul/Conv 적용 가능성으로 축소. 구체적 K/N·분할 방법·제약은 참고 자료로 유지. 미검증 연산을 지원 검증 결과로 표현하지 않음.
+- 5-B는 SRAM Weight 상주에 의한 여러 이미지의 순차 재사용과, 현재 없는 여러 이미지 병렬 처리 시 Weight 공유 기능을 구분.
+- 5-C는 기존 Output Stationary와 주요 연산 모듈을 유지하며 Batch 병렬 처리 / Input·Weight 재사용 확대 / Convolution Adapter / Accumulator PSUM 유지·재입력 / DMA·연산 중첩 / DSP 활용의 여섯 방향. 유사 항목 통합, 효과는 미구현 가능성으로만 설명.
+- 3-D의 최종 검증 방식·Terminal 형식·1% 갱신/10% 확정·GEMM+ARGMAX 누적 Compute Cycles·host Runtime·결과 파일 계약 유지. 상세 Terminal 예시는 기존 `REPORT_CONTENT_PLAN.md` 3-D에 그대로 보존. 실제 구현과 10,000장 실행은 최종 별도 승인 전 보류.
+
+### 7-2. 본문에서 이동한 메모리·누산·제어 타이밍 원문
+
+아래는 이전 초안에서 제외한 기술적 설명이며 이번에 다시 측정한 결과가 아니다.
+
+**Memory Wrapper**
+
+- 최종 검증 구성은 Block Memory Generator(BMG) IP 기반. Synchronous read 1 cycle, write/비활성 구간 read-data 유지. Reset은 저장 내용을 초기화하지 않음.
+
+**Accumulator 중첩 타이밍**
+
+- 이전 그룹 마지막 누산 T → T+1 결과 보존과 다음 Bias 초기화 → T+2 이전 Output 저장과 다음 그룹 Partial Sum 소비 중첩. 기존 제어·이벤트 분석과 부합, Figure 표식은 후속 검토.
+
+**GEMM 상세 타이밍**
+
+- 고정 지연 제어: SRAM read R → R+1 MAC Input → R+3 이후 Partial Sum valid → R+4 누산. 그룹 마지막 read 기준 R+5 Result capture, R+6 SRAM write.
+- 그룹 경계 1 cycle read gap. 이전 결과 후처리·저장과 다음 Bias 초기화·누산 중첩. 최초 Bias 초기화는 첫 MAC Input과 겹침. 마지막 Output write 완료 시 GEMM 종료.
+
+### 7-3. 본문에서 이동한 양자화·전송 구현 원문
+
+**Quantization 상세 및 선정 근거의 확인 범위**
+
+- Offline: FP32 값 × `2^F` → round-to-nearest ties-to-even → signed 8-bit clip. 연산 시 Bias Alignment, 32-bit 누산, 출력 Requantization 수행. 이전 Output과 다음 Input의 F 동일.
+- 누산 F12/9/9, Bias Shift +3/+1/+2, Output Right Shift 10/7/7. RTL 출력 변환은 산술 우측 shift·saturation이며 offline 반올림과 구분.
+- F 선정: 기존 설계 문서는 Bias F9/8/7을 관측 분포의 비포화 표현 범위 기준으로 선택했다고 기록. F 증가 시 표현 간격 감소·범위 축소. [확인 필요] Input F5·Weight F7·Output F2의 최종 후보 비교·최적성 근거는 추가 확인. 과거 notebook Accuracy는 3-D로 전용하지 않음.
+
+**2-C 전송·관측 구현 세부**
+
+- 단일 이미지 검증 Memory Map. 내부 주소는 SRAM 접근용 공간이며 용량 비례 그림 아님. 측정 Timer 기록 영역 생략.
+- 실제 layer-wise 검증은 외부 Layer Slice를 내부 W/Bias offset 0으로 LOAD. 외부 Offset을 항상 내부 Offset으로 적용하지 않음.
+- 연산 후 DMA STORE: Output A/B 주소 → 외부 Result 영역. FC1/FC2/FC3 Offset 0/512/640 Bytes, ARGMAX는 외부 제어의 SW로 Offset 652에 기록. 총 656 Bytes(164 Words).
+- 종료 후 TB가 별도 Golden Memory와 외부 DMEM 비교. FC1 512개, FC2 128개, FC3 10개+Padding 2개, ARGMAX 1 Word 검사. `$fdisplay`로 결과 파일 저장; 기존 실행은 Python도 독립 Reference와 strict 비교.
+- 내부 SRAM 직접 초기화·내부 결과 추출로 정답 판정하지 않음. DMA는 A LOAD/B STORE에 한정되지 않고 7개 Bank 양방향 접근 지원.
+
+### 7-4. 이미지 제작용 Waveform 구간 (미제작)
+
+- 아래 범위와 이벤트는 이전 초안의 후보 기록을 보존한 것. 이번에 캡처하거나 원시 파형을 재검증하지 않음. 단위 c는 기록된 cycle 번호이며 본문의 소요 cycles와 구분.
+- FC2 기존 이전 B write는 Word127, 다음 첫 read는 Word0. FC3 기존 이전 A write는 Word31, 다음 첫 read는 Word0. 동일 주소 대응의 완료 증빙이 아니므로, 후속 승인 후 같은 주소의 이전 write 또는 다음 read 패널을 선택해야 함.
+- 기존 PNG/WCFG는 후보 자료로 유지. 최종 WDB 부재와 동일 Word 패널 보완 필요 상태는 기존 검토 목록대로 유지.
+
+**FC1 후보 구간**
+
+| Figure 자리 | 기존 후보 / cycle 범위 | 표시·확인 내용 |
+|---|---|---|
+| 3-A-1 Input 전송 | start, c43~57; end, c234~247 | DMEM read→A write 동일 Word·주소·Enable·시작/완료 |
+| 3-A-2 Weight 전송 | W0 start, c299~313; end, c25382~25395 | W0 대표 LOAD, 첫 Word `00060201`; 나머지 Bank 반복 생략 |
+| 3-A-3 Computing Start | start, c101134~101151 | start→SRAM read→MAC Input→유효 Partial Sum/누산 |
+| 3-A-4 Computing End | end, c126348~126363 | 마지막 read c126352→Result capture→write c126358→done |
+| 3-A-5 Output Group 전환 | group, c101329~101344 | 마지막 read c101333, gap c101334, 다음 read c101335, Bias/Result c101338, write c101339 |
+| 3-A-6 비교 Terminal | 기존 xsim.log FC1 행, 실제 화면 미확보 | 첫 8개 실제 값·전체 512개 비교 수·mismatch 0. 예시 화면 생성 금지 |
+
+**FC2 후보 구간**
+
+| Figure 자리 | 기존 후보 / cycle 범위 | 표시·확인 내용 |
+|---|---|---|
+| 3-B-1 Input 전송 | 이전 B write, c126352~126362 + FC2 start, c143353~143370 | B SRAM→MAC. 이전 마지막 write Word127과 다음 첫 read Word0은 다르므로 동일 Word 대응 증빙 [확인 필요] |
+| 3-B-2 Weight 전송 | W0 start, c126597~126611; end, c130688~130701 | 외부 FC2 Slice→내부 W0 offset0, 첫 Word `1E020F0C` |
+| 3-B-3 Computing Start | 위 FC2 start | B read→MAC/누산. 새 Input LOAD로 표시하지 않음 |
+| 3-B-4 Computing End | end, c147479~147494 | 마지막 read c147483→A write c147489→done |
+| 3-B-5 비교 Terminal | 기존 xsim.log FC2 행, 실제 화면 미확보 | 실제 첫 8개·전체 128개 비교·mismatch 0 |
+
+**FC3 후보 구간**
+
+| Figure 자리 | 기존 후보 / cycle 범위 | 표시·확인 내용 |
+|---|---|---|
+| 3-C-1 Input 전송 | 이전 A write, c147483~147493 + FC3 start, c148359~148376 | A SRAM→MAC. 이전 마지막 write Word31과 첫 read Word0을 같은 데이터라고 연결하지 않음. 동일 Word 대응 [확인 필요] |
+| 3-C-2 Weight 전송 | W0 start, c147632~147646; end, c147723~147736 | FC3 Weight LOAD, 첫 Word `FDD2DEFC`, Zero Padding 설명 |
+| 3-C-3 Computing Start | 위 FC3 start | A Input read와 valid/누산 |
+| 3-C-4 Computing End | end, c148456~148471 | 마지막 read c148460→B write c148466, 최종 Word `000002EF`, done |
+| 3-C-5 비교 Terminal | 기존 xsim.log FC3·ARGMAX 행, 실제 화면 미확보 | 현재 첫 8개 출력·전체 10+2개 비교·ARGMAX 7. 전체 10개 표 출력은 후속 승인 필요 |
+
+### 7-5. Roofline 계산과 범용성·개선안의 기술 참고
+
+#### ⑤ Roofline 분석
+
+- 내부 Input/Weight 공급 경로 기준. Peak 16 MACs/cycle, Operand BW 20 Bytes/cycle, Ridge 0.8 MACs/Byte.
+- 유효 MAC 468,224. 발행 Input/Weight bytes = (25,088+4,096+96)×20 = 585,600 Bytes. Arithmetic Intensity 약 0.79956 MACs/Byte.
+- 세 GEMM 합 29,461 cycles, 실측 기반 약 15.893 MACs/cycle. 해당 AI의 BW 상한 약 15.991 MACs/cycle로 계산 상한과 가까운 Operand 공급 구성.
+- Bias/Output은 별도 Bank·경로이므로 위 BW/AI에서 제외. 내부 경계의 상한·실측 비교이며 전체 시스템/외부 DMA 효율 우위를 의미하지 않음. 실제 DMA/GEMM은 순차 실행.
+
+> **Figure 5-A-⑤ 자리(선택).** x축 MACs/Byte, y축 MACs/cycle. BW limit·Compute Peak·위 측정점. [기존 Roofline](<../analysis/ROOFLINE_ANALYSIS.md>)은 주파수 환산 단위이므로 후속 승인 후 재표현.
+
+#### ⑥ 범용성 및 확장 가능성
+
+- K/N·주소·Bias/Output Shift·ReLU 설정, 소프트웨어 Packing·실행 순서 변경으로 하드웨어 재사용.
+- 단일 벡터, K≥8 및 4의 배수. K field 최대 1,020이나 실제 Input A≤784/B≤512에서 Offset 차감. N=1~512, 4개 단위 Padding, 반대 A/B Output·Weight/Bias 용량 제약도 함께 적용.
+- 실제 검증: 목표 MLP 전체 상주/레이어별 적재. 더 큰 모델 Output 방향 분할, GEMV 반복 Matrix Multiplication, Window 재구성 Convolution은 **미검증 가능성**.
+- Input 방향 분할은 중간 Output의 8-bit Requantization으로 정밀도 손실 가능. 임의 K 분할의 완전 정확한 32-bit 연속 누산 지원 주장은 하지 않음.
+
+**통합 전 Input/Weight 재사용 개선안**
+
+| 개선 방향 | 방법·기대 효과 | 필요한 조건 / 제약 |
+|---|---|---|
+| Input Temporal Reuse | MAC 앞 Input Register Buffer/cache로 그룹 간 벡터 재사용 | 현재 순서 유지 시 재사용 범위 저장 공간 필요. 작은 Tile이면 loop 순서·추가 PSUM 상태 검토 |
+| Weight reuse | Batch/반복용 작은 Buffer·공유 공급 | 실제 반복 사용 일정·보존 경로 필요, SRAM 상주와 구분 |
+
+- 위 세부 분석은 참고용으로 보존. 본문은 최신 확정 수준으로 축약했으며, 적용 가능성/미구현 개선안을 실험 결과로 바꾸지 않음.
+
+### 7-6. 이번 수정의 문서 검토 결과
+
+- 유지 확인: 1-A·1-B-3·2-B·3-D·4번·6번 및 5-A의 Cycle/MAC 활용률 분석은 수정 전 본문과 동일. Fractional Bits 표·최소 Bit Width 표도 동일. 3-A~C의 입력/출력·전송/연산 cycles·비교 결과 유지.
+- 본문에서 제외한 메모리·제어·양자화·전송 세부와 정확한 Waveform 후보 구간은 7-2~7-5에 원문 보존. 본문에는 1/5/6 cycles 제어 요약과 소요 cycles만 남김.
+- 두 문서의 상대 링크 73개 존재·표 열 수 일치 및 `git diff --check` 확인. Markdown 두 파일만 변경, 새 실행·코드 변경·Figure 제작 없음.
+- 확인 필요 사항 유지: FC2/FC3 동일 주소의 Output/Input 파형, Output Spatial Reuse 정의의 강의 대조, 최종 NPZ/HEX/WDB/DCP 확보, Input/Weight/Output F 선정 근거, Design Runs 대체 여부 및 표지 정보. 이번 수정에서 해결·검증 완료로 바꾸지 않음.
+- 사용자 검토 후 중지. 실제 Figure 첨부·제작과 Accuracy 구현/10,000장 실행 등 후속 작업은 별도 승인 전 진행하지 않음.
