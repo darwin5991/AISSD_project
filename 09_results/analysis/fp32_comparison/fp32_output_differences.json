@@ -1,0 +1,17 @@
+{
+  "fc1_out": {
+    "different_elements": 56,
+    "elements": 512,
+    "max_absolute_difference": 3.814697265625e-06
+  },
+  "fc2_out": {
+    "different_elements": 30,
+    "elements": 128,
+    "max_absolute_difference": 2.86102294921875e-06
+  },
+  "fc3_out": {
+    "different_elements": 9,
+    "elements": 10,
+    "max_absolute_difference": 2.86102294921875e-06
+  }
+}
