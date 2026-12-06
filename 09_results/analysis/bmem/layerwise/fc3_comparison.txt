@@ -1,0 +1,25 @@
+[Archived BMEM RTL external DMEM vs independent Python Golden]
+Run: final_layerwise_20261203_074932_230104 / MNIST test ID0
+No simulation rerun. Actual values read from original output/results.hex.
+Strict full check: 164/164 words match golden.hex and reference.npz.
+
+FC1: 512/512 match, mismatch 0
+FC2: 128/128 match, mismatch 0
+FC3: 10/10 logical + 2/2 padding match, mismatch 0
+
+Index    RTL Output (HEX)   <->   Golden (HEX)    Result
+    0     -62 (C2)       <->    -62 (C2)      MATCH
+    1     -20 (EC)       <->    -20 (EC)      MATCH
+    2      -6 (FA)       <->     -6 (FA)      MATCH
+    3      -1 (FF)       <->     -1 (FF)      MATCH
+    4      -5 (FB)       <->     -5 (FB)      MATCH
+    5     -33 (DF)       <->    -33 (DF)      MATCH
+    6     -60 (C4)       <->    -60 (C4)      MATCH
+    7     +53 (35)       <->    +53 (35)      MATCH
+    8     -17 (EF)       <->    -17 (EF)      MATCH
+    9      +2 (02)       <->     +2 (02)      MATCH
+   10      +0 (00)       <->     +0 (00)      MATCH [padding]
+   11      +0 (00)       <->     +0 (00)      MATCH [padding]
+
+ARGMAX  RTL=7 (00000007) <-> Golden=7 (00000007) MATCH
+PASS: archived external results, 652 INT8 values + 1 uint32 ARGMAX.

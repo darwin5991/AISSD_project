@@ -1,0 +1,32 @@
+{
+  "quantized.npz": {
+    "input": true,
+    "labels": true,
+    "fc1_w": true,
+    "fc1_b": true,
+    "fc2_w": true,
+    "fc2_b": true,
+    "fc3_w": true,
+    "fc3_b": true
+  },
+  "reference.npz": {
+    "sample_ids": true,
+    "labels": true,
+    "fc1": true,
+    "fc2": true,
+    "fc3": true,
+    "argmax": true
+  },
+  "extracted/original_fp32.npz": {
+    "input": true,
+    "fc1_w": true,
+    "fc1_b": true,
+    "fc1_out": false,
+    "fc2_w": true,
+    "fc2_b": true,
+    "fc2_out": false,
+    "fc3_w": true,
+    "fc3_b": true,
+    "fc3_out": false
+  }
+}
