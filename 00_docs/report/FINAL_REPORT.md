@@ -118,9 +118,17 @@ DMA는 외부 DMEM과 내부 SRAM 사이에서 32-bit Word 단위로 데이터�
 
 *Figure: Python 상에서 본 AI 모델 가중치 및 Verilog 로 넣어줄 hex 파일 비교 + hex 파일 리스트*
 
-![2-B-1](<../assets/report/rework_20261207/crop/2b1_python_weight_bias_v3.png>)
+![2-B-1](<../assets/report_figures/notebook_layers.png>)
 
-![2-B-1](<../assets/report/rework_20261207/crop/2b1_hex_weight_v3.png>)
+![2-B-1](<../assets/report_figures/notebook_weight-fp32.png>)
+
+![2-B-1](<../assets/report_figures/notebook_weight-fxp.png>)
+
+![2-B-1](<../assets/report_figures/notebook_weight-packing.png>)
+
+![2-B-1](<../assets/report_figures/notebook_bias.png>)
+
+![2-B-1](<../assets/report_figures/2b1_hex_weight_fc2.png>)
 
 ![2-B-1](<../assets/report_figures/2b1_hex_bias.png>)
 
