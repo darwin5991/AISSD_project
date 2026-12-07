@@ -2,8 +2,8 @@
 // Module Name : argmax_unit
 // Description : 32-bit packed word에서 signed INT8 추출, 비교 및 최댓값 index 추적
 //
-// - Datapath  : word_data[31:0] -> [byte_select4] -> [signed_compare8] -> [argmax_tracker] -> prediction
-// - Control   : class 0에서 initialize, 이후 class 1~9 순차 compare_en
+// - Datapath  : word_data[31:0] -> byte select -> signed compare -> max/index register
+// - Control   : class 0에서 initialize, 이후 class 1~9 순차 compare_en (동점은 기존 index 유지)
 ////////////////////////////////////////////////////////////////////////////////
 
 module argmax_unit (
@@ -21,33 +21,25 @@ module argmax_unit (
 
 logic signed [7:0] candidate;
 logic signed [7:0] max_value;
-logic greater;
+logic              greater;
+logic              update_en;
 
-// class_index[1:0]에 해당하는 byte 선택
-byte_select4 u_select (
-    .word_in(word_data),
-    .lane(class_index[1:0]),
-    .data_out(candidate)
-);
+// class_index[1:0]에 해당하는 signed INT8 byte 선택
+assign candidate = $signed(word_data[class_index[1:0] * 8 +: 8]);
 
 // candidate > max_value 비교 (동점은 기존 index 유지)
-signed_compare8 u_compare (
-    .a(candidate),
-    .b(max_value),
-    .greater(greater)
-);
+assign greater   = ($signed(candidate) > $signed(max_value));
+assign update_en = initialize || (compare_en && greater);
 
 // 최댓값 및 prediction index 갱신·유지
-argmax_tracker u_tracker (
-    .clk(clk),
-    .rst_n(rst_n),
-    .initialize(initialize),
-    .compare_en(compare_en),
-    .greater(greater),
-    .candidate(candidate),
-    .candidate_index(class_index),
-    .max_value(max_value),
-    .best_index(prediction)
-);
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        max_value  <= 8'sd0;
+        prediction <= 4'd0;
+    end else if (update_en) begin
+        max_value  <= candidate;
+        prediction <= class_index;
+    end
+end
 
 endmodule

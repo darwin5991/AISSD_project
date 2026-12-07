@@ -2,8 +2,8 @@
 // Module Name : accumulator_postprocess
 // Description : 4-lane INT32 accumulator 및 INT8 postprocess + 32-bit packing
 //
-// - Structure : 4개 병렬 accumulator_lane + pack_int8x4
-// - Datapath  : bias[4], psum[4] -> [4x accumulator_lane] -> [pack_int8x4] -> output_data[31:0]
+// - Structure : 4개 병렬 accumulator_lane + 32-bit word packing
+// - Datapath  : bias[4], psum[4] -> [4x accumulator_lane] -> output_data[31:0]
 // - Packing   : output_data = {lane3, lane2, lane1, lane0} (각 8-bit)
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -44,9 +44,6 @@ for (genvar lane = 0; lane < 4; lane++) begin : g_accumulator
 end
 
 // 4개 INT8 결과를 1개 32-bit word로 packing
-pack_int8x4 u_pack (
-    .data_in(output_bytes),
-    .word_out(output_data)
-);
+assign output_data = {output_bytes[3], output_bytes[2], output_bytes[1], output_bytes[0]};
 
 endmodule

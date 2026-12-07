@@ -57,14 +57,19 @@ logic [6:0]  group_index;   // 현재 읽기 중인 output group 번호 (R)
 logic [6:0]  stored_group;  // 쓰기 시점 output group 번호 (R+6)
 logic [14:0] weight_cursor;
 
-// 읽기 시점(R) 이벤트 및 파이프라인 지연 태그
-logic last_input;
-logic last_read;
-logic next_bias;
-logic first_read;
-logic first_d1;             // R+1: group 0 bias_load
-logic next_d5;              // R+5: 다음 group bias_load
-logic last_d6;              // R+6: 마지막 group 쓰기 완료
+// 읽기 시점(R) 이벤트 및 파이프라인 지연 레지스터
+logic       last_input;
+logic       last_read;
+logic       next_bias;
+logic       first_read;
+logic       first_d1;             // R+1: group 0 bias_load
+logic       next_d5;              // R+5: 다음 group bias_load
+logic       last_d6;              // R+6: 마지막 group 쓰기 완료
+
+logic [5:0] last_input_pipe;      // R+5(result_load), R+6(out_we) 정렬
+logic [4:0] next_bias_pipe;       // R+5(next_d5) 정렬
+logic [5:0] last_read_pipe;       // R+6(last_d6) 정렬
+logic [6:0] group_pipe [0:5];     // R+6(stored_group) 정렬
 
 logic accept_start;
 logic drain_done;
@@ -90,57 +95,36 @@ assign out_addr    = output_base + {1'b0, stored_group};
 // group 0은 R+1, 이후 group은 이전 group 마지막 읽기 기준 R+5에 bias_load
 assign bias_load = first_d1 || next_d5;
 
-// R+1: SRAM 1-cycle 읽기 지연에 맞춰 MAC valid 및 group 0 bias_load 정렬
-delay_line #(.WIDTH(1), .DEPTH(1)) u_valid (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(read_en),
-    .data_out(mac_input_valid)
-);
+// 파이프라인 지연 tap 출력 (R+5 / R+6 정렬)
+assign result_load  = last_input_pipe[4];
+assign next_d5      = next_bias_pipe[4];
+assign out_we       = last_input_pipe[5];
+assign stored_group = group_pipe[5];
+assign last_d6      = last_read_pipe[5];
 
-delay_line #(.WIDTH(1), .DEPTH(1)) u_first (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(first_read),
-    .data_out(first_d1)
-);
-
-// R+5: 마지막 MAC 누산 완료 시점에 맞춰 result_load 및 다음 group bias_load 정렬
-delay_line #(.WIDTH(1), .DEPTH(5)) u_result (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(last_input),
-    .data_out(result_load)
-);
-
-delay_line #(.WIDTH(1), .DEPTH(5)) u_bias (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(next_bias),
-    .data_out(next_d5)
-);
-
-// R+6: 후처리 완료된 packed output의 SRAM 쓰기(out_we), 주소(stored_group), 완료(last_d6) 정렬
-delay_line #(.WIDTH(1), .DEPTH(6)) u_write (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(last_input),
-    .data_out(out_we)
-);
-
-delay_line #(.WIDTH(7), .DEPTH(6)) u_group (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(group_index),
-    .data_out(stored_group)
-);
-
-delay_line #(.WIDTH(1), .DEPTH(6)) u_last (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(last_read),
-    .data_out(last_d6)
-);
+// 제어 신호 및 group index 파이프라인 지연 shift register (R+1 ~ R+6)
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        mac_input_valid <= 1'b0;
+        first_d1        <= 1'b0;
+        last_input_pipe <= 6'd0;
+        next_bias_pipe  <= 5'd0;
+        last_read_pipe  <= 6'd0;
+        for (int i = 0; i < 6; i = i + 1) begin
+            group_pipe[i] <= 7'd0;
+        end
+    end else begin
+        mac_input_valid <= read_en;
+        first_d1        <= first_read;
+        last_input_pipe <= {last_input_pipe[4:0], last_input};
+        next_bias_pipe  <= {next_bias_pipe[3:0], next_bias};
+        last_read_pipe  <= {last_read_pipe[4:0], last_read};
+        group_pipe[0]   <= group_index;
+        for (int i = 1; i < 6; i = i + 1) begin
+            group_pipe[i] <= group_pipe[i-1];
+        end
+    end
+end
 
 // FSM 다음 상태 조합 로직
 always_comb begin

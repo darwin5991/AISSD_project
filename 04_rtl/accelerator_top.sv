@@ -3,7 +3,7 @@
 // Description : MLP AI 가속기 최상위 합성 경계 모듈
 //
 // - Submodules : dma_controller, gemm_controller, argmax_engine, npu_memory_wrapper,
-//                unpack_int8x4, mac_array, accumulator_postprocess
+//                mac_array, accumulator_postprocess
 // - Control    : 외부 owner[1:0] 및 start 신호로 DMA / GEMM / ARGMAX 순차 실행
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -183,22 +183,14 @@ npu_memory_wrapper u_memory (
     .arg_data(arg_word)
 );
 
-// 32-bit packed word -> 4x INT8 unpack (Input, Bias, Weight 4개 bank)
-unpack_int8x4 u_input (
-    .word_in(in_word),
-    .data_out(input_bytes)
-);
-
-unpack_int8x4 u_bias (
-    .word_in(bias_word),
-    .data_out(bias_bytes)
-);
-
-for (genvar j = 0; j < 4; j = j + 1) begin : g_weight
-    unpack_int8x4 u_unpack (
-        .word_in(weight_words[j]),
-        .data_out(weight_bytes[j])
-    );
+// 32-bit packed word -> 4x signed INT8 unpack ({lane3, lane2, lane1, lane0})
+always_comb begin
+    for (int k = 0; k < 4; k++) begin
+        input_bytes[k] = $signed(in_word[k*8 +: 8]);
+        bias_bytes[k]  = $signed(bias_word[k*8 +: 8]);
+        for (int lane = 0; lane < 4; lane++)
+            weight_bytes[lane][k] = $signed(weight_words[lane][k*8 +: 8]);
+    end
 end
 
 // 4x4 PE MAC array (16 MACs/cycle)

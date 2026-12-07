@@ -14,23 +14,10 @@ module adder_tree4 (
 logic signed [31:0] pair_sum [0:1];
 
 // Level 1: 2개씩 pair 합산
-signed_adder32 u_pair01 (
-    .a(products[0]),
-    .b(products[1]),
-    .sum(pair_sum[0])
-);
-
-signed_adder32 u_pair23 (
-    .a(products[2]),
-    .b(products[3]),
-    .sum(pair_sum[1])
-);
+assign pair_sum[0] = products[0] + products[1];
+assign pair_sum[1] = products[2] + products[3];
 
 // Level 2: 최종 합산
-signed_adder32 u_final (
-    .a(pair_sum[0]),
-    .b(pair_sum[1]),
-    .sum(sum)
-);
+assign sum = pair_sum[0] + pair_sum[1];
 
 endmodule

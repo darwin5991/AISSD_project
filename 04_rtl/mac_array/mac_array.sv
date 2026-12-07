@@ -20,34 +20,36 @@ module mac_array (
     output logic                psum_valid
 );
 
-logic signed [7:0] input_reg [0:3];
-logic signed [7:0] weight_reg [0:3] [0:3];
+logic signed [7:0] input_reg  [0:3];
+logic signed [7:0] weight_reg [0:3][0:3];
+logic        [2:0] valid_pipe;
 
 // Stage 1: 공통 input 4개 latch (4개 lane 공유)
-for (genvar k = 0; k < 4; k++) begin : g_input
-    register_en #(.WIDTH(8)) u_input (
-        .clk(clk),
-        .rst_n(rst_n),
-        .en(1'b1),
-        .data_in(input_data[k]),
-        .data_out(input_reg[k])
-    );
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        for (int k = 0; k < 4; k++)
+            input_reg[k] <= 8'sd0;
+    end else begin
+        for (int k = 0; k < 4; k++)
+            input_reg[k] <= input_data[k];
+    end
 end
 
-// 4개 output lane 병렬 연산
-for (genvar lane = 0; lane < 4; lane++) begin : g_dot_product
-    // Stage 1: lane별 weight 4개 latch (총 16개)
-    for (genvar k = 0; k < 4; k++) begin : g_weight
-        register_en #(.WIDTH(8)) u_weight (
-            .clk(clk),
-            .rst_n(rst_n),
-            .en(1'b1),
-            .data_in(weight_data[lane][k]),
-            .data_out(weight_reg[lane][k])
-        );
+// Stage 1: lane별 weight 4개 latch (총 16개)
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        for (int lane = 0; lane < 4; lane++)
+            for (int k = 0; k < 4; k++)
+                weight_reg[lane][k] <= 8'sd0;
+    end else begin
+        for (int lane = 0; lane < 4; lane++)
+            for (int k = 0; k < 4; k++)
+                weight_reg[lane][k] <= weight_data[lane][k];
     end
+end
 
-    // Stage 2~3: lane별 dot_product (multiply reg + adder tree + psum reg)
+// Stage 2~3: 4개 output lane 병렬 dot_product (multiply reg + adder tree + psum reg)
+for (genvar lane = 0; lane < 4; lane++) begin : g_dot_product
     dot_product4 u_dot_product (
         .clk(clk),
         .rst_n(rst_n),
@@ -58,11 +60,13 @@ for (genvar lane = 0; lane < 4; lane++) begin : g_dot_product
 end
 
 // psum 출력 타이밍에 맞춰 3 cycle delay (input_valid -> psum_valid)
-delay_line #(.WIDTH(1), .DEPTH(3)) u_valid (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(input_valid),
-    .data_out(psum_valid)
-);
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+        valid_pipe <= 3'b000;
+    else
+        valid_pipe <= {valid_pipe[1:0], input_valid};
+end
+
+assign psum_valid = valid_pipe[2];
 
 endmodule

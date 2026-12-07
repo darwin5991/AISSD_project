@@ -2,7 +2,7 @@
 // Module Name : accumulator32
 // Description : 단일 32-bit signed accumulator (bias 초기화 및 psum 누산)
 //
-// - Datapath  : (acc32 + partial_sum) or bias32 -> [register_en] -> acc32
+// - Control   : bias_load=1 -> bias32, psum_valid=1 -> acc32 + partial_sum (둘 중 하나만 active)
 ////////////////////////////////////////////////////////////////////////////////
 
 module accumulator32 (
@@ -20,32 +20,27 @@ module accumulator32 (
 
 logic signed [31:0] sum32;
 logic signed [31:0] next_value;
-logic write_en;
+logic               write_en;
 
-// 현재 누산값 + 신규 partial_sum
-signed_adder32 u_add (
-    .a(acc32),
-    .b(partial_sum),
-    .sum(sum32)
-);
+assign sum32    = acc32 + partial_sum;
+assign write_en = bias_load | psum_valid;
 
-// bias_load / psum_valid에 따른 갱신 값 및 write_en 선택
-accumulator_update u_update (
-    .bias_load(bias_load),
-    .psum_valid(psum_valid),
-    .bias32(bias32),
-    .sum32(sum32),
-    .write_en(write_en),
-    .next_value(next_value)
-);
+// bias 초기값 load 또는 partial_sum 누산 결과 선택
+always_comb begin
+    case ({bias_load, psum_valid})
+        2'b00:   next_value = 32'sd0;   // write_en=0 (기존 값 유지)
+        2'b10:   next_value = bias32;   // bias 초기화
+        2'b01:   next_value = sum32;    // partial_sum 누산
+        default: next_value = 32'sd0;   // 둘다 active 되지 않음
+    endcase
+end
 
 // 32-bit accumulator register
-register_en #(.WIDTH(32)) u_accumulator (
-    .clk(clk),
-    .rst_n(rst_n),
-    .en(write_en),
-    .data_in(next_value),
-    .data_out(acc32)
-);
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+        acc32 <= 32'sd0;
+    else if (write_en)
+        acc32 <= next_value;
+end
 
 endmodule

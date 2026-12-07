@@ -25,8 +25,18 @@ module single_port_bram #(
 
 `ifdef USE_BMEM
 // BMG IP 기반 single-port SRAM 인스턴스
-bmem_single_port #(.DEPTH(DEPTH),.ADDR_WIDTH(ADDR_WIDTH)) u_bmem(
-    .clk(clk),.rst_n(rst_n),.en(en),.we(we),.addr(addr),.wdata(wdata),.rdata(rdata));
+bmem_single_port #(
+    .DEPTH(DEPTH),
+    .ADDR_WIDTH(ADDR_WIDTH)
+) u_bmem (
+    .clk(clk),
+    .rst_n(rst_n),
+    .en(en),
+    .we(we),
+    .addr(addr),
+    .wdata(wdata),
+    .rdata(rdata)
+);
 `else
 // Inferred BRAM 배열
 (* ram_style = "block", ram_decomp = RAM_DECOMP *)
