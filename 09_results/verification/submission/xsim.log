@@ -3,12 +3,12 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Mon Dec  7 20:27:09 2026
-# Process ID         : 27200
-# Current directory  : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_prep_20261207/xsim_run
+# Start of session at: Tue Dec  8 20:59:47 2026
+# Process ID         : 11928
+# Current directory  : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_209b659e3812499f9dc06bf8442563ef
 # Command line       : xsim.exe -mode tcl -source {xsim.dir/sub_snap/xsim_script.tcl}
-# Log file           : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_prep_20261207/xsim_run/xsim.log
-# Journal file       : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_prep_20261207/xsim_run\xsim.jou
+# Log file           : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_209b659e3812499f9dc06bf8442563ef/xsim.log
+# Journal file       : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_209b659e3812499f9dc06bf8442563ef\xsim.jou
 # Running On         : DonguiHong
 # Platform           : Windows Server 2016 or Windows 10
 # Operating System   : 26300
@@ -19,7 +19,7 @@
 # Host memory        : 17090 MB
 # Swap memory        : 16106 MB
 # Total Virtual      : 33196 MB
-# Available Virtual  : 10545 MB
+# Available Virtual  : 13647 MB
 #-----------------------------------------------------------
 source xsim.dir/sub_snap/xsim_script.tcl
 # xsim {sub_snap} -autoloadwcfg -runall -onerror quit
@@ -41,6 +41,6 @@ Image 1 - FC2    : PASS
 Image 1 - FC3    : PASS
 Image 1 - ARGMAX : PASS (Output=2, Golden=2)
 ALL PASS
-$finish called at time : 1778750 ns : File "D:/Data/Local/Desktop/programing/AISSD/project/08_submission/20214290_È«µ¿ÀÇ/tb/tb_accelerator.sv" Line 68
+$finish called at time : 1778750 ns : File "D:/Data/Local/Desktop/programing/AISSD/project/05_tb/submission/tb_accelerator.sv" Line 68
 exit
-INFO: [Common 17-206] Exiting xsim at Mon Dec  7 20:27:13 2026...
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 20:59:50 2026...
