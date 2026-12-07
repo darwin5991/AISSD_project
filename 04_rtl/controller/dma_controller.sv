@@ -49,10 +49,15 @@ logic [31:0] write_addr;    // R+2 단계 목적지 주소
 logic [31:0] write_data;    // R+2 단계 쓰기 데이터
 
 // 상태별 제어 이벤트
-wire accept_start = (state == IDLE)  && start;
-wire issue        = (state == RUN);
-wire last_issue   = (state == RUN)   && (remaining == 1);
-wire drain_done   = (state == DRAIN) && write_valid && !read_valid;
+logic accept_start;
+logic issue;
+logic last_issue;
+logic drain_done;
+
+assign accept_start = (state == IDLE)  && start;
+assign issue        = (state == RUN);
+assign last_issue   = (state == RUN)   && (remaining == 32'd1);
+assign drain_done   = (state == DRAIN) && write_valid && !read_valid;
 
 // FSM 다음 상태 조합 로직
 always_comb begin

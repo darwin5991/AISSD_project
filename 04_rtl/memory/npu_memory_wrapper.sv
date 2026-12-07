@@ -46,6 +46,11 @@ module npu_memory_wrapper (
     output logic        [31:0]  arg_data
 );
 
+// 접근 주체 상수 정의
+localparam logic [1:0] OWNER_DMA    = 2'd1;
+localparam logic [1:0] OWNER_GEMM   = 2'd2;
+localparam logic [1:0] OWNER_ARGMAX = 2'd3;
+
 // Bank 인덱스: 0=Bank A, 1=Bank B, 2..5=Weight W0..W3, 6=Bias
 logic [6:0]  en;
 logic [6:0]  we;
@@ -57,8 +62,8 @@ logic [2:0]  dma_bank;
 // DMA 읽기 요청 시점의 bank 번호 latch (1-cycle 뒤 rdata MUX 선택용)
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n)
-        dma_bank <= 0;
-    else if (owner == 1 && dma_en && !dma_we)
+        dma_bank <= 3'd0;
+    else if (owner == OWNER_DMA && dma_en && !dma_we)
         dma_bank <= dma_addr[19:17];
 end
 
@@ -74,18 +79,18 @@ end
 
 // Owner별 7개 SRAM bank 제어/주소/쓰기 데이터 MUX
 always_comb begin
-    en = 0;
-    we = 0;
+    en = 7'd0;
+    we = 7'd0;
     for (integer j = 0; j < 7; j = j + 1) begin
-        addr[j]  = 0;
-        wdata[j] = 0;
+        addr[j]  = 15'd0;
+        wdata[j] = 32'd0;
     end
 
     case (owner)
         // DMA: dma_addr[19:17]로 대상 bank 선택
-        1: begin
+        OWNER_DMA: begin
             for (integer j = 0; j < 7; j = j + 1) begin
-                if (dma_addr[19:17] == j) begin
+                if (dma_addr[19:17] == j[2:0]) begin
                     en[j]    = dma_en;
                     we[j]    = dma_we;
                     addr[j]  = dma_addr[16:2];
@@ -95,7 +100,7 @@ always_comb begin
         end
 
         // GEMM: buf_sel=0 -> A read / B write, buf_sel=1 -> B read / A write
-        2: begin
+        OWNER_GEMM: begin
             en[0]    = buf_sel ? out_we : in_en;
             we[0]    = buf_sel && out_we;
             en[1]    = buf_sel ? in_en : out_we;
@@ -115,13 +120,14 @@ always_comb begin
         end
 
         // ARGMAX: arg_bank로 지정된 Activation buffer 읽기
-        3: begin
+        OWNER_ARGMAX: begin
             en[0]   = arg_en && !arg_bank;
             en[1]   = arg_en && arg_bank;
             addr[0] = {7'b0, arg_addr};
             addr[1] = {7'b0, arg_addr};
         end
 
+        // IDLE (owner == 2'd0): 모든 bank 비활성 (상단 기본값 유지)
         default: begin end
     endcase
 end

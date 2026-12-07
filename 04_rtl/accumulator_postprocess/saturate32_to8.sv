@@ -11,6 +11,6 @@ module saturate32_to8 (
 
 assign data_out = (data_in > 32'sd127)  ? 8'sd127
                 : (data_in < -32'sd128) ? 8'sh80
-                : data_in[7:0];
+                : $signed(data_in[7:0]);
 
 endmodule

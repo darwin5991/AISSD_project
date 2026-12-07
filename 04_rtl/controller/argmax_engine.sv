@@ -30,10 +30,15 @@ logic [3:0] length;         // 유효 class 수
 logic [7:0] base;
 
 // 제어 이벤트
-wire accept_start = !active && start;
-wire compare      = active  && word_loaded;
-wire last_compare = compare && (index == length - 1'b1);
-wire word_done    = compare && !last_compare && (index[1:0] == 2'd3); // 현재 word 4-byte 비교 완료
+logic accept_start;
+logic compare;
+logic last_compare;
+logic word_done;
+
+assign accept_start = !active && start;
+assign compare      = active  && word_loaded;
+assign last_compare = compare && (index == length - 4'd1);
+assign word_done    = compare && !last_compare && (index[1:0] == 2'd3); // 현재 word 4-byte 비교 완료
 
 // word 미적재 시 SRAM 1-word 읽기 요청
 assign read_en = active && !word_loaded;
@@ -45,8 +50,8 @@ argmax_unit u_argmax (
     .rst_n(rst_n),
     .word_data(rdata),
     .class_index(index),
-    .initialize(compare && (index == 0)),
-    .compare_en(compare && (index != 0)),
+    .initialize(compare && (index == 4'd0)),
+    .compare_en(compare && (index != 4'd0)),
     .prediction(result)
 );
 

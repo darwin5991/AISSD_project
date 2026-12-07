@@ -66,16 +66,19 @@ logic first_d1;             // R+1: group 0 bias_load
 logic next_d5;              // R+5: 다음 group bias_load
 logic last_d6;              // R+6: 마지막 group 쓰기 완료
 
-wire accept_start = (state == IDLE)  && start;
-wire drain_done   = (state == DRAIN) && last_d6;
+logic accept_start;
+logic drain_done;
+
+assign accept_start = (state == IDLE)  && start;
+assign drain_done   = (state == DRAIN) && last_d6;
 
 // 조합 제어 신호 (읽기 시점 R 기준)
 assign active     = (state != IDLE);
 assign read_en    = (state == RUN && input_word < q);                     // input_word == q일 때 1-cycle group bubble
-assign bias_en    = read_en && (input_word == 0);                         // 각 group 첫 읽기 시 bias SRAM 읽기
-assign first_read = bias_en && (group_index == 0);                        // group 0 첫 읽기
-assign last_input = read_en && (input_word == q - 1'b1);                  // 현재 group 마지막 input word 읽기
-assign last_read  = last_input && ({1'b0, group_index} == groups - 1'b1); // 전체 layer 마지막 읽기
+assign bias_en    = read_en && (input_word == 8'd0);                      // 각 group 첫 읽기 시 bias SRAM 읽기
+assign first_read = bias_en && (group_index == 7'd0);                     // group 0 첫 읽기
+assign last_input = read_en && (input_word == q - 8'd1);                  // 현재 group 마지막 input word 읽기
+assign last_read  = last_input && ({1'b0, group_index} == groups - 8'd1); // 전체 layer 마지막 읽기
 assign next_bias  = last_input && !last_read;                             // 다음 group 존재 시 bias load 예약
 
 // SRAM 주소 생성
@@ -171,7 +174,7 @@ always_ff @(posedge clk or negedge rst_n) begin
         relu_en      <= 1'b0;
     end else if (accept_start) begin
         buf_sel      <= src0[17];   // 0: Bank A->B, 1: Bank B->A
-        bias_shift   <= cfg[5:0];
+        bias_shift   <= $signed(cfg[5:0]);
         output_shift <= cfg[10:6];
         relu_en      <= cfg[11];
     end

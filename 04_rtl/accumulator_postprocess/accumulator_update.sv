@@ -24,7 +24,7 @@ always_comb begin
         2'b00: next_value = 32'sd0;   // write_en=0 (기존 값 유지)
         2'b10: next_value = bias32;   // bias 초기화
         2'b01: next_value = sum32;    // partial_sum 누산
-        default: next_value = 'x;     // 둘다 active 되지 않음
+        default: next_value = 32'sd0; // 둘다 active 되지 않음
     endcase
 end
 
