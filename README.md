@@ -31,6 +31,12 @@ conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode la
 conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode resident --no-wave
 ```
 
+1,000개·10,000개 입력 시나리오는 `01_configs/scenarios/`와 `02_data/scenarios/`에서 관리합니다. 대규모 재검증은 명시적으로 실행합니다.
+
+```powershell
+conda run -n aissd python 90_scripts/verification/mnist_accuracy.py --count 10000 --simulate
+```
+
 [최종 보고서](00_docs/report/FINAL_REPORT.md)와 [설계 명세](00_docs/spec/00_overview.md)를 참고하세요.
 
 보고서 제어 파형은 32모듈 구성에서 얻은 캡처이며 원본 source manifest를 함께 보존합니다. 저장된 결과는 각 기록의 소스와 입력에 대한 증거이므로, 다른 구성의 검증 결과로 사용하지 않습니다.
