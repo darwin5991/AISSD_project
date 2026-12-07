@@ -29,7 +29,7 @@
 
 #### 1-B-1) 홍동의 학생 담당 블록: Control Unit (GEMM Controller 및 Top)
 
-*Figure: Block Diagram of Essential Blocks (Student 1)*
+*Figure: Block Diagram of GEMM Controller*
 
 [![1-B-1](<../assets/diagrams/png/D09_GEMM_Controller.png>)](<../assets/diagrams/png/D09_GEMM_Controller.png>)
 
@@ -41,7 +41,7 @@ GEMM Controller는 연산 시작 시 Input과 Output Channel 수(K, N), 각 데�
 
 #### 1-B-2) 권준형 학생 담당 블록: Memory Wrapper
 
-*Figure: Block Diagram of Essential Blocks (Student 2)*
+*Figure: Block Diagram of Memory Wrapper*
 
 [![1-B-2](<../assets/diagrams/png/D02_Memory_Wrapper.png>)](<../assets/diagrams/png/D02_Memory_Wrapper.png>)
 
@@ -55,11 +55,13 @@ Single-port SRAM에서 읽기와 쓰기가 충돌하지 않도록 Activation Buf
 
 #### 1-B-3) 서동민 학생 담당 블록: Accumulator & Postprocess, ARGMAX
 
-*Figure: Block Diagram of Essential Blocks (Student 3)*
+*Figure: Block Diagram of Accumulator & Postprocess*
 
 [![1-B-3](<../assets/diagrams/png/D03_Accumulator_Parallel.png>)](<../assets/diagrams/png/D03_Accumulator_Parallel.png>)
 
 [![1-B-3](<../assets/diagrams/png/D04_Accumulator_Lane.png>)](<../assets/diagrams/png/D04_Accumulator_Lane.png>)
+
+*Figure: Block Diagram of ARGMAX*
 
 [![1-B-3](<../assets/diagrams/png/D05_ARGMAX.png>)](<../assets/diagrams/png/D05_ARGMAX.png>)
 
@@ -73,11 +75,13 @@ ARGMAX는 지정된 시작 주소에서 SRAM의 32-bit Word를 읽고, 유지되
 
 #### 1-B-4) 최우은 학생 담당 블록: MAC Array, DMA
 
-*Figure: Block Diagram of Essential Blocks (Student 4)*
+*Figure: Block Diagram of MAC Array*
 
 [![1-B-4](<../assets/diagrams/png/D06_MAC_Parallel.png>)](<../assets/diagrams/png/D06_MAC_Parallel.png>)
 
 [![1-B-4](<../assets/diagrams/png/D07_MAC_Lane.png>)](<../assets/diagrams/png/D07_MAC_Lane.png>)
+
+*Figure: Block Diagram of DMA*
 
 [![1-B-4](<../assets/diagrams/png/D08_DMA.png>)](<../assets/diagrams/png/D08_DMA.png>)
 
@@ -206,7 +210,7 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 ![3-A-3](<../assets/report_figures/3-A-3_compute_end_clean.png>)
 
 
-*Figure: AI FC1 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
+*Figure: AI FC1 Layer 연산 결과 비교*
 
 ![3-A-4](<../assets/report_figures/tb_fc1_ready.png>)
 
@@ -234,7 +238,7 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 ![3-B-3](<../assets/report_figures/3-B-3_compute_end_clean.png>)
 
 
-*Figure: AI FC2 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
+*Figure: AI FC2 Layer 연산 결과 비교*
 
 ![3-B-4](<../assets/report_figures/tb_fc2_console_verified.png>)
 
@@ -262,14 +266,18 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 ![3-C-3](<../assets/report_figures/3-C-3_compute_end_clean.png>)
 
 
-*Figure: AI FC3 layer 실제 출력과 연산 결과 비교 (연산 출력 결과를 비교하는 terminal 창 함께 첨부)*
+*Figure: AI FC3 Layer 연산 결과 비교*
 
 ![3-C-4](<../assets/report_figures/tb_fc3_ready.png>)
 
 
 ### 3-D. FP32 기반 MNIST 수행 및 가속기의 MNIST 수행 Test Accuracy 비교
 
-*Figure: GPU vs AI 가속기 Test Accuracy 비교 (Test Accuracy 를 증명할 수 있는 terminal 창 함께 첨부)*
+*Figure: GPU vs AI 가속기 Test Accuracy 비교*
+
+![3-D](<../assets/verification/notebook_gpu_accuracy.png>)
+
+![3-D](<../assets/verification/xsim_console_accuracy.png>)
 
 ## 4. AI 가속기 하드웨어 설계 주요 결과
 
@@ -277,103 +285,117 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 #### 4-A-1) 전체 AI 가속기 (프로세서) Schematic
 
-*Figure: Schematic of Full Processor (Captured Image)*
+*Figure: Schematic of Accelerator Top*
 
-![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_same_full.png>)
+![4-A-1](<../assets/schematics/top_full.png>)
 
-![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_datapath_detail_final.png>)
+![4-A-1](<../assets/report/schematic/top_gemm_1.png>)
 
-![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_control_detail_final.png>)
+![4-A-1](<../assets/report/schematic/top_gemm_2.png>)
+
+![4-A-1](<../assets/report/schematic/top_gemm_3.png>)
+
+![4-A-1](<../assets/final/schematic/top_memory.png>)
+
+![4-A-1](<../assets/schematics/top_mac.png>)
+
+![4-A-1](<../assets/final/schematic/topp_accum_1.png>)
+
+![4-A-1](<../assets/final/schematic/top_accum_2.png>)
+
+![4-A-1](<../assets/final/schematic/top_dma.png>)
+
+![4-A-1](<../assets/schematics/top_argmax.png>)
 
 
 #### 4-A-2) 홍동의 학생 담당 블록: Control Unit (GEMM Controller 및 Top) Schematic
 
-*Figure: Schematic of Each Student’s IP Block (Student 1, Captured Image)*
+*Figure: Schematic of GEMM Controller*
 
-![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_full.png>)
+![4-A-2](<../assets/schematics/gemm_ful.png>)
 
-![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_zoom_counter_legible_detail.png>)
-
-![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_zoom_control.png>)
+![4-A-2](<../assets/schematics/gemm_zoom.png>)
 
 
 #### 4-A-3) 권준형 학생 담당 블록: Memory Wrapper Schematic
 
-*Figure: Schematic of Each Student’s IP Block (Student 2, Captured Image)*
+*Figure: Schematic of Memory Wrapper*
 
-![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-2_memory_stable_full.png>)
+![4-A-3](<../assets/schematics/memory_ful.png>)
 
-![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-2_memory_stable_zoom_bank_access.png>)
+![4-A-3](<../assets/schematics/memory_zoom.png>)
 
 
 #### 4-A-4) 서동민 학생 담당 블록: Accumulator & Postprocess, ARGMAX Schematic
 
-*Figure: Schematic of Each Student’s IP Block (Student 3, Captured Image)*
+*Figure: Schematic of Accumulator & Postprocess*
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accumulator_stable_full.png>)
+![4-A-4](<../assets/schematics/accum_ful.png>)
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accum_feedback_final.png>)
+![4-A-4](<../assets/schematics/accum_lane.png>)
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accum_adder_final.png>)
+![4-A-4](<../assets/final/schematic/accum_accum.png>)
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accumulator_stable_zoom_postprocess.png>)
+![4-A-4](<../assets/final/schematic/accum_post.png>)
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_argmax_stable_full.png>)
+*Figure: Schematic of ARGMAX*
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_argmax_stable_zoom_byte_compare.png>)
+![4-A-4](<../assets/schematics/argmax_ful.png>)
+
+![4-A-4](<../assets/schematics/argmax_unit.png>)
 
 
 #### 4-A-5) 최우은 학생 담당 블록: MAC Array, DMA Schematic
 
-*Figure: Schematic of Each Student’s IP Block (Student 4, Captured Image)*
+*Figure: Schematic of MAC Array*
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_full.png>)
+![4-A-5](<../assets/schematics/mac_ful.png>)
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_zoom_products_legible_detail.png>)
+![4-A-5](<../assets/schematics/mac_zoom.png>)
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_zoom_adder_legible_detail.png>)
+![4-A-5](<../assets/schematics/mac_dotproduct.png>)
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_full.png>)
+![4-A-5](<../assets/schematics/mac_dotproduct_zoom.png>)
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_zoom_address_legible_detail.png>)
+*Figure: Schematic of DMA Controller*
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_zoom_data.png>)
+![4-A-5](<../assets/schematics/dma_ful.png>)
 
 
 ### 4-B. 주요 성능 수치
 
 #### 4-B-1) Device Utilization Diagram
 
-*Figure: Device Utilization Diagram 화면 캡처*
+*Figure: Device Utilization Diagram*
 
-![4-B-1](<../assets/report/project_mode_20261207/crop/4-B-1_project.png>)
+![4-B-1](<../assets/implementation/4-B-1) Device Utilization Diagram.png>)
 
 
 #### 4-B-2) Resource Usage Report
 
-*Figure: Resource Usage Report 화면 캡처 (Design Runs tab 화면 캡처 결과)*
+*Figure: Resource Usage Report (Design Runs)*
 
-![4-B-2](<../assets/report/project_mode_20261207/crop/4-B-2_project.png>)
+![4-B-2](<../assets/implementation/4-B-2) Resource Usage Report.png>)
 
 
 
 #### 4-B-3) Timing Analysis Results (Timing Constraint Margin Check)
 
-*Figure: xdc 파일 캡처 화면 (Clock frequency 세팅 환경을 명시해야함)*
+*Figure: Timing Constraint (accelerator_top_ooc.xdc, 100 MHz)*
 
-![4-B-3a](<../assets/report/project_mode_20261207/crop/4-B-3a_project.png>)
+![4-B-3a](<../assets/implementation/4-B-3) Timing Analysis Results (Timing Constraint Margin Check).png>)
 
 
-*Figure: Design Timing Summary 화면 캡처 결과 (Negative slack을 해결하지 못한 경우, 어느 block에서 어떤 회로의 문제인지를 따로 설명할 것)*
+*Figure: Design Timing Summary*
 
-![4-B-3b](<../assets/report/project_mode_20261207/crop/4-B-3b_project.png>)
+![4-B-3b](<../assets/implementation/4-B-3b) Design Timing Summary.png>)
 
 
 #### 4-B-4) Power
 
-*Figure: Power Summary 화면 캡처*
+*Figure: Power Summary*
 
-![4-B-4](<../assets/report/project_mode_20261207/crop/4-B-4_project.png>)
+![4-B-4](<../assets/implementation/4-B-4) Power.png>)
 
 
 ## 5. 자체 평가 및 결론
