@@ -2042,11 +2042,11 @@ I152
 
 ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 자체가 없어 우선 제외.
 
-![I154](<../assets/report_figures/comparison.png>)
+I154
 
 원본 1920×556; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/comparison.png](<../assets/report_figures/comparison.png>)
+- evidence/03_verification/comparison.png
 
 </details>
 
@@ -2055,11 +2055,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I155](<../assets/report_figures/fc1_compute.png>)
+I155
 
 원본 1950×1554; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc1/compute.png](<../assets/report_figures/fc1_compute.png>)
+- evidence/03_verification/fc1/compute.png
 
 </details>
 
@@ -2068,11 +2068,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I156](<../assets/report_figures/fc1_compute_full.png>)
+I156
 
 원본 1950×585; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc1/compute_full.png](<../assets/report_figures/fc1_compute_full.png>)
+- evidence/03_verification/fc1/compute_full.png
 
 </details>
 
@@ -2081,11 +2081,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I157](<../assets/report_figures/fc1_input_transfer.png>)
+I157
 
 원본 1950×534; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc1/input_transfer.png](<../assets/report_figures/fc1_input_transfer.png>)
+- evidence/03_verification/fc1/input_transfer.png
 
 </details>
 
@@ -2094,11 +2094,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I158](<../assets/report_figures/fc1_weight_transfer.png>)
+I158
 
 원본 1950×585; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc1/weight_transfer.png](<../assets/report_figures/fc1_weight_transfer.png>)
+- evidence/03_verification/fc1/weight_transfer.png
 
 </details>
 
@@ -2107,11 +2107,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I159](<../assets/report_figures/fc2_compute.png>)
+I159
 
 원본 1950×1554; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc2/compute.png](<../assets/report_figures/fc2_compute.png>)
+- evidence/03_verification/fc2/compute.png
 
 </details>
 
@@ -2120,11 +2120,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I160](<../assets/report_figures/fc2_compute_full.png>)
+I160
 
 원본 1950×585; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc2/compute_full.png](<../assets/report_figures/fc2_compute_full.png>)
+- evidence/03_verification/fc2/compute_full.png
 
 </details>
 
@@ -2133,11 +2133,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I161](<../assets/report_figures/fc2_input_transfer.png>)
+I161
 
 원본 1950×738; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc2/input_transfer.png](<../assets/report_figures/fc2_input_transfer.png>)
+- evidence/03_verification/fc2/input_transfer.png
 
 </details>
 
@@ -2146,11 +2146,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I162](<../assets/report_figures/fc2_weight_transfer.png>)
+I162
 
 원본 1950×585; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc2/weight_transfer.png](<../assets/report_figures/fc2_weight_transfer.png>)
+- evidence/03_verification/fc2/weight_transfer.png
 
 </details>
 
@@ -2159,11 +2159,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I163](<../assets/report_figures/fc3_compute.png>)
+I163
 
 원본 1950×1554; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc3/compute.png](<../assets/report_figures/fc3_compute.png>)
+- evidence/03_verification/fc3/compute.png
 
 </details>
 
@@ -2172,11 +2172,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I164](<../assets/report_figures/fc3_compute_full.png>)
+I164
 
 원본 1950×585; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc3/compute_full.png](<../assets/report_figures/fc3_compute_full.png>)
+- evidence/03_verification/fc3/compute_full.png
 
 </details>
 
@@ -2185,11 +2185,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I165](<../assets/report_figures/fc3_input_transfer.png>)
+I165
 
 원본 1950×738; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc3/input_transfer.png](<../assets/report_figures/fc3_input_transfer.png>)
+- evidence/03_verification/fc3/input_transfer.png
 
 </details>
 
@@ -2198,11 +2198,11 @@ ID0 비교 요약 재작성 표. 개별 실제/Golden 값이나 Terminal 출력 
 
 실제 events.csv를 다시 그린 control 파형. Vivado GUI가 아니며 주소/데이터 표시가 부족해 실제 WDB 후보를 우선.
 
-![I166](<../assets/report_figures/fc3_weight_transfer.png>)
+I166
 
 원본 1950×585; 같은 픽셀 파일 1개.
 
-- [evidence/03_verification/fc3/weight_transfer.png](<../assets/report_figures/fc3_weight_transfer.png>)
+- evidence/03_verification/fc3/weight_transfer.png
 
 </details>
 

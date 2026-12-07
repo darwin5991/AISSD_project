@@ -118,19 +118,11 @@ DMA는 외부 DMEM과 내부 SRAM 사이에서 32-bit Word 단위로 데이터�
 
 *Figure: Python 상에서 본 AI 모델 가중치 및 Verilog 로 넣어줄 hex 파일 비교 + hex 파일 리스트*
 
-![2-B-1](<../assets/report_figures/notebook_layers.png>)
+![2-B-1](<../assets/report/rework_20261207/crop/2b1_python_weight_bias_v3.png>)
 
-![2-B-1](<../assets/report_figures/notebook_weight-fp32.png>)
+![2-B-1](<../assets/report/rework_20261207/crop/2b1_hex_weight_v3.png>)
 
-![2-B-1](<../assets/report_figures/notebook_weight-fxp.png>)
-
-![2-B-1](<../assets/report_figures/notebook_weight-packing.png>)
-
-![2-B-1](<../assets/report_figures/notebook_bias.png>)
-
-![2-B-1](<../assets/report/rework_20261207/crop/hex_weight_v2.png>)
-
-![2-B-1](<../assets/report/rework_20261207/crop/hex_bias_v2.png>)
+![2-B-1](<../assets/report_figures/2b1_hex_bias.png>)
 
 ![2-B-1](<../assets/report_figures/2-B_files_explorer.png>)
 
@@ -145,7 +137,7 @@ DMA는 외부 DMEM과 내부 SRAM 사이에서 32-bit Word 단위로 데이터�
 
 ![2-B-2](<../assets/report_figures/notebook_input.png>)
 
-![2-B-2](<../assets/report/rework_20261207/crop/hex_input_v2.png>)
+![2-B-2](<../assets/report_figures/2b2_hex_input.png>)
 
 ![2-B-2](<../assets/report_figures/2-B_files_explorer.png>)
 
@@ -160,9 +152,11 @@ FC2와 FC3의 Input Activation은 이전 FC Layer의 Output Activation을 내부
 
 ![2-B-3](<../assets/report_figures/notebook_golden.png>)
 
-![2-B-3](<../assets/report/rework_20261207/crop/hex_golden_fc1_v2.png>)
+![2-B-3](<../assets/report_figures/2b3_hex_golden_fc1.png>)
 
-![2-B-3](<../assets/report/rework_20261207/crop/hex_golden_fc3_v2.png>)
+![2-B-3](<../assets/report_figures/2b3_hex_golden_fc2.png>)
+
+![2-B-3](<../assets/report_figures/2b3_hex_golden_fc3.png>)
 
 ![2-B-3](<../assets/report_figures/2-B_files_explorer.png>)
 
@@ -191,14 +185,10 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 *FC1 연산에 필요한 Input data 전송 Waveform*
 
-![3-A-1](<../assets/report/rework_20261207/crop/3-A-1_input_read_v2.png>)
-
 ![3-A-1](<../assets/report_figures/3-A-1_input_write.png>)
 
 
 *FC1 연산에 필요한 Weight data 전송 Waveform*
-
-![3-A-2](<../assets/report/rework_20261207/crop/3-A-2_weight_read_v2.png>)
 
 ![3-A-2](<../assets/report_figures/3-A-2_weight_write.png>)
 
@@ -219,14 +209,10 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 *FC2 연산에 필요한 Input data 전송 Waveform*
 
-![3-B-1](<../assets/report/rework_20261207/crop/3-B-1_input_previous_write_v2.png>)
-
 ![3-B-1](<../assets/report_figures/3-B-1_input_read.png>)
 
 
 *FC2 연산에 필요한 Weight data 전송 Waveform*
-
-![3-B-2](<../assets/report/rework_20261207/crop/3-B-2_weight_read_v2.png>)
 
 ![3-B-2](<../assets/report_figures/3-B-2_weight_write.png>)
 
@@ -247,14 +233,10 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 *FC3 연산에 필요한 Input data 전송 Waveform*
 
-![3-C-1](<../assets/report/rework_20261207/crop/3-C-1_input_previous_write_v2.png>)
-
 ![3-C-1](<../assets/report_figures/3-C-1_input_read.png>)
 
 
 *FC3 연산에 필요한 Weight data 전송 Waveform*
-
-![3-C-2](<../assets/report/rework_20261207/crop/3-C-2_weight_read_v2.png>)
 
 ![3-C-2](<../assets/report_figures/3-C-2_weight_write.png>)
 
@@ -289,21 +271,7 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 ![4-A-1](<../assets/schematics/top_full.png>)
 
-![4-A-1](<../assets/report/schematic/top_gemm_1.png>)
-
-![4-A-1](<../assets/report/schematic/top_gemm_2.png>)
-
-![4-A-1](<../assets/report/schematic/top_gemm_3.png>)
-
-![4-A-1](<../assets/final/schematic/top_memory.png>)
-
 ![4-A-1](<../assets/schematics/top_mac.png>)
-
-![4-A-1](<../assets/final/schematic/topp_accum_1.png>)
-
-![4-A-1](<../assets/final/schematic/top_accum_2.png>)
-
-![4-A-1](<../assets/final/schematic/top_dma.png>)
 
 ![4-A-1](<../assets/schematics/top_argmax.png>)
 
@@ -334,10 +302,6 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 ![4-A-4](<../assets/schematics/accum_lane.png>)
 
-![4-A-4](<../assets/final/schematic/accum_accum.png>)
-
-![4-A-4](<../assets/final/schematic/accum_post.png>)
-
 *Figure: Schematic of ARGMAX*
 
 ![4-A-4](<../assets/schematics/argmax_ful.png>)
@@ -360,6 +324,8 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 *Figure: Schematic of DMA Controller*
 
 ![4-A-5](<../assets/schematics/dma_ful.png>)
+
+![4-A-5](<../assets/schematics/dma zoom.png>)
 
 
 ### 4-B. 주요 성능 수치
