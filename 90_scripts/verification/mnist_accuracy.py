@@ -134,18 +134,13 @@ def evaluate_gpu(run):
 def compile_bmem(build):
     build = Path(build).resolve()
     build.mkdir(parents=True, exist_ok=False)
-    iproot = ROOT/'99_build/pm_bmem_20261207/ip'
-    models = [iproot/'bmem_196/simulation/blk_mem_gen_v8_4.v']
-    wrappers = [iproot/f'bmem_{depth}/sim/bmem_{depth}.v'
-                for depth in (128, 163, 196, 29280)]
-    files = models + wrappers + sources() + [ROOT/'04_rtl/memory/bmem_single_port.sv'] + [
-        ROOT/p for p in ('05_tb/common/external_imem.sv', '05_tb/common/external_dmem_accuracy.sv', '05_tb/system/tb_mnist_accuracy.sv')]
-    command([BIN/'xvlog.bat', '--sv', '-d', 'USE_BMEM']+[p.as_posix() for p in files], build, 'compile.log', timeout=1200)
+    files = sources() + [ROOT/p for p in (
+        '05_tb/common/external_imem.sv', '05_tb/common/external_dmem_accuracy.sv',
+        '05_tb/system/tb_mnist_accuracy.sv')]
+    command([BIN/'xvlog.bat', '--sv']+[p.as_posix() for p in files], build, 'compile.log', timeout=1200)
     command([BIN/'xelab.bat', 'tb_mnist_accuracy', '-s', 'npu_accuracy_snapshot',
-             '--timescale', '1ns/1ps'],
-            build, 'elaborate.log', timeout=1200)
-    hashes = {str(p.relative_to(ROOT)).replace('\\', '/'): sha(p) for p in files if p.is_relative_to(ROOT)}
-    save_json(build/'source_hashes.json', hashes)
+             '--timescale', '1ns/1ps'], build, 'elaborate.log', timeout=1200)
+    save_json(build/'source_hashes.json', {p.relative_to(ROOT).as_posix():sha(p) for p in files})
     return build
 
 

@@ -1,0 +1,87 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Dec  7 18:22:37 2026
+# Process ID         : 24136
+# Current directory  : D:/Data/Local/Desktop/programing/AISSD/project/99_build/vivado_impl_bmem_20261207/bmem_sim
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/bmem13_snap/xsim_script.tcl}
+# Log file           : D:/Data/Local/Desktop/programing/AISSD/project/99_build/vivado_impl_bmem_20261207/bmem_sim/xsim.log
+# Journal file       : D:/Data/Local/Desktop/programing/AISSD/project/99_build/vivado_impl_bmem_20261207/bmem_sim\xsim.jou
+# Running On         : DonguiHong
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 5600X 6-Core Processor             
+# CPU Frequency      : 3700 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 17090 MB
+# Swap memory        : 16106 MB
+# Total Virtual      : 33196 MB
+# Available Virtual  : 12180 MB
+#-----------------------------------------------------------
+source xsim.dir/bmem13_snap/xsim_script.tcl
+# xsim {bmem13_snap} -testplusarg IMEM=D:/Data/Local/Desktop/programing/AISSD/project/final_package/data/layerwise/imem.hex -testplusarg DMEM=D:/Data/Local/Desktop/programing/AISSD/project/final_package/data/layerwise/dmem.hex -testplusarg GOLDEN=D:/Data/Local/Desktop/programing/AISSD/project/final_package/data/layerwise/golden.hex -testplusarg OUTPUT=D:/Data/Local/Desktop/programing/AISSD/project/99_build/vivado_impl_bmem_20261207/bmem_sim/results.hex -testplusarg IMEM_WORDS=274 -testplusarg DMEM_WORDS=117665 -testplusarg DUMP_BASE=268905372 -testplusarg DUMP_WORDS=186 -testplusarg LIMIT=300000 -testplusarg REPORT_CAPTURE -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.u_a.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.u_b.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[2].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[3].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[4].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.g_w[5].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_npu_top.dut.u_core.u_memory.u_bias.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+
+FC1
+
+Index    Output    Golden
+   12      00        00
+   13      00        00
+   14      00        00
+   15      07        07
+   16      00        00
+   17      00        00
+   18      0b        0b
+   19      2b        2b
+
+512 / 512 Match
+PASS
+
+FC2
+
+Index    Output    Golden
+    0      17        17
+    1      3e        3e
+    2      00        00
+    3      00        00
+    4      12        12
+    5      02        02
+    6      15        15
+    7      00        00
+
+128 / 128 Match
+PASS
+
+FC3
+
+Index    Output    Golden
+    0      c2        c2
+    1      ec        ec
+    2      fa        fa
+    3      ff        ff
+    4      fb        fb
+    5      df        df
+    6      c4        c4
+    7      35        35
+    8      ef        ef
+    9      02        02
+
+10 / 10 Match
+Padding: 2 / 2 Match
+ARGMAX: Output 7  Golden 7
+PASS
+NPU_EXTERNAL_PASS
+$finish called at time : 1486030 ns : File "D:/Data/Local/Desktop/programing/AISSD/project/final_package/tb/tb_npu_top.sv" Line 29
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec  7 18:22:39 2026...

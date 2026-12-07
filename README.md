@@ -18,6 +18,12 @@ MNIST MLP 가속기와 실행 도구입니다.
 
 Python은 기존 Conda 환경 `aissd`를 사용합니다. 원본 체크포인트는 `03_model/checkpoints/MLP_MNIST_GPU_FINAL_BEST.pth`에서 Git으로 보존합니다. MNIST 데이터셋은 별도로 준비합니다.
 
+이 구성은 Block Memory Generator IP를 직접 사용합니다. Vivado 2025.2에서 시뮬레이션 모델을 먼저 생성한 뒤 재사용합니다.
+
+```powershell
+conda run -n aissd python 90_scripts/fpga/generate_bmem.py
+```
+
 시나리오별 전체 검증 예시:
 
 ```powershell
@@ -27,8 +33,8 @@ conda run -n aissd python 90_scripts/verification/run_verification.py verify --s
 전체 TB의 실행 순서별 검증:
 
 ```powershell
-conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode layerwise --no-wave
-conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode resident --no-wave
+conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode layerwise --no-wave --memory bmem
+conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode resident --no-wave --memory bmem
 ```
 
 1,000개·10,000개 입력 시나리오는 `01_configs/scenarios/`와 `02_data/scenarios/`에서 관리합니다. 대규모 재검증은 명시적으로 실행합니다.
@@ -45,4 +51,4 @@ Vivado 프로젝트 생성 및 구현:
 
 [최종 보고서](00_docs/report/FINAL_REPORT.md)와 [설계 명세](00_docs/spec/00_overview.md)를 참고하세요.
 
-보고서 제어 파형은 32모듈 구성에서 얻은 캡처이며 원본 source manifest를 함께 보존합니다. 저장된 결과는 각 기록의 소스와 입력에 대한 증거이므로, 다른 구성의 검증 결과로 사용하지 않습니다.
+보고서 제어 파형은 32모듈 구성에서 얻은 캡처이며 원본 source manifest를 함께 보존합니다. `09_results/fpga/route/`의 구현 자료는 13모듈 구성의 기록입니다. 저장된 결과는 각 기록의 소스와 입력에 대한 증거이므로, 다른 구성의 검증 결과로 사용하지 않습니다.

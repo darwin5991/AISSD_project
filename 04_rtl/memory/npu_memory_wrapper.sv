@@ -1,6 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
 // Module Name : npu_memory_wrapper
-// Description : 7개 single-port SRAM bank 통합 및 DMA / GEMM / ARGMAX 접근 MUX
+// Description : 7개 Vivado BMG IP single-port SRAM bank 통합 및 DMA / GEMM / ARGMAX 접근 MUX
 //
 // - Banks     : Bank A(196W), Bank B(128W), Weight W0~W3(각 29,280W), Bias(163W)
 // - Owner     : 1 = DMA, 2 = GEMM (A/B ping-pong + 4x Weight + Bias), 3 = ARGMAX
@@ -54,10 +54,32 @@ localparam logic [1:0] OWNER_ARGMAX = 2'd3;
 // Bank 인덱스: 0=Bank A, 1=Bank B, 2..5=Weight W0..W3, 6=Bias
 logic [6:0]  en;
 logic [6:0]  we;
-logic [14:0] addr  [0:6];
-logic [31:0] wdata [0:6];
-logic [31:0] rdata [0:6];
+logic [6:0]  bmem_en;
+logic [6:0]  read_seen;
+logic [14:0] addr       [0:6];
+logic [31:0] wdata      [0:6];
+logic [31:0] bmem_rdata [0:6];
+logic [31:0] rdata      [0:6];
 logic [2:0]  dma_bank;
+
+// reset 해제 상태에서만 BMG IP 접근 허용
+assign bmem_en = rst_n ? en : 7'd0;
+
+// reset 직후 첫 유효 읽기 전까지 BMG stale 출력 마스킹용 flag
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        read_seen <= 7'd0;
+    end else begin
+        for (int j = 0; j < 7; j++) begin
+            if (en[j] && !we[j])
+                read_seen[j] <= 1'b1;
+        end
+    end
+end
+
+for (genvar j = 0; j < 7; j++) begin : g_rdata_mask
+    assign rdata[j] = read_seen[j] ? bmem_rdata[j] : 32'd0;
+end
 
 // DMA 읽기 요청 시점의 bank 번호 latch (1-cycle 뒤 rdata MUX 선택용)
 always_ff @(posedge clk or negedge rst_n) begin
@@ -133,61 +155,44 @@ always_comb begin
 end
 
 // Activation Buffer A (196 Words) / B (128 Words)
-single_port_bram #(
-    .DEPTH(196),
-    .ADDR_WIDTH(8)
-) u_a (
-    .clk(clk),
-    .rst_n(rst_n),
-    .en(en[0]),
-    .we(we[0]),
-    .addr(addr[0][7:0]),
-    .wdata(wdata[0]),
-    .rdata(rdata[0])
+bmem_196 u_a (
+    .clka(clk),
+    .ena(bmem_en[0]),
+    .wea(we[0]),
+    .addra(addr[0][7:0]),
+    .dina(wdata[0]),
+    .douta(bmem_rdata[0])
 );
 
-single_port_bram #(
-    .DEPTH(128),
-    .ADDR_WIDTH(7)
-) u_b (
-    .clk(clk),
-    .rst_n(rst_n),
-    .en(en[1]),
-    .we(we[1]),
-    .addr(addr[1][6:0]),
-    .wdata(wdata[1]),
-    .rdata(rdata[1])
+bmem_128 u_b (
+    .clka(clk),
+    .ena(bmem_en[1]),
+    .wea(we[1]),
+    .addra(addr[1][6:0]),
+    .dina(wdata[1]),
+    .douta(bmem_rdata[1])
 );
 
 // Weight Bank W0~W3 (각 29,280 Words, 4-bank 병렬 읽기)
-for (genvar j = 2; j < 6; j = j + 1) begin : g_w
-    single_port_bram #(
-        .DEPTH(29280),
-        .ADDR_WIDTH(15),
-        .RAM_DECOMP("area")
-    ) u_w (
-        .clk(clk),
-        .rst_n(rst_n),
-        .en(en[j]),
-        .we(we[j]),
-        .addr(addr[j]),
-        .wdata(wdata[j]),
-        .rdata(rdata[j])
+for (genvar j = 2; j < 6; j++) begin : g_w
+    bmem_29280 u_w (
+        .clka(clk),
+        .ena(bmem_en[j]),
+        .wea(we[j]),
+        .addra(addr[j]),
+        .dina(wdata[j]),
+        .douta(bmem_rdata[j])
     );
 end
 
 // Bias Bank (163 Words)
-single_port_bram #(
-    .DEPTH(163),
-    .ADDR_WIDTH(8)
-) u_bias (
-    .clk(clk),
-    .rst_n(rst_n),
-    .en(en[6]),
-    .we(we[6]),
-    .addr(addr[6][7:0]),
-    .wdata(wdata[6]),
-    .rdata(rdata[6])
+bmem_163 u_bias (
+    .clka(clk),
+    .ena(bmem_en[6]),
+    .wea(we[6]),
+    .addra(addr[6][7:0]),
+    .dina(wdata[6]),
+    .douta(bmem_rdata[6])
 );
 
 endmodule

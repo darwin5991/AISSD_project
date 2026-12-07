@@ -13,8 +13,8 @@ set_param general.maxThreads 6
 
 create_project -force aissd_npu_final $proj_dir -part xc7a100tcsg324-1
 
-# 1. Synthesis RTL sources (15 files, zero legacy files)
-set rtl_files [list "$repo/04_rtl/accelerator_top.sv" "$repo/04_rtl/accumulator_postprocess/accumulator32.sv" "$repo/04_rtl/accumulator_postprocess/accumulator_lane.sv" "$repo/04_rtl/accumulator_postprocess/accumulator_postprocess.sv" "$repo/04_rtl/accumulator_postprocess/postprocess_lane.sv" "$repo/04_rtl/controller/argmax_engine.sv" "$repo/04_rtl/controller/argmax_unit.sv" "$repo/04_rtl/controller/dma_controller.sv" "$repo/04_rtl/controller/gemm_controller.sv" "$repo/04_rtl/mac_array/adder_tree4.sv" "$repo/04_rtl/mac_array/dot_product4.sv" "$repo/04_rtl/mac_array/mac_array.sv" "$repo/04_rtl/memory/bmem_single_port.sv" "$repo/04_rtl/memory/npu_memory_wrapper.sv" "$repo/04_rtl/memory/single_port_bram.sv"]
+# 1. Synthesis RTL sources (13 files, zero legacy files)
+set rtl_files [list "$repo/04_rtl/accelerator_top.sv" "$repo/04_rtl/accumulator_postprocess/accumulator32.sv" "$repo/04_rtl/accumulator_postprocess/accumulator_lane.sv" "$repo/04_rtl/accumulator_postprocess/accumulator_postprocess.sv" "$repo/04_rtl/accumulator_postprocess/postprocess_lane.sv" "$repo/04_rtl/controller/argmax_engine.sv" "$repo/04_rtl/controller/argmax_unit.sv" "$repo/04_rtl/controller/dma_controller.sv" "$repo/04_rtl/controller/gemm_controller.sv" "$repo/04_rtl/mac_array/adder_tree4.sv" "$repo/04_rtl/mac_array/dot_product4.sv" "$repo/04_rtl/mac_array/mac_array.sv" "$repo/04_rtl/memory/npu_memory_wrapper.sv"]
 add_files -fileset sources_1 -norecurse $rtl_files
 
 # 2. Block Memory Generator IP definitions (4 depths)
@@ -22,7 +22,6 @@ foreach depth {196 128 29280 163} {
     add_files -fileset sources_1 -norecurse "$repo/06_fpga/ip/bmem_$depth/bmem_$depth.xci"
 }
 
-set_property verilog_define USE_BMEM [get_filesets sources_1]
 set_property top accelerator_top [get_filesets sources_1]
 
 # 3. Timing constraints (100 MHz OOC)
@@ -33,7 +32,7 @@ set sim_files [list "$repo/05_tb/common/isa/npu_isa_pkg.sv" "$repo/05_tb/common/
 add_files -fileset sim_1 -norecurse $sim_files
 set_property top tb_npu_top [get_filesets sim_1]
 set_property top_lib xil_defaultlib [get_filesets sim_1]
-set_property verilog_define {USE_BMEM FINAL_PROJECT} [get_filesets sim_1]
+set_property verilog_define FINAL_PROJECT [get_filesets sim_1]
 set_property include_dirs [list "$repo/05_tb/system"] [get_filesets sim_1]
 set_property -name {xsim.simulate.runtime} -value {all} -objects [get_filesets sim_1]
 
