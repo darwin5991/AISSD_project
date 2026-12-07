@@ -1123,11 +1123,11 @@ I084
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I085](<../assets/schematics/Fig_4-A-2_context_candidate.png>)
+I085
 
 원본 1700×2200; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_4-A-2_context.png](<../assets/schematics/Fig_4-A-2_context_candidate.png>)
+- report_images/Fig_4-A-2_context.png
 
 </details>
 
@@ -1192,11 +1192,11 @@ I089
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I090](<../assets/schematics/Fig_4-A-3a_context_candidate.png>)
+I090
 
 원본 1700×2200; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_4-A-3a_context.png](<../assets/schematics/Fig_4-A-3a_context_candidate.png>)
+- report_images/Fig_4-A-3a_context.png
 
 </details>
 
@@ -1234,11 +1234,11 @@ I092
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I093](<../assets/schematics/Fig_4-A-3b_context_candidate.png>)
+I093
 
 원본 1700×2200; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_4-A-3b_context.png](<../assets/schematics/Fig_4-A-3b_context_candidate.png>)
+- report_images/Fig_4-A-3b_context.png
 
 </details>
 
@@ -1303,11 +1303,11 @@ I097
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I098](<../assets/schematics/Fig_4-A-4a_context_candidate.png>)
+I098
 
 원본 1700×2200; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_4-A-4a_context.png](<../assets/schematics/Fig_4-A-4a_context_candidate.png>)
+- report_images/Fig_4-A-4a_context.png
 
 </details>
 
@@ -1345,11 +1345,11 @@ I100
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I101](<../assets/schematics/Fig_4-A-4b_context_candidate.png>)
+I101
 
 원본 1700×2200; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_4-A-4b_context.png](<../assets/schematics/Fig_4-A-4b_context_candidate.png>)
+- report_images/Fig_4-A-4b_context.png
 
 </details>
 
@@ -1387,11 +1387,11 @@ I103
 
 실제 routed schematic GUI 또는 PDF export. context 포트 박스 단독은 내부 회로 설명에 부족.
 
-![I104](<../assets/schematics/Fig_4-A-5_context_candidate.png>)
+I104
 
 원본 1700×2200; 같은 픽셀 파일 1개.
 
-- [report_images/Fig_4-A-5_context.png](<../assets/schematics/Fig_4-A-5_context_candidate.png>)
+- report_images/Fig_4-A-5_context.png
 
 </details>
 
@@ -2224,11 +2224,11 @@ I167
 
 기존 positive-slack critical setup 회로. Negative Slack 원인으로 삽입하면 안 됨.
 
-![I168](<../assets/schematics/critical_setup.png>)
+I168
 
 원본 1855×2400; 같은 픽셀 파일 1개.
 
-- [evidence/04_implementation/schematics/details/critical_setup.png](<../assets/schematics/critical_setup.png>)
+- evidence/04_implementation/schematics/details/critical_setup.png
 
 </details>
 
@@ -2237,11 +2237,11 @@ I167
 
 실제 Lane schematic PDF export. 세로 여백/회전된 배치/조밀한 선의 정리 필요.
 
-![I169](<../assets/schematics/mac_lane.png>)
+I169
 
 원본 1855×2400; 같은 픽셀 파일 1개.
 
-- [evidence/04_implementation/schematics/details/mac_lane.png](<../assets/schematics/mac_lane.png>)
+- evidence/04_implementation/schematics/details/mac_lane.png
 
 </details>
 
@@ -2431,42 +2431,42 @@ SVG는 대응하는PNG에 같은 내용을 표시하며 재편집용 원본으�
 | [Fig_5-A-2_draft.svg](<../assets/diagrams/svg/Fig_5-A-2_draft.svg>) | 같은 이름의PNG와SVG label/path 확인; SVG 수정0 |
 | [Fig_5-A-5_draft.svg](<../assets/diagrams/svg/Fig_5-A-5_draft.svg>) | 같은 이름의PNG와SVG label/path 확인; SVG 수정0 |
 | [Fig_5-C_draft.svg](<../assets/diagrams/svg/Fig_5-C_draft.svg>) | 같은 이름의PNG와SVG label/path 확인; SVG 수정0 |
-| [report_images/Fig_4-A-1_context.pdf](<../assets/schematics/exports/core_overview.pdf>) | 1페이지 확인. 전체 실제 회로 연결 export; 블록 식별 보정 필요 |
-| [report_images/Fig_4-A-2_context.pdf](<../assets/schematics/exports/memory_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [report_images/Fig_4-A-2_full_inside.pdf](<../assets/schematics/exports/memory_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [report_images/Fig_4-A-3a_context.pdf](<../assets/schematics/exports/accumulator_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [report_images/Fig_4-A-3a_full_inside.pdf](<../assets/schematics/exports/accumulator_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [report_images/Fig_4-A-3b_context.pdf](<../assets/schematics/exports/argmax_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [report_images/Fig_4-A-3b_full_inside.pdf](<../assets/schematics/exports/argmax_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [report_images/Fig_4-A-4a_context.pdf](<../assets/schematics/exports/mac_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [report_images/Fig_4-A-4a_full_inside.pdf](<../assets/schematics/exports/mac_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [report_images/Fig_4-A-4b_context.pdf](<../assets/schematics/exports/dma_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [report_images/Fig_4-A-4b_full_inside.pdf](<../assets/schematics/exports/dma_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [report_images/Fig_4-A-5_context.pdf](<../assets/schematics/exports/gemm_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [report_images/Fig_4-A-5_full_inside.pdf](<../assets/schematics/exports/gemm_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/accumulator.pdf](<../assets/schematics/exports/accumulator_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/argmax.pdf](<../assets/schematics/exports/argmax_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/core.pdf](<../assets/schematics/exports/core_overview.pdf>) | 1페이지 확인. 전체 실제 회로 연결 export; 블록 식별 보정 필요 |
-| [evidence/04_implementation/schematics/details/accumulator.pdf](<../assets/schematics/exports/accumulator_detail.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/details/accumulator_inside.pdf](<../assets/schematics/exports/accumulator_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/details/accumulator_lane.pdf](<../assets/schematics/exports/accumulator_lane_detail.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/details/argmax.pdf](<../assets/schematics/exports/argmax_detail.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/details/argmax_inside.pdf](<../assets/schematics/exports/argmax_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/details/core.pdf](<../assets/schematics/exports/core_detail.pdf>) | 1페이지 확인. 전체 실제 회로 연결 export; 블록 식별 보정 필요 |
-| [evidence/04_implementation/schematics/details/critical_setup.pdf](<../assets/schematics/exports/critical_setup_detail.pdf>) | 1페이지 확인. positive-slack critical setup; Negative Slack 증빙으로 사용하지 않음 |
-| [evidence/04_implementation/schematics/details/dma.pdf](<../assets/schematics/exports/dma_detail.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/details/dma_inside.pdf](<../assets/schematics/exports/dma_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/details/gemm.pdf](<../assets/schematics/exports/gemm_detail.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/details/gemm_inside.pdf](<../assets/schematics/exports/gemm_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/details/mac.pdf](<../assets/schematics/exports/mac_detail.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/details/mac_inside.pdf](<../assets/schematics/exports/mac_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/details/mac_lane.pdf](<../assets/schematics/exports/mac_lane_detail.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/details/memory.pdf](<../assets/schematics/exports/memory_detail.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/details/memory_inside.pdf](<../assets/schematics/exports/memory_inside.pdf>) | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
-| [evidence/04_implementation/schematics/dma.pdf](<../assets/schematics/exports/dma_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/gemm.pdf](<../assets/schematics/exports/gemm_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/mac.pdf](<../assets/schematics/exports/mac_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
-| [evidence/04_implementation/schematics/memory.pdf](<../assets/schematics/exports/memory_overview.pdf>) | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| report_images/Fig_4-A-1_context.pdf | 1페이지 확인. 전체 실제 회로 연결 export; 블록 식별 보정 필요 |
+| report_images/Fig_4-A-2_context.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| report_images/Fig_4-A-2_full_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| report_images/Fig_4-A-3a_context.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| report_images/Fig_4-A-3a_full_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| report_images/Fig_4-A-3b_context.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| report_images/Fig_4-A-3b_full_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| report_images/Fig_4-A-4a_context.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| report_images/Fig_4-A-4a_full_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| report_images/Fig_4-A-4b_context.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| report_images/Fig_4-A-4b_full_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| report_images/Fig_4-A-5_context.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| report_images/Fig_4-A-5_full_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/accumulator.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/argmax.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/core.pdf | 1페이지 확인. 전체 실제 회로 연결 export; 블록 식별 보정 필요 |
+| evidence/04_implementation/schematics/details/accumulator.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/details/accumulator_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/details/accumulator_lane.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/details/argmax.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/details/argmax_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/details/core.pdf | 1페이지 확인. 전체 실제 회로 연결 export; 블록 식별 보정 필요 |
+| evidence/04_implementation/schematics/details/critical_setup.pdf | 1페이지 확인. positive-slack critical setup; Negative Slack 증빙으로 사용하지 않음 |
+| evidence/04_implementation/schematics/details/dma.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/details/dma_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/details/gemm.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/details/gemm_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/details/mac.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/details/mac_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/details/mac_lane.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/details/memory.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/details/memory_inside.pdf | 1페이지 확인. 실제 내부 회로/Lane export; 조밀한 선·작은 글씨·여백 정리 필요 |
+| evidence/04_implementation/schematics/dma.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/gemm.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/mac.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
+| evidence/04_implementation/schematics/memory.pdf | 1페이지 확인. 대부분 포트 context 박스; 내부 회로 확대 없이 단독 제출에는 부족 |
 
 ## 추가 기존 build 이미지
 

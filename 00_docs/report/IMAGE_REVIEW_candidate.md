@@ -1105,7 +1105,7 @@ RTL MNIST Test Accuracy와 진행률별 Compute Cycles·Runtime.
 
 4-A-1 Fig_4-A-1_4A_core.png
 
-- [Fig_4-A-1_context.pdf](<../assets/schematics/exports/core_overview.pdf>)
+- Fig_4-A-1_context.pdf
 - Fig_4-A-1_context.png
 
 4-A-1 Fig_4-A-1_context.png
@@ -1122,7 +1122,7 @@ RTL MNIST Test Accuracy와 진행률별 Compute Cycles·Runtime.
 **원본·근거**
 
 - 00_docs/final_project/evidence/gui/4A_core.png
-- [00_docs/final_project/evidence/04_implementation/schematics/core.pdf](<../assets/schematics/exports/core_overview.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/core.pdf
 - 00_docs/final_project/evidence/gui/manifest.json
 - 00_docs/final_project/evidence/04_implementation/schematics/export_status.txt
 
@@ -1140,16 +1140,16 @@ Memory Wrapper의 SRAM Bank와 접근 경로 Schematic.
 
 4-A-2 Fig_4-A-2_4A_bmem_a.png
 
-- [Fig_4-A-2_context.pdf](<../assets/schematics/exports/memory_overview.pdf>)
-- [Fig_4-A-2_context.png](<../assets/schematics/Fig_4-A-2_context_candidate.png>)
+- Fig_4-A-2_context.pdf
+- Fig_4-A-2_context.png
 
-![4-A-2 Fig_4-A-2_context.png](<../assets/schematics/Fig_4-A-2_context_candidate.png>)
+4-A-2 Fig_4-A-2_context.png
 
 - Fig_4-A-2_full_inside.png
 
 4-A-2 Fig_4-A-2_full_inside.png
 
-- [Fig_4-A-2_full_inside.pdf](<../assets/schematics/exports/memory_inside.pdf>)
+- Fig_4-A-2_full_inside.pdf
 
 **기술 확인**
 
@@ -1163,9 +1163,9 @@ Memory Wrapper의 SRAM Bank와 접근 경로 Schematic.
 
 - 00_docs/final_project/evidence/gui/4A_memory_banks.png
 - 00_docs/final_project/evidence/gui/4A_bmem_a.png
-- [00_docs/final_project/evidence/04_implementation/schematics/memory.pdf](<../assets/schematics/exports/memory_overview.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/memory.pdf
 - 00_docs/final_project/evidence/04_implementation/schematics/details/memory_inside.png
-- [00_docs/final_project/evidence/04_implementation/schematics/details/memory_inside.pdf](<../assets/schematics/exports/memory_inside.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/details/memory_inside.pdf
 - 00_docs/final_project/evidence/gui/manifest.json
 - 00_docs/final_project/evidence/04_implementation/schematics/export_status.txt
 
@@ -1187,16 +1187,16 @@ Accumulator & Postprocess의 전체 및 단일 Lane Schematic.
 
 4-A-3a Fig_4-A-3a_4A_accumulator_postprocess.png
 
-- [Fig_4-A-3a_context.pdf](<../assets/schematics/exports/accumulator_overview.pdf>)
-- [Fig_4-A-3a_context.png](<../assets/schematics/Fig_4-A-3a_context_candidate.png>)
+- Fig_4-A-3a_context.pdf
+- Fig_4-A-3a_context.png
 
-![4-A-3a Fig_4-A-3a_context.png](<../assets/schematics/Fig_4-A-3a_context_candidate.png>)
+4-A-3a Fig_4-A-3a_context.png
 
 - Fig_4-A-3a_full_inside.png
 
 4-A-3a Fig_4-A-3a_full_inside.png
 
-- [Fig_4-A-3a_full_inside.pdf](<../assets/schematics/exports/accumulator_inside.pdf>)
+- Fig_4-A-3a_full_inside.pdf
 
 **기술 확인**
 
@@ -1211,9 +1211,9 @@ Accumulator & Postprocess의 전체 및 단일 Lane Schematic.
 - 00_docs/final_project/evidence/gui/4A_accumulator_parallel.png
 - 00_docs/final_project/evidence/gui/4A_accumulator_lane.png
 - 00_docs/final_project/evidence/gui/4A_accumulator_postprocess.png
-- [00_docs/final_project/evidence/04_implementation/schematics/accumulator.pdf](<../assets/schematics/exports/accumulator_overview.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/accumulator.pdf
 - 00_docs/final_project/evidence/04_implementation/schematics/details/accumulator_inside.png
-- [00_docs/final_project/evidence/04_implementation/schematics/details/accumulator_inside.pdf](<../assets/schematics/exports/accumulator_inside.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/details/accumulator_inside.pdf
 - 00_docs/final_project/evidence/gui/manifest.json
 - 00_docs/final_project/evidence/04_implementation/schematics/export_status.txt
 
@@ -1227,16 +1227,16 @@ ARGMAX의 비교·최댓값 저장 회로 Schematic.
 
 4-A-3b Fig_4-A-3b_4A_argmax.png
 
-- [Fig_4-A-3b_context.pdf](<../assets/schematics/exports/argmax_overview.pdf>)
-- [Fig_4-A-3b_context.png](<../assets/schematics/Fig_4-A-3b_context_candidate.png>)
+- Fig_4-A-3b_context.pdf
+- Fig_4-A-3b_context.png
 
-![4-A-3b Fig_4-A-3b_context.png](<../assets/schematics/Fig_4-A-3b_context_candidate.png>)
+4-A-3b Fig_4-A-3b_context.png
 
 - Fig_4-A-3b_full_inside.png
 
 4-A-3b Fig_4-A-3b_full_inside.png
 
-- [Fig_4-A-3b_full_inside.pdf](<../assets/schematics/exports/argmax_inside.pdf>)
+- Fig_4-A-3b_full_inside.pdf
 
 **기술 확인**
 
@@ -1249,9 +1249,9 @@ ARGMAX의 비교·최댓값 저장 회로 Schematic.
 **원본·근거**
 
 - 00_docs/final_project/evidence/gui/4A_argmax.png
-- [00_docs/final_project/evidence/04_implementation/schematics/argmax.pdf](<../assets/schematics/exports/argmax_overview.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/argmax.pdf
 - 00_docs/final_project/evidence/04_implementation/schematics/details/argmax_inside.png
-- [00_docs/final_project/evidence/04_implementation/schematics/details/argmax_inside.pdf](<../assets/schematics/exports/argmax_inside.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/details/argmax_inside.pdf
 - 00_docs/final_project/evidence/gui/manifest.json
 - 00_docs/final_project/evidence/04_implementation/schematics/export_status.txt
 
@@ -1273,16 +1273,16 @@ MAC Array의 전체 및 주요 곱셈·합산 회로 Schematic.
 
 4-A-4a Fig_4-A-4a_4A_mac_product.png
 
-- [Fig_4-A-4a_context.pdf](<../assets/schematics/exports/mac_overview.pdf>)
-- [Fig_4-A-4a_context.png](<../assets/schematics/Fig_4-A-4a_context_candidate.png>)
+- Fig_4-A-4a_context.pdf
+- Fig_4-A-4a_context.png
 
-![4-A-4a Fig_4-A-4a_context.png](<../assets/schematics/Fig_4-A-4a_context_candidate.png>)
+4-A-4a Fig_4-A-4a_context.png
 
 - Fig_4-A-4a_full_inside.png
 
 4-A-4a Fig_4-A-4a_full_inside.png
 
-- [Fig_4-A-4a_full_inside.pdf](<../assets/schematics/exports/mac_inside.pdf>)
+- Fig_4-A-4a_full_inside.pdf
 
 **기술 확인**
 
@@ -1297,9 +1297,9 @@ MAC Array의 전체 및 주요 곱셈·합산 회로 Schematic.
 - 00_docs/final_project/evidence/gui/4A_mac_parallel.png
 - 00_docs/final_project/evidence/gui/4A_mac_lane.png
 - 00_docs/final_project/evidence/gui/4A_mac_product.png
-- [00_docs/final_project/evidence/04_implementation/schematics/mac.pdf](<../assets/schematics/exports/mac_overview.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/mac.pdf
 - 00_docs/final_project/evidence/04_implementation/schematics/details/mac_inside.png
-- [00_docs/final_project/evidence/04_implementation/schematics/details/mac_inside.pdf](<../assets/schematics/exports/mac_inside.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/details/mac_inside.pdf
 - 00_docs/final_project/evidence/gui/manifest.json
 - 00_docs/final_project/evidence/04_implementation/schematics/export_status.txt
 
@@ -1313,16 +1313,16 @@ DMA의 전송 제어와 데이터 경로 Schematic.
 
 4-A-4b Fig_4-A-4b_4A_dma_valid.png
 
-- [Fig_4-A-4b_context.pdf](<../assets/schematics/exports/dma_overview.pdf>)
-- [Fig_4-A-4b_context.png](<../assets/schematics/Fig_4-A-4b_context_candidate.png>)
+- Fig_4-A-4b_context.pdf
+- Fig_4-A-4b_context.png
 
-![4-A-4b Fig_4-A-4b_context.png](<../assets/schematics/Fig_4-A-4b_context_candidate.png>)
+4-A-4b Fig_4-A-4b_context.png
 
 - Fig_4-A-4b_full_inside.png
 
 4-A-4b Fig_4-A-4b_full_inside.png
 
-- [Fig_4-A-4b_full_inside.pdf](<../assets/schematics/exports/dma_inside.pdf>)
+- Fig_4-A-4b_full_inside.pdf
 
 **기술 확인**
 
@@ -1335,9 +1335,9 @@ DMA의 전송 제어와 데이터 경로 Schematic.
 **원본·근거**
 
 - 00_docs/final_project/evidence/gui/4A_dma_valid.png
-- [00_docs/final_project/evidence/04_implementation/schematics/dma.pdf](<../assets/schematics/exports/dma_overview.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/dma.pdf
 - 00_docs/final_project/evidence/04_implementation/schematics/details/dma_inside.png
-- [00_docs/final_project/evidence/04_implementation/schematics/details/dma_inside.pdf](<../assets/schematics/exports/dma_inside.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/details/dma_inside.pdf
 - 00_docs/final_project/evidence/gui/manifest.json
 - 00_docs/final_project/evidence/04_implementation/schematics/export_status.txt
 
@@ -1351,16 +1351,16 @@ GEMM Controller의 제어 회로 Schematic.
 
 4-A-5 Fig_4-A-5_4A_gemm_state.png
 
-- [Fig_4-A-5_context.pdf](<../assets/schematics/exports/gemm_overview.pdf>)
-- [Fig_4-A-5_context.png](<../assets/schematics/Fig_4-A-5_context_candidate.png>)
+- Fig_4-A-5_context.pdf
+- Fig_4-A-5_context.png
 
-![4-A-5 Fig_4-A-5_context.png](<../assets/schematics/Fig_4-A-5_context_candidate.png>)
+4-A-5 Fig_4-A-5_context.png
 
 - Fig_4-A-5_full_inside.png
 
 4-A-5 Fig_4-A-5_full_inside.png
 
-- [Fig_4-A-5_full_inside.pdf](<../assets/schematics/exports/gemm_inside.pdf>)
+- Fig_4-A-5_full_inside.pdf
 
 **기술 확인**
 
@@ -1373,9 +1373,9 @@ GEMM Controller의 제어 회로 Schematic.
 **원본·근거**
 
 - 00_docs/final_project/evidence/gui/4A_gemm_state.png
-- [00_docs/final_project/evidence/04_implementation/schematics/gemm.pdf](<../assets/schematics/exports/gemm_overview.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/gemm.pdf
 - 00_docs/final_project/evidence/04_implementation/schematics/details/gemm_inside.png
-- [00_docs/final_project/evidence/04_implementation/schematics/details/gemm_inside.pdf](<../assets/schematics/exports/gemm_inside.pdf>)
+- 00_docs/final_project/evidence/04_implementation/schematics/details/gemm_inside.pdf
 - 00_docs/final_project/evidence/gui/manifest.json
 - 00_docs/final_project/evidence/04_implementation/schematics/export_status.txt
 
