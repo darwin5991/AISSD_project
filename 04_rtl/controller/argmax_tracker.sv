@@ -1,9 +1,8 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : argmax_tracker
-// Description : Store the current signed maximum and its class index.
-// Status      : maximum-value/index record implemented
-// Reference   : project/00_docs/architecture.md
+// Description : 현재 최댓값(max_value)과 해당 class index(best_index) 저장
+//
+// - Record    : 12-bit = {best_index[3:0], max_value[7:0]}
 ////////////////////////////////////////////////////////////////////////////////
 
 module argmax_tracker (
@@ -30,6 +29,7 @@ assign candidate_record = {candidate_index, candidate};
 assign max_value = current_record[7:0];
 assign best_index = current_record[11:8];
 
+// 초기화 또는 candidate > max_value 시 갱신 결정
 argmax_update u_update (
     .initialize(initialize),
     .compare_en(compare_en),
@@ -40,6 +40,7 @@ argmax_update u_update (
     .next_record(next_record)
 );
 
+// {best_index, max_value} 12-bit register
 register_en #(.WIDTH(12)) u_record (
     .clk(clk),
     .rst_n(rst_n),

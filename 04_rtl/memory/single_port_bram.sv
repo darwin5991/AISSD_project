@@ -1,11 +1,10 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : single_port_bram
-// Description : One single-port synchronous RAM; one-clock read latency.
-// Status      : synchronous RAM behavior implemented; RTL/BRAM mapping pending
-// Reference   : project/00_docs/architecture.md
+// Description : Single-port synchronous SRAM (1-cycle read latency)
+//
+// - Build     : USE_BMEM 정의 시 BMG IP(bmem_single_port) 사용, 미정의 시 inferred BRAM 사용
+// - Reset     : rdata 출력 레지스터만 0 초기화 (메모리 저장 데이터는 유지)
 ////////////////////////////////////////////////////////////////////////////////
-// Reset applies to read-data registers only, never to stored memory contents.
 
 module single_port_bram #(
     parameter integer WIDTH = 32,
@@ -25,23 +24,21 @@ module single_port_bram #(
 );
 
 `ifdef USE_BMEM
-// Only final BMEM builds define USE_BMEM; baseline array implementation retained.
+// BMG IP 기반 single-port SRAM 인스턴스
 bmem_single_port #(.DEPTH(DEPTH),.ADDR_WIDTH(ADDR_WIDTH)) u_bmem(
     .clk(clk),.rst_n(rst_n),.en(en),.we(we),.addr(addr),.wdata(wdata),.rdata(rdata));
 `else
-// Keep the interface and read latency fixed while selecting BRAM decomposition.
+// Inferred BRAM 배열
 (* ram_style = "block", ram_decomp = RAM_DECOMP *)
 logic [WIDTH-1:0] memory [0:DEPTH-1];
 
-// No initialization or reset assignment to stored words. Keep storage writes
-// in a clock-only process; reset suppresses accesses, never clears the array.
+// 동기 쓰기 (reset 중 접근 차단, 저장 데이터는 유지)
 always_ff @(posedge clk) begin
     if (rst_n && en && we)
         memory[addr] <= wdata;
 end
 
-// One registered read, with the specified asynchronous zero reset.
-// No read during writes; both writes and disabled cycles retain rdata.
+// 동기 읽기 (1-cycle latency, 쓰기/비활성 시 기존 rdata 유지)
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n)
         rdata <= '0;

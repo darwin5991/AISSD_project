@@ -1,9 +1,9 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : dot_product4
-// Description : Four multipliers, product registers, adder tree and sum register.
-// Status      : structural wiring and arithmetic implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : 4-input dot_product 연산 모듈 (2-stage pipeline)
+//
+// - Datapath  : input[4], weight[4] -> [8x8 multiply / product reg] -> [adder tree / psum reg] -> partial_sum
+// - Data type : input/weight = signed INT8, product/partial_sum = signed INT32
 ////////////////////////////////////////////////////////////////////////////////
 
 module dot_product4 (
@@ -20,6 +20,7 @@ logic signed [31:0] product_comb [0:3];
 logic signed [31:0] product_reg [0:3];
 logic signed [31:0] sum_comb;
 
+// Stage 2: 4개 원소 병렬 곱셈 (INT8 x INT8 -> INT32) 및 product latch
 for (genvar lane = 0; lane < 4; lane++) begin : g_multiply
     signed_multiplier8 u_multiply (
         .a(input_data[lane]),
@@ -36,11 +37,13 @@ for (genvar lane = 0; lane < 4; lane++) begin : g_multiply
     );
 end
 
+// Stage 3: 4개 product 합산 (adder tree)
 adder_tree4 u_tree (
     .products(product_reg),
     .sum(sum_comb)
 );
 
+// Stage 3: 최종 partial_sum latch
 register_en #(.WIDTH(32)) u_partial_sum (
     .clk(clk),
     .rst_n(rst_n),

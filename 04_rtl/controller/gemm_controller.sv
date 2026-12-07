@@ -1,4 +1,11 @@
-// One GEMM; legacy read/bubble and R+1/5/6 pipeline tags retained.
+////////////////////////////////////////////////////////////////////////////////
+// Module Name : gemm_controller
+// Description : 단일 FC layer GEMV 연산 주소 생성 및 파이프라인 제어기
+//
+// - Loop      : Output 4-channel group 단위 반복 (group 전환 시 1-cycle bubble)
+// - Pipeline  : R(SRAM read) -> R+1(MAC valid / bias0) -> R+5(result_load / next bias) -> R+6(out_we)
+////////////////////////////////////////////////////////////////////////////////
+
 module gemm_controller(input logic clk,rst_n,start,
     input logic [31:0] src0,src1,dst,bias,input logic [20:0] dim,input logic [11:0] cfg,
     output logic active,done,buf_sel,read_en,bias_en,

@@ -1,9 +1,8 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : adder_tree4
-// Description : Balanced four-input INT32 sum without registers.
-// Status      : structural wiring and arithmetic implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : 4-input signed INT32 adder tree (4 -> 2 -> 1)
+//
+// - Structure : (products[0] + products[1]) + (products[2] + products[3])
 ////////////////////////////////////////////////////////////////////////////////
 
 module adder_tree4 (
@@ -14,6 +13,7 @@ module adder_tree4 (
 
 logic signed [31:0] pair_sum [0:1];
 
+// Level 1: 2개씩 pair 합산
 signed_adder32 u_pair01 (
     .a(products[0]),
     .b(products[1]),
@@ -26,6 +26,7 @@ signed_adder32 u_pair23 (
     .sum(pair_sum[1])
 );
 
+// Level 2: 최종 합산
 signed_adder32 u_final (
     .a(pair_sum[0]),
     .b(pair_sum[1]),

@@ -1,4 +1,11 @@
-// Seven independent single-port bank muxes. Response selection follows request.
+////////////////////////////////////////////////////////////////////////////////
+// Module Name : npu_memory_wrapper
+// Description : 7개 single-port SRAM bank 통합 및 DMA / GEMM / ARGMAX 접근 MUX
+//
+// - Banks     : Bank A(196W), Bank B(128W), Weight W0~W3(각 29,280W), Bias(163W)
+// - Owner     : 1 = DMA, 2 = GEMM (A/B ping-pong + 4x Weight + Bias), 3 = ARGMAX
+////////////////////////////////////////////////////////////////////////////////
+
 module npu_memory_wrapper(input logic clk,rst_n,input logic [1:0] owner,
     input logic dma_en,dma_we,input logic [31:0] dma_addr,dma_wdata,output logic [31:0] dma_rdata,
     input logic buf_sel,in_en,out_we,input logic [7:0] in_addr,out_addr,input logic [31:0] out_data,

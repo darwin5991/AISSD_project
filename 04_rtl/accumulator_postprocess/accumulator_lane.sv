@@ -1,11 +1,11 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : accumulator_lane
-// Description : One output lane: bias alignment, accumulation, result and postprocess.
-// Status      : lane datapath implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : 단일 output lane용 bias 정렬, 누산, result latch 및 postprocess
+//
+// - Datapath  : bias -> [bias_align] -> [accumulator32] -> [result reg] -> [postprocess_lane] -> output8
+// - Data type : bias/output8 = signed INT8, 내부 누산/result = signed INT32
+// - Feature   : result reg 분리로 이전 결과 postprocess와 다음 group의 bias_load/누산 중첩 가능
 ////////////////////////////////////////////////////////////////////////////////
-// Result capture and next-bias load may share an edge: separate registers.
 
 module accumulator_lane (
     input  logic                clk,
@@ -29,12 +29,14 @@ logic signed [31:0] bias32;
 logic signed [31:0] acc32;
 logic signed [31:0] result32;
 
+// INT8 bias를 INT32로 sign-extend 후 bias_shift만큼 정렬
 bias_align u_bias (
     .bias_data(bias_data),
     .bias_shift(bias_shift),
     .bias32(bias32)
 );
 
+// bias 초기값 load 및 유효한 partial_sum 누산
 accumulator32 u_accumulator (
     .clk(clk),
     .rst_n(rst_n),
@@ -45,6 +47,7 @@ accumulator32 u_accumulator (
     .acc32(acc32)
 );
 
+// 최종 누산값 latch (다음 group bias_load와 겹치지 않도록 별도 reg 분리)
 register_en #(.WIDTH(32)) u_result (
     .clk(clk),
     .rst_n(rst_n),
@@ -53,6 +56,7 @@ register_en #(.WIDTH(32)) u_result (
     .data_out(result32)
 );
 
+// ReLU -> arithmetic right shift -> INT8 saturation
 postprocess_lane u_postprocess (
     .result32(result32),
     .relu_en(relu_en),

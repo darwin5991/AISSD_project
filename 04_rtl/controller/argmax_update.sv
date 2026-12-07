@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : argmax_update
-// Description : Select the next {index,value} record, retaining earlier ties.
-// Status      : maximum-record update selection implemented
-// Reference   : project/00_docs/architecture.md
+// Description : {index, value} record 갱신 조건 판별 (동점은 기존 값 유지)
 ////////////////////////////////////////////////////////////////////////////////
 
 module argmax_update (
@@ -21,6 +18,7 @@ module argmax_update (
 always_comb begin
     write_en = 1'b0;
     next_record = current_record;
+    // 첫 원소 초기화 또는 현재 최댓값 초과 시 갱신
     if (initialize || (compare_en && greater)) begin
         write_en = 1'b1;
         next_record = candidate_record;

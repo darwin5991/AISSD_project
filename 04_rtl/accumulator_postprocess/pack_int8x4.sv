@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : pack_int8x4
-// Description : Pack four signed bytes; lane zero is bits [7:0].
-// Status      : combinational packing implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : 4개 INT8 데이터를 32-bit word로 packing ({lane3, lane2, lane1, lane0})
 ////////////////////////////////////////////////////////////////////////////////
 
 module pack_int8x4 (

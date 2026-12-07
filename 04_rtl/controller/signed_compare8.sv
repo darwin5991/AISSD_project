@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : signed_compare8
-// Description : Strict signed comparison a > b; ties return false.
-// Status      : strict signed comparison implemented
-// Reference   : project/00_docs/architecture.md
+// Description : Signed INT8 대소 비교 (a > b일 때만 1, 동점은 0)
 ////////////////////////////////////////////////////////////////////////////////
 
 module signed_compare8 (

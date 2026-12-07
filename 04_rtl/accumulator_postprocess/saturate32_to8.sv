@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : saturate32_to8
-// Description : Clamp signed INT32 to the signed INT8 range.
-// Status      : combinational arithmetic implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : Signed INT32를 signed INT8 범위 [-128, 127]로 saturation
 ////////////////////////////////////////////////////////////////////////////////
 
 module saturate32_to8 (

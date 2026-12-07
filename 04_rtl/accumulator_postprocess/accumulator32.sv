@@ -1,9 +1,8 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : accumulator32
-// Description : One accumulator: addition, update selection and enabled register.
-// Status      : accumulation path implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : 단일 32-bit signed accumulator (bias 초기화 및 psum 누산)
+//
+// - Datapath  : (acc32 + partial_sum) or bias32 -> [register_en] -> acc32
 ////////////////////////////////////////////////////////////////////////////////
 
 module accumulator32 (
@@ -23,12 +22,14 @@ logic signed [31:0] sum32;
 logic signed [31:0] next_value;
 logic write_en;
 
+// 현재 누산값 + 신규 partial_sum
 signed_adder32 u_add (
     .a(acc32),
     .b(partial_sum),
     .sum(sum32)
 );
 
+// bias_load / psum_valid에 따른 갱신 값 및 write_en 선택
 accumulator_update u_update (
     .bias_load(bias_load),
     .psum_valid(psum_valid),
@@ -38,6 +39,7 @@ accumulator_update u_update (
     .next_value(next_value)
 );
 
+// 32-bit accumulator register
 register_en #(.WIDTH(32)) u_accumulator (
     .clk(clk),
     .rst_n(rst_n),

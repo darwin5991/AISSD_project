@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : byte_select4
-// Description : Select one signed byte from a packed word.
-// Status      : packed signed-byte selection implemented
-// Reference   : project/00_docs/architecture.md
+// Description : 32-bit packed word에서 lane(0~3)에 해당하는 signed INT8 1개 선택
 ////////////////////////////////////////////////////////////////////////////////
 
 module byte_select4 (

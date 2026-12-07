@@ -1,5 +1,12 @@
-// Synthesis boundary: commands from Tester; existing engines and datapath only.
-// Exclusive owner is supplied by the existing IC, with no new arbitration FSM.
+////////////////////////////////////////////////////////////////////////////////
+// Module Name : accelerator_top
+// Description : MLP AI 가속기 최상위 합성 경계 모듈
+//
+// - Submodules : dma_controller, gemm_controller, argmax_engine, npu_memory_wrapper,
+//                unpack_int8x4, mac_array, accumulator_postprocess
+// - Control    : 외부 owner[1:0] 및 start 신호로 DMA / GEMM / ARGMAX 순차 실행
+////////////////////////////////////////////////////////////////////////////////
+
 module accelerator_top(input logic clk,rst_n,
     input logic dma_start,dma_store,input logic [31:0] dma_src,dma_dst,dma_len,
     output logic dma_active,dma_done,

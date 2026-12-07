@@ -1,9 +1,8 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : bias_align
-// Description : Sign extension followed by bias-scale alignment.
-// Status      : bias sign extension and alignment connected; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : INT8 bias의 INT32 sign-extend 및 fractional bit 정렬
+//
+// - Datapath  : bias_data[7:0] -> [sign_extend8_to32] -> [signed_shifter32] -> bias32
 ////////////////////////////////////////////////////////////////////////////////
 
 module bias_align (
@@ -15,11 +14,13 @@ module bias_align (
 
 logic signed [31:0] extended_bias;
 
+// INT8 -> INT32 sign-extend
 sign_extend8_to32 u_extend (
     .data_in(bias_data),
     .data_out(extended_bias)
 );
 
+// accumulator fractional bit에 맞춰 좌/우 shift
 signed_shifter32 u_shift (
     .data_in(extended_bias),
     .shift(bias_shift),

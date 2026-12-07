@@ -1,7 +1,11 @@
-// BMG native single-port replacement; no extra read-data pipeline stage.
-// BMG NO_CHANGE holds raw output during writes/disable. read_seen masks stale
-// output after asynchronous reset until the first enabled read, matching the
-// original output-register reset without clearing stored memory.
+////////////////////////////////////////////////////////////////////////////////
+// Module Name : bmem_single_port
+// Description : Vivado Block Memory Generator (BMG) IP single-port SRAM wrapper
+//
+// - IP 선택   : DEPTH 파라미터(196 / 128 / 29280 / 163)에 따라 BMG IP 매핑
+// - Reset     : read_seen으로 reset 후 첫 읽기 전까지 rdata를 0으로 masking (메모리 내용 유지)
+////////////////////////////////////////////////////////////////////////////////
+
 module bmem_single_port #(
     parameter integer DEPTH=196,
     parameter integer ADDR_WIDTH=8

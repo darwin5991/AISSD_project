@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : relu32
-// Description : Optional combinational ReLU.
-// Status      : combinational arithmetic implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : 조건부 ReLU (relu_en=1일 때 적용)
 ////////////////////////////////////////////////////////////////////////////////
 
 module relu32 (

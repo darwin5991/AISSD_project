@@ -1,9 +1,9 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : delay_line
-// Description : Free-running pipeline; reset clears every stage.
-// Status      : free-running register pipeline implemented (DEPTH >= 1)
-// Reference   : project/00_docs/architecture.md
+// Description : 제어 신호·인덱스 타이밍 정렬용 DEPTH-cycle shift register
+//
+// - Parameter : WIDTH (데이터 폭), DEPTH (지연 cycle 수, >= 1)
+// - Reset     : active-low async reset (전체 stage 0 초기화)
 ////////////////////////////////////////////////////////////////////////////////
 
 module delay_line #(
@@ -19,6 +19,7 @@ module delay_line #(
 
 logic [WIDTH-1:0] stages [0:DEPTH-1];
 
+// 매 cycle 1 stage씩 shift
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         for (integer i = 0; i < DEPTH; i = i + 1)

@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : unpack_int8x4
-// Description : Unpack a word; lane zero is bits [7:0].
-// Status      : structural wiring; leaf behavior pending
-// Reference   : project/00_docs/architecture.md
+// Description : 32-bit word를 4개 signed INT8로 unpack ({lane3, lane2, lane1, lane0})
 ////////////////////////////////////////////////////////////////////////////////
 
 module unpack_int8x4 (

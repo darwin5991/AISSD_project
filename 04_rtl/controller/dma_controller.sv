@@ -1,4 +1,11 @@
-// Source read R, data/metadata capture R+1, destination write R+2.
+////////////////////////////////////////////////////////////////////////////////
+// Module Name : dma_controller
+// Description : 외부 DMEM <-> 내부 SRAM 32-bit word 단위 DMA 전송 제어기
+//
+// - Direction : store=0 (LOAD: DMEM -> SRAM), store=1 (STORE: SRAM -> DMEM)
+// - Pipeline  : R(source read) -> R+1(data/addr capture) -> R+2(dest write), N words = N+2 cycles
+////////////////////////////////////////////////////////////////////////////////
+
 module dma_controller(input logic clk,rst_n,start,store,
     input logic [31:0] src,dst,len,output logic active,done,
     output logic dmem_en,dmem_we,output logic [31:0] dmem_addr,dmem_wdata,input logic [31:0] dmem_rdata,

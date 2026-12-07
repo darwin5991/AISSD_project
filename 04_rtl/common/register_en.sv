@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : register_en
-// Description : Enabled register with asynchronous active-low zero reset.
-// Status      : enabled register implemented
-// Reference   : project/00_docs/architecture.md
+// Description : Enable 제어 가능한 WIDTH-bit D-FF (active-low async reset)
 ////////////////////////////////////////////////////////////////////////////////
 
 module register_en #(

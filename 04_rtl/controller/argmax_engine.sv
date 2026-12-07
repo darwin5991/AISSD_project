@@ -1,4 +1,10 @@
-// Legacy word_loaded scheduling and signed strict-first-max datapath.
+////////////////////////////////////////////////////////////////////////////////
+// Module Name : argmax_engine
+// Description : Activation SRAM 순차 읽기 및 argmax_unit 제어 엔진
+//
+// - Schedule  : 32-bit word 1회 읽기 -> 4개 INT8 class 순차 비교 (10 classes = 13 cycles)
+////////////////////////////////////////////////////////////////////////////////
+
 module argmax_engine(input logic clk,rst_n,start,input logic [31:0] src,input logic [3:0] len,
     output logic done,output logic [3:0] result,output logic bank,read_en,
     output logic [7:0] addr,input logic [31:0] rdata);

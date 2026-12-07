@@ -1,9 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Design Name : MLP end-to-end accelerator
 // Module Name : signed_multiplier8
-// Description : Signed INT8 multiplication, extended to INT32.
-// Status      : combinational arithmetic implemented; verification pending
-// Reference   : project/00_docs/architecture.md
+// Description : Signed INT8 x INT8 곱셈 후 INT32 sign-extend
 ////////////////////////////////////////////////////////////////////////////////
 
 module signed_multiplier8 (
@@ -16,6 +13,7 @@ module signed_multiplier8 (
 logic signed [15:0] product16;
 
 assign product16 = a * b;
+// 16-bit 곱셈 결과를 32-bit로 sign-extend
 assign product = {{16{product16[15]}}, product16};
 
 endmodule
