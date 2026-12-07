@@ -13,11 +13,14 @@ module bmem_single_port #(
   input logic [31:0] wdata,output logic [31:0] rdata);
 logic [31:0] raw;
 logic read_seen;
+// reset 해제 상태에서만 BMG IP 접근 허용
 wire access_en=rst_n && en;
+// reset 직후 첫 유효 읽기 전까지 stale 출력 마스킹용 flag
 always_ff @(posedge clk or negedge rst_n)
     if(!rst_n) read_seen<=0;
     else if(en && !we) read_seen<=1;
 assign rdata=read_seen?raw:32'b0;
+// DEPTH별 Vivado BMG IP 선택
 generate
     if(DEPTH==196) begin:g_a
         bmem_196 u_ip(.clka(clk),.ena(access_en),.wea(we),.addra(addr),.dina(wdata),.douta(raw));
