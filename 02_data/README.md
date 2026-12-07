@@ -16,6 +16,7 @@
 - `parameters/sample0_fp32.npz`: 원본 FP32 weight·bias, 대표 입력과 레이어별 FP32 출력.
 - `scenarios/layerwise/extracted/`: FC1–FC3 입력·weight bank·bias·Golden HEX와 패킹 예시 CSV.
 - `scenarios/layerwise/pixels.npy`: 대표 이미지 ID0의 원본 픽셀 값.
+- `scenarios/submission/`: 제출 TB의 두 이미지 IMEM·DMEM·Golden.
 
 위 자료는 저장된 원본 파일로, 분석할 때 재생성할 필요가 없습니다. HEX는 32비트 word이며 한 word의 바이트는 little-endian 순서입니다. FC1/FC2 Golden과 다음 레이어 입력은 내용이 같아도 역할별 이름을 유지합니다.
 FP32 NPZ는 바이너리 배열 자료입니다. 브라우저에서 읽을 값의 예시와 패킹·비교 결과는 [저장된 노트북 출력](../00_docs/analysis/sample0_values.ipynb)을 참고하세요.

@@ -1,0 +1,46 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Dec  7 20:27:09 2026
+# Process ID         : 27200
+# Current directory  : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_prep_20261207/xsim_run
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/sub_snap/xsim_script.tcl}
+# Log file           : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_prep_20261207/xsim_run/xsim.log
+# Journal file       : D:/Data/Local/Desktop/programing/AISSD/project/99_build/submission_prep_20261207/xsim_run\xsim.jou
+# Running On         : DonguiHong
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 5600X 6-Core Processor             
+# CPU Frequency      : 3700 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 17090 MB
+# Swap memory        : 16106 MB
+# Total Virtual      : 33196 MB
+# Available Virtual  : 10545 MB
+#-----------------------------------------------------------
+source xsim.dir/sub_snap/xsim_script.tcl
+# xsim {sub_snap} -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+Block Memory Generator module tb_accelerator.u_dut.u_memory.u_a.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_accelerator.u_dut.u_memory.u_b.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_accelerator.u_dut.u_memory.g_w[2].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_accelerator.u_dut.u_memory.g_w[3].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_accelerator.u_dut.u_memory.g_w[4].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_accelerator.u_dut.u_memory.g_w[5].u_w.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module tb_accelerator.u_dut.u_memory.u_bias.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Image 0 - FC1    : PASS
+Image 0 - FC2    : PASS
+Image 0 - FC3    : PASS
+Image 0 - ARGMAX : PASS (Output=7, Golden=7)
+Image 1 - FC1    : PASS
+Image 1 - FC2    : PASS
+Image 1 - FC3    : PASS
+Image 1 - ARGMAX : PASS (Output=2, Golden=2)
+ALL PASS
+$finish called at time : 1778750 ns : File "D:/Data/Local/Desktop/programing/AISSD/project/08_submission/20214290_È«µ¿ÀÇ/tb/tb_accelerator.sv" Line 68
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec  7 20:27:13 2026...

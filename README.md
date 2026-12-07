@@ -37,6 +37,14 @@ conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode la
 conda run -n aissd python 90_scripts/scenarios/run_layerwise.py verify --mode resident --no-wave --memory bmem
 ```
 
+제출용 고정 2개 입력과 통합 ISA TB:
+
+```powershell
+& ./90_scripts/simulation/run_submission.ps1
+```
+
+`05_tb/common/npu_isa.sv`는 최종 통합 ISA 구성입니다. `05_tb/system/`과 `05_tb/submission/`의 동명 tester는 각각의 실행 흐름에서 선택하며 함께 컴파일하지 않습니다.
+
 1,000개·10,000개 입력 시나리오는 `01_configs/scenarios/`와 `02_data/scenarios/`에서 관리합니다. 대규모 재검증은 명시적으로 실행합니다.
 
 ```powershell

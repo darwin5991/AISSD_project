@@ -24,7 +24,7 @@ set_property top accelerator_top [get_filesets sources_1]
 add_files -fileset constrs_1 -norecurse "$repo/06_fpga/constraints/accelerator_top_ooc.xdc"
 
 # 4. Simulation-only TB, external Tester, ISA, and external memory models (14 files)
-set sim_files [list "$repo/05_tb/common/isa/npu_isa_pkg.sv" "$repo/05_tb/common/isa/csr_file.sv" "$repo/05_tb/common/isa/instruction_controller.sv" "$repo/05_tb/common/isa/instruction_decoder.sv" "$repo/05_tb/common/isa/perf_timer.sv" "$repo/05_tb/common/isa/register_file.sv" "$repo/05_tb/common/isa/scalar_alu.sv" "$repo/05_tb/common/dmem_port_mux.sv" "$repo/05_tb/common/external_imem.sv" "$repo/05_tb/common/external_dmem.sv" "$repo/05_tb/system/npu_tester.sv" "$repo/05_tb/system/npu_top.sv" "$repo/05_tb/system/final_project_monitor.svh" "$repo/05_tb/system/tb_npu_top.sv"]
+set sim_files [list "$repo/05_tb/common/npu_isa.sv" "$repo/05_tb/common/dmem_port_mux.sv" "$repo/05_tb/common/external_imem.sv" "$repo/05_tb/common/external_dmem.sv" "$repo/05_tb/system/npu_tester.sv" "$repo/05_tb/system/npu_top.sv" "$repo/05_tb/system/final_project_monitor.svh" "$repo/05_tb/system/tb_npu_top.sv"]
 add_files -fileset sim_1 -norecurse $sim_files
 set_property top tb_npu_top [get_filesets sim_1]
 set_property top_lib xil_defaultlib [get_filesets sim_1]

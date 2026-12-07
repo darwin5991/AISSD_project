@@ -32,14 +32,8 @@ try {
         $glbl
     )
     $svFiles = @(
-        "$repo/05_tb/common/isa/npu_isa_pkg.sv"
+        "$repo/05_tb/common/npu_isa.sv"
     ) + (Get-ChildItem "$repo/04_rtl" -Recurse -Filter "*.sv" | Sort-Object FullName | ForEach-Object { $_.FullName.Replace("\", "/") }) + @(
-        "$repo/05_tb/common/isa/csr_file.sv",
-        "$repo/05_tb/common/isa/instruction_controller.sv",
-        "$repo/05_tb/common/isa/instruction_decoder.sv",
-        "$repo/05_tb/common/isa/perf_timer.sv",
-        "$repo/05_tb/common/isa/register_file.sv",
-        "$repo/05_tb/common/isa/scalar_alu.sv",
         "$repo/05_tb/common/dmem_port_mux.sv",
         "$repo/05_tb/common/external_dmem.sv",
         "$repo/05_tb/common/external_imem.sv",
