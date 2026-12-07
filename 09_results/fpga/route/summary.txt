@@ -1,0 +1,7 @@
+synth_1  | synth_design Complete! | 100%
+impl_1   | route_design Complete! | 100%
+WNS      | 0.248
+WHS      | 0.150
+RAMB36E1 | 104
+RAMB18E1 | 11
+DSP48E1  | 0

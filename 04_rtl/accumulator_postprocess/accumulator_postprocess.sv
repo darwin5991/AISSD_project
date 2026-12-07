@@ -1,26 +1,10 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Create Date : 2026.11.06
-// Design Name : MLP end-to-end accelerator
 // Module Name : accumulator_postprocess
-// Last update : 2026.11.10
-////////////////////////////////////////////////////////////////////////////////
-// Hardware    : AMD/Xilinx Artix-7 XC7A100T-1CSG324C
-// Description : four INT32 accumulators with bias and INT8 postprocessing
-// Status      : datapath implemented; standalone verification pending
-// Reference   : architecture.md, sections 2, 6.2, 6.4 and 7.4
-////////////////////////////////////////////////////////////////////////////////
+// Description : 4-lane INT32 accumulator 및 INT8 postprocess + 32-bit packing
 //
-// bias8 -> sign extend/align -> acc32 <- partial_sum (psum_valid)
-// acc32 --result_load--> result32 -> ReLU/shift/saturate -> packed output
-//
-// bias_load initializes acc32; bias_shift = accumulator F - bias F.
-// Positive bias_shift shifts left; negative shifts arithmetically right.
-// bias_load and psum_valid must not overlap.
-// result_load may coincide with bias_load to save the previous result.
-// Postprocessing is combinational: optional ReLU, arithmetic right shift,
-// then clamp to [-128,127]. Lane 0 occupies output_data[7:0].
-// CU writes on the next edge with ReLU/shift settings held stable.
-// rst_n asynchronously clears accumulator and result registers.
+// - Structure : 4개 병렬 accumulator_lane + 32-bit word packing
+// - Datapath  : bias[4], psum[4] -> [4x accumulator_lane] -> output_data[31:0]
+// - Packing   : output_data = {lane3, lane2, lane1, lane0} (각 8-bit)
 ////////////////////////////////////////////////////////////////////////////////
 
 module accumulator_postprocess (
@@ -42,6 +26,7 @@ module accumulator_postprocess (
 
 logic signed [7:0] output_bytes [0:3];
 
+// 4개 output lane 병렬 누산 및 후처리
 for (genvar lane = 0; lane < 4; lane++) begin : g_accumulator
     accumulator_lane u_lane (
         .clk(clk),
@@ -58,9 +43,7 @@ for (genvar lane = 0; lane < 4; lane++) begin : g_accumulator
     );
 end
 
-pack_int8x4 u_pack (
-    .data_in(output_bytes),
-    .word_out(output_data)
-);
+// 4개 INT8 결과를 1개 32-bit word로 packing
+assign output_data = {output_bytes[3], output_bytes[2], output_bytes[1], output_bytes[0]};
 
 endmodule

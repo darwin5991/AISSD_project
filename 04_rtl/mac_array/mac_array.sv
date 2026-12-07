@@ -1,24 +1,11 @@
 ////////////////////////////////////////////////////////////////////////////////
-// Create Date : 2026.11.06
-// Design Name : MLP end-to-end accelerator
 // Module Name : mac_array
-// Last update : 2026.11.10
-////////////////////////////////////////////////////////////////////////////////
-// Hardware    : AMD/Xilinx Artix-7 XC7A100T-1CSG324C
-// Description : Registered INT8 operands, 16 multipliers and four adder trees
-// Status      : three-stage MAC implemented; verification pending
-// Reference   : architecture.md, sections 6.1, 6.2, 6.4 and 7.3
-////////////////////////////////////////////////////////////////////////////////
+// Description : 4x4 PE MAC array (16 MACs/cycle, 3-stage pipeline)
 //
-// input[4], weight[4][4] -> [operands/reg] -> [products/reg] -> [trees/reg] -> psum[4]
-// Lane j: partial_sum[j] = sum(input_data[k] * weight_data[j][k]).
-// Tree: (p0+p1)+(p2+p3); no register between the two adder levels.
-//
-// Products and all sums use signed INT32.
-// input_valid follows three register stages to psum_valid.
-// Data advances every clock; invalid inputs insert bubbles.
-// Bias and running accumulation belong to accumulator_postprocess.
-// rst_n asynchronously clears registers.
+// - Structure : 4 output lanes, lane당 4-input dot_product
+// - Datapath  : input[4], weight[4][4] -> [operand reg] -> [product reg] -> [adder tree / psum reg] -> psum[4]
+// - Data type : input/weight = signed INT8, product/psum = signed INT32
+// - Control   : input_valid -> 3-cycle delay -> psum_valid
 ////////////////////////////////////////////////////////////////////////////////
 
 module mac_array (
@@ -33,33 +20,36 @@ module mac_array (
     output logic                psum_valid
 );
 
-logic signed [7:0] input_reg [0:3];
-logic signed [7:0] weight_reg [0:3] [0:3];
+logic signed [7:0] input_reg  [0:3];
+logic signed [7:0] weight_reg [0:3][0:3];
+logic        [2:0] valid_pipe;
 
-// Capture the common input once; all four output lanes use the same sample.
-// Operands advance even when input_valid is zero, matching the valid bubbles.
-for (genvar k = 0; k < 4; k++) begin : g_input
-    register_en #(.WIDTH(8)) u_input (
-        .clk(clk),
-        .rst_n(rst_n),
-        .en(1'b1),
-        .data_in(input_data[k]),
-        .data_out(input_reg[k])
-    );
+// Stage 1: 공통 input 4개 latch (4개 lane 공유)
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        for (int k = 0; k < 4; k++)
+            input_reg[k] <= 8'sd0;
+    end else begin
+        for (int k = 0; k < 4; k++)
+            input_reg[k] <= input_data[k];
+    end
 end
 
-for (genvar lane = 0; lane < 4; lane++) begin : g_dot_product
-    for (genvar k = 0; k < 4; k++) begin : g_weight
-        register_en #(.WIDTH(8)) u_weight (
-            .clk(clk),
-            .rst_n(rst_n),
-            .en(1'b1),
-            .data_in(weight_data[lane][k]),
-            .data_out(weight_reg[lane][k])
-        );
+// Stage 1: lane별 weight 4개 latch (총 16개)
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        for (int lane = 0; lane < 4; lane++)
+            for (int k = 0; k < 4; k++)
+                weight_reg[lane][k] <= 8'sd0;
+    end else begin
+        for (int lane = 0; lane < 4; lane++)
+            for (int k = 0; k < 4; k++)
+                weight_reg[lane][k] <= weight_data[lane][k];
     end
+end
 
-    // The existing product and partial-sum registers remain in dot_product4.
+// Stage 2~3: 4개 output lane 병렬 dot_product (multiply reg + adder tree + psum reg)
+for (genvar lane = 0; lane < 4; lane++) begin : g_dot_product
     dot_product4 u_dot_product (
         .clk(clk),
         .rst_n(rst_n),
@@ -69,11 +59,14 @@ for (genvar lane = 0; lane < 4; lane++) begin : g_dot_product
     );
 end
 
-delay_line #(.WIDTH(1), .DEPTH(3)) u_valid (
-    .clk(clk),
-    .rst_n(rst_n),
-    .data_in(input_valid),
-    .data_out(psum_valid)
-);
+// psum 출력 타이밍에 맞춰 3 cycle delay (input_valid -> psum_valid)
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+        valid_pipe <= 3'b000;
+    else
+        valid_pipe <= {valid_pipe[1:0], input_valid};
+end
+
+assign psum_valid = valid_pipe[2];
 
 endmodule

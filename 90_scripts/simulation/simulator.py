@@ -13,8 +13,8 @@ BIN=Path('D:/AMDDesignTools/2025.2/Vivado/bin')
 def sources(full=True):
     if full is not True:
         raise ValueError('Integrated accelerator uses the complete system testbench')
-    files = [ROOT/p for p in ['05_tb/common/isa/npu_isa_pkg.sv', '05_tb/common/isa/csr_file.sv', '05_tb/common/isa/instruction_controller.sv', '05_tb/common/isa/instruction_decoder.sv', '05_tb/common/isa/perf_timer.sv', '05_tb/common/isa/register_file.sv', '05_tb/common/isa/scalar_alu.sv', '04_rtl/accelerator_top.sv', '04_rtl/accumulator_postprocess/accumulator32.sv', '04_rtl/accumulator_postprocess/accumulator_lane.sv', '04_rtl/accumulator_postprocess/accumulator_postprocess.sv', '04_rtl/accumulator_postprocess/accumulator_update.sv', '04_rtl/accumulator_postprocess/arithmetic_rshift32.sv', '04_rtl/accumulator_postprocess/bias_align.sv', '04_rtl/accumulator_postprocess/pack_int8x4.sv', '04_rtl/accumulator_postprocess/postprocess_lane.sv', '04_rtl/accumulator_postprocess/relu32.sv', '04_rtl/accumulator_postprocess/saturate32_to8.sv', '04_rtl/accumulator_postprocess/sign_extend8_to32.sv', '04_rtl/accumulator_postprocess/signed_shifter32.sv', '04_rtl/common/delay_line.sv', '04_rtl/common/register_en.sv', '04_rtl/common/signed_adder32.sv', '04_rtl/controller/argmax_engine.sv', '04_rtl/controller/argmax_tracker.sv', '04_rtl/controller/argmax_unit.sv', '04_rtl/controller/argmax_update.sv', '04_rtl/controller/byte_select4.sv', '04_rtl/controller/dma_controller.sv', '04_rtl/controller/gemm_controller.sv', '04_rtl/controller/signed_compare8.sv', '04_rtl/controller/unpack_int8x4.sv', '04_rtl/mac_array/adder_tree4.sv', '04_rtl/mac_array/dot_product4.sv', '04_rtl/mac_array/mac_array.sv', '04_rtl/mac_array/signed_multiplier8.sv', '04_rtl/memory/bmem_single_port.sv', '04_rtl/memory/npu_memory_wrapper.sv', '04_rtl/memory/single_port_bram.sv', '05_tb/common/dmem_port_mux.sv', '05_tb/system/npu_tester.sv', '05_tb/system/npu_top.sv']]
-    return files
+    files = [ROOT/p for p in ['05_tb/common/isa/npu_isa_pkg.sv', '05_tb/common/isa/csr_file.sv', '05_tb/common/isa/instruction_controller.sv', '05_tb/common/isa/instruction_decoder.sv', '05_tb/common/isa/perf_timer.sv', '05_tb/common/isa/register_file.sv', '05_tb/common/isa/scalar_alu.sv', '04_rtl/accelerator_top.sv', '04_rtl/accumulator_postprocess/accumulator32.sv', '04_rtl/accumulator_postprocess/accumulator_lane.sv', '04_rtl/accumulator_postprocess/accumulator_postprocess.sv', '04_rtl/accumulator_postprocess/postprocess_lane.sv', '04_rtl/controller/argmax_engine.sv', '04_rtl/controller/argmax_unit.sv', '04_rtl/controller/dma_controller.sv', '04_rtl/controller/gemm_controller.sv', '04_rtl/mac_array/adder_tree4.sv', '04_rtl/mac_array/dot_product4.sv', '04_rtl/mac_array/mac_array.sv', '04_rtl/memory/npu_memory_wrapper.sv', '05_tb/common/dmem_port_mux.sv', '05_tb/system/npu_tester.sv', '05_tb/system/npu_top.sv']]
+    return bmem_sources() + files
 def environment(build):
     env=os.environ.copy(); env['XILINX_LOCAL_USER_DATA']='no'
     for key in ('APPDATA','TEMP','TMP'):
@@ -53,3 +53,9 @@ def simulate(build,run,imem_words,dmem_words,dump_base,dump_words,limit=2000000,
     log='simulate_'+run.name+'.log';text=command(args,build,log,timeout)
     (run/'logs/xsim.log').write_text(text)
     if 'NPU_EXTERNAL_PASS' not in text:raise RuntimeError('no TB pass '+str(build/log))
+
+
+def bmem_sources(ip=None):
+    iproot = Path(ip).resolve() / 'ip' if ip else ROOT / '99_build/ip_generated/ip'
+    return [iproot / 'bmem_196/simulation/blk_mem_gen_v8_4.v'] + [
+        iproot / f'bmem_{depth}/sim/bmem_{depth}.v' for depth in (196, 128, 29280, 163)]

@@ -104,19 +104,25 @@ def prepare(mode,production=False):
     m['files_sha256']={str(p.relative_to(run)).replace('\\','/'):sha(p) for p in [run/'reference.npz',run/'quantized.npz',run/'input/program.asm',run/'input/imem.hex',run/'input/dmem.hex',run/'input/golden.hex',run/'scenario.json']}
     save(run/'manifest.json',m);print('GENERATED',run,flush=True);return run
 
-def compile_final(memory='inferred',ip=None):
-    out=ROOT/'99_build/final_project'/('sim_'+memory+'_'+uuid.uuid4().hex[:8]);out.mkdir(parents=True)
-    files=sources()+[ROOT/p for p in ('05_tb/common/external_imem.sv','05_tb/common/external_dmem.sv','05_tb/system/tb_npu_top.sv')]
-    defines=['-d','FINAL_PROJECT'];libs=[]
-    if memory=='bmem':
-        if not ip:raise ValueError('BMEM generated directory required')
-        defines+=['-d','USE_BMEM'];files+=[ROOT/'04_rtl/memory/bmem_single_port.sv']
-        ip=Path(ip).resolve();files += [ip/'ip/bmem_196/simulation/blk_mem_gen_v8_4.v']
-        files += [ip/f'ip/bmem_{depth}/sim/bmem_{depth}.v' for depth in (196,128,29280,163)]
-    files += [ROOT/'05_tb/system/final_project_monitor.svh']
-    command([BIN/'xvlog.bat','--sv','-i',(ROOT/'05_tb/system').as_posix()]+defines+[p.as_posix() for p in files if p.suffix in ('.sv','.v')],out,'compile.log')
-    command([BIN/'xelab.bat','tb_npu_top','-s','npu_snapshot','--debug','all','--timescale','1ns/1ps']+libs,out,'elaborate.log')
-    save(out/'source_hashes.json',{str(p.relative_to(ROOT)):sha(p) for p in files});return out
+def compile_final(memory='bmem',ip=None):
+    if memory != 'bmem':
+        raise ValueError('This RTL revision uses direct BMG memories; select bmem')
+    from simulator import bmem_sources
+    out=ROOT/'99_build/final_project'/('sim_bmem_'+uuid.uuid4().hex[:8])
+    out.mkdir(parents=True)
+    files=sources()
+    if ip:
+        files=[p for p in files if not p.is_relative_to(ROOT/'99_build')]+bmem_sources(ip)
+    files += [ROOT/p for p in ('05_tb/common/external_imem.sv',
+        '05_tb/common/external_dmem.sv','05_tb/system/tb_npu_top.sv')]
+    include=ROOT/'05_tb/system'
+    command([BIN/'xvlog.bat','--sv','-i',include.as_posix(),'-d','FINAL_PROJECT']+
+        [p.as_posix() for p in files],out,'compile.log')
+    command([BIN/'xelab.bat','tb_npu_top','-s','npu_snapshot','--debug','all',
+        '--timescale','1ns/1ps'],out,'elaborate.log')
+    files += [include/'final_project_monitor.svh']
+    save(out/'source_hashes.json',{p.relative_to(ROOT).as_posix():sha(p) for p in files})
+    return out
 
 def run_sim(run,b,wave=True,golden=True):
     run=Path(run).resolve();b=Path(b).resolve();m=json.loads((run/'manifest.json').read_text())
@@ -154,7 +160,7 @@ def run_sim(run,b,wave=True,golden=True):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','verify','simulate','compile']);p.add_argument('--mode',choices=['resident','layerwise'],default='layerwise')
-    p.add_argument('--run');p.add_argument('--build');p.add_argument('--memory',choices=['inferred','bmem'],default='inferred');p.add_argument('--ip');p.add_argument('--no-wave',action='store_true');p.add_argument('--no-tb-golden',action='store_true');p.add_argument('--production',action='store_true',help='no validation STORE or timer instrumentation; ARGMAX-only output')
+    p.add_argument('--run');p.add_argument('--build');p.add_argument('--memory',choices=['inferred','bmem'],default='bmem');p.add_argument('--ip');p.add_argument('--no-wave',action='store_true');p.add_argument('--no-tb-golden',action='store_true');p.add_argument('--production',action='store_true',help='no validation STORE or timer instrumentation; ARGMAX-only output')
     a=p.parse_args()
     if a.action=='prepare':prepare(a.mode,a.production)
     elif a.action=='compile':print(compile_final(a.memory,a.ip),flush=True)
