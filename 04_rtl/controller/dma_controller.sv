@@ -36,18 +36,93 @@ module dma_controller (
 
 typedef enum logic [1:0] {IDLE, RUN, DRAIN} state_t;
 state_t state;
+state_t next_state;
 
 logic        direction;
-logic        read_valid;
-logic        write_valid;
+logic        read_valid;    // R+1: 읽기 응답 유효
+logic        write_valid;   // R+2: 목적지 쓰기 유효
 logic [31:0] src_cursor;
 logic [31:0] dst_cursor;
-logic [31:0] remaining;
-logic [31:0] response_addr;
-logic [31:0] write_addr;
-logic [31:0] write_data;
+logic [31:0] remaining;     // 남은 전송 word 수
+logic [31:0] response_addr; // R+1 단계 목적지 주소
+logic [31:0] write_addr;    // R+2 단계 목적지 주소
+logic [31:0] write_data;    // R+2 단계 쓰기 데이터
 
-wire issue = (state == RUN);
+// 상태별 제어 이벤트
+wire accept_start = (state == IDLE)  && start;
+wire issue        = (state == RUN);
+wire last_issue   = (state == RUN)   && (remaining == 1);
+wire drain_done   = (state == DRAIN) && write_valid && !read_valid;
+
+// FSM 다음 상태 조합 로직
+always_comb begin
+    next_state = state;
+    case (state)
+        IDLE:  if (start)      next_state = RUN;
+        RUN:   if (last_issue) next_state = DRAIN;
+        DRAIN: if (drain_done) next_state = IDLE;
+        default:               next_state = IDLE;
+    endcase
+end
+
+// FSM 상태 및 done 레지스터
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        state <= IDLE;
+        done  <= 1'b0;
+    end else begin
+        state <= next_state;
+        done  <= drain_done;
+    end
+end
+
+// 전송 방향 및 잔여 word 카운터
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        direction <= 1'b0;
+        remaining <= 32'd0;
+    end else if (accept_start) begin
+        direction <= store;
+        remaining <= len >> 2;      // 32-bit word 개수
+    end else if (issue) begin
+        remaining <= remaining - 1'b1;
+    end
+end
+
+// source / destination 주소 커서 (word당 +4 Byte 증가)
+always_ff @(posedge clk) begin
+    if (accept_start) begin
+        src_cursor <= src;
+        dst_cursor <= dst;
+    end else if (issue) begin
+        src_cursor <= src_cursor + 32'd4;
+        dst_cursor <= dst_cursor + 32'd4;
+    end
+end
+
+// 3-stage 파이프라인 valid 체인 (R: issue -> R+1: read_valid -> R+2: write_valid)
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        read_valid  <= 1'b0;
+        write_valid <= 1'b0;
+    end else begin
+        read_valid  <= issue;
+        write_valid <= read_valid;
+    end
+end
+
+// 파이프라인 목적지 주소 및 읽기 응답 데이터 latch
+always_ff @(posedge clk) begin
+    // R: 이번 읽기에 대응하는 목적지 주소 보관
+    if (issue)
+        response_addr <= dst_cursor;
+
+    // R+1: 도착한 읽기 데이터와 목적지 주소를 R+2 쓰기 단계로 전달
+    if (read_valid) begin
+        write_data <= direction ? sram_rdata : dmem_rdata;
+        write_addr <= response_addr;
+    end
+end
 
 assign active = (state != IDLE);
 
@@ -61,63 +136,5 @@ assign sram_en    = direction ? issue : write_valid;
 assign sram_we    = !direction;
 assign sram_addr  = direction ? src_cursor : write_addr;
 assign sram_wdata = write_data;
-
-// 3-stage 파이프라인 전송 (R: issue -> R+1: read_valid 캡처 -> R+2: write_valid 쓰기)
-always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-        state       <= IDLE;
-        direction   <= 0;
-        read_valid  <= 0;
-        write_valid <= 0;
-        done        <= 0;
-        remaining   <= 0;
-    end else begin
-        done        <= 0;
-        read_valid  <= issue;
-        write_valid <= read_valid;
-
-        // R: source 읽기 요청 및 주소 +4 Byte 증가
-        if (issue) begin
-            response_addr <= dst_cursor;
-            src_cursor    <= src_cursor + 4;
-            dst_cursor    <= dst_cursor + 4;
-            remaining     <= remaining - 1'b1;
-        end
-
-        // R+1: 읽기 응답 데이터와 목적지 주소 latch
-        if (read_valid) begin
-            write_data <= direction ? sram_rdata : dmem_rdata;
-            write_addr <= response_addr;
-        end
-
-        case (state)
-            IDLE: begin
-                if (start) begin
-                    state      <= RUN;
-                    direction  <= store;
-                    src_cursor <= src;
-                    dst_cursor <= dst;
-                    remaining  <= len >> 2;  // 32-bit word 개수
-                end
-            end
-
-            // 마지막 word 읽기 요청 발행 시 DRAIN 전환
-            RUN: begin
-                if (remaining == 1)
-                    state <= DRAIN;
-            end
-
-            // 마지막 word 쓰기 완료 시 종료
-            DRAIN: begin
-                if (write_valid && !read_valid) begin
-                    state <= IDLE;
-                    done  <= 1;
-                end
-            end
-
-            default: begin end
-        endcase
-    end
-end
 
 endmodule
