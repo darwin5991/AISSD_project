@@ -271,6 +271,10 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 *Figure: GPU vs AI 가속기 Test Accuracy 비교 (Test Accuracy 를 증명할 수 있는 terminal 창 함께 첨부)*
 
+![3-D](<../assets/verification/notebook_gpu_accuracy.png>)
+
+![3-D](<../assets/verification/xsim_console_accuracy.png>)
+
 ## 4. AI 가속기 하드웨어 설계 주요 결과
 
 ### 4-A. Schematic
@@ -279,65 +283,63 @@ Python에서 생성한 `dmem.hex`로 외부 DMEM을 초기화한다. 외부 DMEM
 
 *Figure: Schematic of Full Processor (Captured Image)*
 
-![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_same_full.png>)
+![4-A-1](<../assets/report/schematic/top_full.png>)
 
-![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_datapath_detail_final.png>)
+![4-A-1](<../assets/report/schematic/top_gemm_1.png>)
 
-![4-A-1](<../assets/report/project_mode_20261207/crop/4-A-1_top_control_detail_final.png>)
+![4-A-1](<../assets/report/schematic/top_gemm_2.png>)
+
+![4-A-1](<../assets/report/schematic/top_gemm_3.png>)
+
+![4-A-1](<../assets/report/schematic/top_memory_1.png>)
+
+![4-A-1](<../assets/report/schematic/top_memory_2.png>)
+
+![4-A-1](<../assets/report/schematic/top_mac.png>)
+
+![4-A-1](<../assets/report/schematic/top_dma.png>)
+
+![4-A-1](<../assets/report/schematic/top_argmax.png>)
 
 
 #### 4-A-2) 홍동의 학생 담당 블록: Control Unit (GEMM Controller 및 Top) Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 1, Captured Image)*
 
-![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_full.png>)
-
-![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_zoom_counter_legible_detail.png>)
-
-![4-A-2](<../assets/report/project_mode_20261207/crop/4-A-5_gemm_stable_zoom_control.png>)
+![4-A-2](<../assets/report/schematic/gemm_full.png>)
 
 
 #### 4-A-3) 권준형 학생 담당 블록: Memory Wrapper Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 2, Captured Image)*
 
-![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-2_memory_stable_full.png>)
-
-![4-A-3](<../assets/report/project_mode_20261207/crop/4-A-2_memory_stable_zoom_bank_access.png>)
+![4-A-3](<../assets/report/schematic/memory_full.png>)
 
 
 #### 4-A-4) 서동민 학생 담당 블록: Accumulator & Postprocess, ARGMAX Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 3, Captured Image)*
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accumulator_stable_full.png>)
+![4-A-4](<../assets/report/schematic/accum_full.png>)
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accum_feedback_final.png>)
+![4-A-4](<../assets/report/schematic/accum_lane.png>)
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accum_adder_final.png>)
+![4-A-4](<../assets/report/schematic/argmax_full.png>)
 
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_accumulator_stable_zoom_postprocess.png>)
-
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_argmax_stable_full.png>)
-
-![4-A-4](<../assets/report/project_mode_20261207/crop/4-A-3_argmax_stable_zoom_byte_compare.png>)
+![4-A-4](<../assets/report/schematic/argmax_unit.png>)
 
 
 #### 4-A-5) 최우은 학생 담당 블록: MAC Array, DMA Schematic
 
 *Figure: Schematic of Each Student’s IP Block (Student 4, Captured Image)*
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_full.png>)
+![4-A-5](<../assets/report/schematic/mac_full.png>)
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_zoom_products_legible_detail.png>)
+![4-A-5](<../assets/report/schematic/mac_dotproduct.png>)
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_mac_stable_zoom_adder_legible_detail.png>)
+![4-A-5](<../assets/report/schematic/mac_dotproduct_mac.png>)
 
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_full.png>)
-
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_zoom_address_legible_detail.png>)
-
-![4-A-5](<../assets/report/project_mode_20261207/crop/4-A-4_dma_stable_zoom_data.png>)
+![4-A-5](<../assets/report/schematic/dma_full.png>)
 
 
 ### 4-B. 주요 성능 수치
