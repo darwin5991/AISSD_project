@@ -1,0 +1,74 @@
+[
+  {
+    "name": "model_W0_load",
+    "bytes": 117120,
+    "address": 268906028,
+    "cycles": 29282
+  },
+  {
+    "name": "model_W1_load",
+    "bytes": 117120,
+    "address": 268906032,
+    "cycles": 29282
+  },
+  {
+    "name": "model_W2_load",
+    "bytes": 117120,
+    "address": 268906036,
+    "cycles": 29282
+  },
+  {
+    "name": "model_W3_load",
+    "bytes": 117120,
+    "address": 268906040,
+    "cycles": 29282
+  },
+  {
+    "name": "model_Bias_load",
+    "bytes": 652,
+    "address": 268906044,
+    "cycles": 165
+  },
+  {
+    "name": "input_load",
+    "bytes": 784,
+    "address": 268906048,
+    "cycles": 198
+  },
+  {
+    "name": "fc1_gemm",
+    "bytes": 0,
+    "address": 268906052,
+    "cycles": 25222
+  },
+  {
+    "name": "fc1_validation_store",
+    "bytes": 512,
+    "address": 268906056,
+    "cycles": 130
+  },
+  {
+    "name": "fc2_gemm",
+    "bytes": 0,
+    "address": 268906060,
+    "cycles": 4134
+  },
+  {
+    "name": "fc2_validation_store",
+    "bytes": 128,
+    "address": 268906064,
+    "cycles": 34
+  },
+  {
+    "name": "fc3_gemm",
+    "bytes": 0,
+    "address": 268906068,
+    "cycles": 105
+  },
+  {
+    "name": "fc3_validation_store",
+    "bytes": 12,
+    "address": 268906072,
+    "cycles": 5
+  }
+]

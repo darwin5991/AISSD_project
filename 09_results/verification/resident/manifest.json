@@ -1,0 +1,226 @@
+{
+  "regions": {
+    "W0": {
+      "base": 268435456,
+      "bytes": 117120,
+      "words": 29280
+    },
+    "W1": {
+      "base": 268552576,
+      "bytes": 117120,
+      "words": 29280
+    },
+    "W2": {
+      "base": 268669696,
+      "bytes": 117120,
+      "words": 29280
+    },
+    "W3": {
+      "base": 268786816,
+      "bytes": 117120,
+      "words": 29280
+    },
+    "Bias": {
+      "base": 268903936,
+      "bytes": 652,
+      "words": 163
+    },
+    "images": {
+      "base": 268904588,
+      "bytes": 784,
+      "words": 196
+    },
+    "results": {
+      "base": 268905372,
+      "bytes": 656,
+      "words": 164
+    }
+  },
+  "ops": {
+    "fc1": {
+      "weight_word": 0,
+      "bias_word": 0
+    },
+    "fc2": {
+      "weight_word": 25088,
+      "bias_word": 128
+    },
+    "fc3": {
+      "weight_word": 29184,
+      "bias_word": 160
+    }
+  },
+  "fields": {
+    "fc1": {
+      "offset": 0,
+      "bytes": 512,
+      "dtype": "int8",
+      "logical": 512
+    },
+    "fc2": {
+      "offset": 512,
+      "bytes": 128,
+      "dtype": "int8",
+      "logical": 128
+    },
+    "fc3": {
+      "offset": 640,
+      "bytes": 12,
+      "dtype": "int8",
+      "logical": 10
+    },
+    "argmax": {
+      "offset": 652,
+      "bytes": 4,
+      "dtype": "uint32",
+      "logical": 1
+    }
+  },
+  "record_stride": 656,
+  "sample_ids": [
+    0
+  ],
+  "initial_words": 117655,
+  "dump": {
+    "base": 268905372,
+    "words": 164,
+    "file": "output/results.hex"
+  },
+  "checkpoint_sha256": "aaa85326d75d57f3ebe964e3cb75cff8e07a213e12fc967bf6f8b2988e3133bd",
+  "dataset_sha256": {
+    "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+    "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+  },
+  "scenario": {
+    "name": "final_resident",
+    "sample_ids": [
+      0
+    ],
+    "save_outputs": [
+      "fc1",
+      "fc2",
+      "fc3",
+      "argmax"
+    ],
+    "ops": [
+      {
+        "id": "fc1",
+        "op": "gemm",
+        "k": 784,
+        "n": 512,
+        "src": "A",
+        "dst": "B",
+        "bias_shift": 3,
+        "out_shift": 10,
+        "relu": true
+      },
+      {
+        "id": "fc2",
+        "op": "gemm",
+        "k": 512,
+        "n": 128,
+        "src": "B",
+        "dst": "A",
+        "bias_shift": 1,
+        "out_shift": 7,
+        "relu": true
+      },
+      {
+        "id": "fc3",
+        "op": "gemm",
+        "k": 128,
+        "n": 10,
+        "src": "A",
+        "dst": "B",
+        "bias_shift": 2,
+        "out_shift": 7,
+        "relu": false
+      },
+      {
+        "id": "argmax",
+        "op": "argmax",
+        "src": "B",
+        "length": 10
+      }
+    ],
+    "checkpoint": "03_model/checkpoints/MLP_MNIST_GPU_FINAL_BEST.pth",
+    "timer": false,
+    "waveform": false,
+    "reuse_weights": true
+  },
+  "schedule": "resident",
+  "timers": [
+    {
+      "name": "model_W0_load",
+      "bytes": 117120,
+      "address": 268906028
+    },
+    {
+      "name": "model_W1_load",
+      "bytes": 117120,
+      "address": 268906032
+    },
+    {
+      "name": "model_W2_load",
+      "bytes": 117120,
+      "address": 268906036
+    },
+    {
+      "name": "model_W3_load",
+      "bytes": 117120,
+      "address": 268906040
+    },
+    {
+      "name": "model_Bias_load",
+      "bytes": 652,
+      "address": 268906044
+    },
+    {
+      "name": "input_load",
+      "bytes": 784,
+      "address": 268906048
+    },
+    {
+      "name": "fc1_gemm",
+      "bytes": 0,
+      "address": 268906052
+    },
+    {
+      "name": "fc1_validation_store",
+      "bytes": 512,
+      "address": 268906056
+    },
+    {
+      "name": "fc2_gemm",
+      "bytes": 0,
+      "address": 268906060
+    },
+    {
+      "name": "fc2_validation_store",
+      "bytes": 128,
+      "address": 268906064
+    },
+    {
+      "name": "fc3_gemm",
+      "bytes": 0,
+      "address": 268906068
+    },
+    {
+      "name": "fc3_validation_store",
+      "bytes": 12,
+      "address": 268906072
+    }
+  ],
+  "production": false,
+  "imem_words": 168,
+  "git_head": "a5539437b0ba87918e8bf62513b3106f4407012e",
+  "files_sha256": {
+    "reference.npz": "66f6813155801caac5c5f216e574ebec9a5269291cc02fdff5a297af3cd5bb60",
+    "quantized.npz": "c49839401ce5957e08d6c7f59759eeda9fec35849f83ffc1f0914688272d4d3e",
+    "input/program.asm": "20a4d0a1af207319097eed5eae0e4e8ee06e8535dc9d24505d94c17de5b14e4f",
+    "input/imem.hex": "c80de8c320578f5deebcda1f67f07a2456010ad44e9831c809ceaae6f4a34e13",
+    "input/dmem.hex": "a34ca07cd4bc64d8a94eebe9e925509f7bc194cd11d794bbf7a170974fe41057",
+    "input/golden.hex": "8e71fc33587037bcd14178c6fb76b38f604355a0bcf0902aa75148ad3936ef52",
+    "scenario.json": "6dc95131878efb4f6ed06bf667597949ac451bdb232dd7757e222e0dd3fc3375"
+  }
+}
