@@ -17,26 +17,28 @@
     </style>
   </defs>
 
-  <!-- ==================== LEFT: TESTER ==================== -->
+  <!-- ==================== LEFT: TESTER (4-A: Single 2-line Control Interface box) ==================== -->
   <g id="tester-box">
     <rect x="6" y="10" width="538" height="1338" fill="#FFFFFF" stroke="#000000" stroke-width="4" stroke-dasharray="14,10"/>
     <text x="40" y="75" class="sec">Tester</text>
 
     <!-- DMEM -->
-    <rect x="38" y="143" width="473" height="718" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
-    <text x="274.5" y="476" class="blk">DMEM</text>
-    <text x="274.5" y="553" class="sub">model, images</text>
+    <rect x="38" y="138" width="473" height="680" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="274.5" y="452" class="blk">DMEM</text>
+    <text x="274.5" y="528" class="sub">model, images</text>
 
     <!-- IMEM -->
-    <rect x="38" y="990" width="473" height="108" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
-    <text x="274.5" y="1062" class="blk">IMEM</text>
+    <rect x="38" y="880" width="473" height="114" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="274.5" y="954" class="blk">IMEM</text>
 
-    <!-- IMEM -> ISA Controller -->
-    <line x1="274.5" y1="1098" x2="274.5" y2="1161" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+    <!-- IMEM -> Control Interface -->
+    <line x1="274.5" y1="994" x2="274.5" y2="1084" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
 
-    <!-- ISA Controller -->
-    <rect x="38" y="1171" width="473" height="148" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
-    <text x="274.5" y="1234" class="blk">ISA Controller</text>
+    <!-- Single clean 2-line Control Interface box -->
+    <rect x="38" y="1096" width="473" height="222" fill="#F4F7FB" stroke="#1F497D" stroke-width="3.5"/>
+    <text x="274.5" y="1176" class="blk" style="font-size:48px;fill:#1F497D;">Control Interface</text>
+    <text x="274.5" y="1244" class="sub" style="font-size:38px;">owner · DMA</text>
+    <text x="274.5" y="1294" class="sub" style="font-size:38px;">Compute · ARGMAX</text>
   </g>
 
   <!-- ==================== RIGHT: ACCELERATOR TOP ==================== -->
@@ -44,52 +46,37 @@
     <rect x="612" y="10" width="2968" height="1338" fill="#DADCDF" stroke="#000000" stroke-width="4"/>
     <text x="658" y="75" class="sec">Accelerator Top</text>
 
-    <!-- DMA -->
     <g id="blk-dma">
       <rect x="676" y="452" width="256" height="213" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
       <text x="804" y="528" class="blk">DMA</text>
     </g>
 
-    <!-- Memory Wrapper -->
     <g id="blk-memory-wrapper">
       <rect x="1054" y="312" width="1014" height="852" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
       <text x="1098" y="374" class="sec">Memory Wrapper</text>
-
-      <!-- owner MUX -->
       <rect x="1098" y="416" width="84" height="702" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
       <text x="1156" y="767" class="wlbl" transform="rotate(-90 1156 767)">owner MUX</text>
-
-      <!-- Bias -->
       <rect x="1278" y="416" width="354" height="123" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
       <text x="1455" y="466" class="wlbl">Bias</text>
       <text x="1455" y="522" class="sub">163 × 32 b</text>
-
-      <!-- Buffer A -->
       <rect x="1278" y="578" width="354" height="123" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
       <text x="1455" y="628" class="wlbl">Buffer A</text>
       <text x="1455" y="684" class="sub">196 × 32 b</text>
-
-      <!-- Buffer B -->
       <rect x="1670" y="578" width="354" height="123" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
       <text x="1847" y="628" class="wlbl">Buffer B</text>
       <text x="1847" y="684" class="sub">128 × 32 b</text>
-
-      <!-- W0 ... W3 stacked 4 banks -->
       <rect x="1328" y="740" width="696" height="212" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
       <rect x="1311" y="756" width="696" height="212" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
       <rect x="1294" y="772" width="696" height="212" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
       <rect x="1278" y="788" width="696" height="212" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
       <text x="1626" y="882" class="wlbl">W0 ... W3</text>
       <text x="1626" y="942" class="sub">4 × 29,280 × 32 b</text>
-
       <text x="1496" y="1112" class="blk">Total 459.4 KiB</text>
     </g>
 
-    <!-- MAC Array -->
     <g id="blk-mac-array">
       <rect x="2363" y="543" width="424" height="424" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
       <text x="2575" y="616" class="blk">MAC Array</text>
-      <!-- 4x4 PE grid -->
       <g fill="#FFFFFF" stroke="#000000" stroke-width="2.5">
         <rect x="2464" y="722" width="46" height="46"/><rect x="2524" y="722" width="46" height="46"/><rect x="2584" y="722" width="46" height="46"/><rect x="2644" y="722" width="46" height="46"/>
         <rect x="2464" y="782" width="46" height="46"/><rect x="2524" y="782" width="46" height="46"/><rect x="2584" y="782" width="46" height="46"/><rect x="2644" y="782" width="46" height="46"/>
@@ -98,104 +85,85 @@
       </g>
     </g>
 
-    <!-- Accumulator & Postprocess -->
     <g id="blk-acc">
       <rect x="3000" y="424" width="473" height="543" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
       <text x="3236.5" y="575" class="blk">Accumulator</text>
       <text x="3236.5" y="646" class="blk">&amp; Postprocess</text>
     </g>
 
-    <!-- ARGMAX -->
     <g id="blk-argmax">
       <rect x="3028" y="60" width="424" height="157" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
       <text x="3240" y="126" class="blk">ARGMAX</text>
     </g>
 
-    <!-- GEMM Controller -->
     <g id="blk-gemm-ctrl">
       <rect x="2293" y="1054" width="1180" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
       <text x="2785" y="1137" class="blk">GEMM Controller</text>
     </g>
 
-    <!-- ==================== DATA PATH ARROWS ==================== -->
-    <!-- DMEM <-> DMA -->
+    <!-- Data Path Arrows -->
     <line x1="518" y1="559" x2="668" y2="559" stroke="#000000" stroke-width="5" marker-start="url(#arr-s)" marker-end="url(#arr)"/>
     <line x1="581" y1="578" x2="601" y2="540" stroke="#000000" stroke-width="3"/>
     <text x="591" y="534" class="sml">32</text>
 
-    <!-- DMA <-> Memory Wrapper -->
     <line x1="940" y1="559" x2="1046" y2="559" stroke="#000000" stroke-width="5" marker-start="url(#arr-s)" marker-end="url(#arr)"/>
     <line x1="985" y1="578" x2="1005" y2="540" stroke="#000000" stroke-width="3"/>
     <text x="995" y="534" class="sml">32</text>
 
-    <!-- Memory Wrapper -> ARGMAX -->
     <polyline points="1229,312 1229,138 3018,138" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
     <line x1="2112" y1="157" x2="2132" y2="119" stroke="#000000" stroke-width="3"/>
     <text x="2122" y="112" class="sml">32</text>
 
-    <!-- ARGMAX -> class -->
     <line x1="3452" y1="138" x2="3708" y2="138" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
     <line x1="3508" y1="157" x2="3528" y2="119" stroke="#000000" stroke-width="3"/>
     <text x="3518" y="196" class="sml">4</text>
     <text x="3650" y="109" class="lbl">class</text>
 
-    <!-- Accumulator -> Memory Wrapper (Output) -->
     <polyline points="3236,424 3236,257 1890,257 1890,302" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
     <line x1="2634" y1="276" x2="2654" y2="238" stroke="#000000" stroke-width="3"/>
     <text x="2420" y="220" class="lbl">Output</text>
     <text x="2644" y="232" class="sml">32</text>
 
-    <!-- Memory Wrapper -> Accumulator (Bias) -->
     <line x1="2068" y1="480" x2="2990" y2="480" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
     <line x1="2868" y1="499" x2="2888" y2="461" stroke="#000000" stroke-width="3"/>
     <text x="2190" y="451" class="lbl">Bias</text>
     <text x="2878" y="455" class="sml">32</text>
 
-    <!-- Memory Wrapper -> MAC Array (Input) -->
     <line x1="2068" y1="640" x2="2353" y2="640" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
     <line x1="2205" y1="659" x2="2225" y2="621" stroke="#000000" stroke-width="3"/>
     <text x="2215" y="601" class="lbl">Input</text>
     <text x="2215" y="698" class="sml">32</text>
 
-    <!-- Memory Wrapper -> MAC Array (Weight) -->
     <line x1="2068" y1="896" x2="2353" y2="896" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
     <line x1="2205" y1="915" x2="2225" y2="877" stroke="#000000" stroke-width="3"/>
     <text x="2215" y="857" class="lbl">Weight</text>
     <text x="2215" y="954" class="sml">4 × 32</text>
 
-    <!-- MAC Array -> Accumulator (Psum) -->
     <line x1="2787" y1="772" x2="2990" y2="772" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
     <line x1="2884" y1="791" x2="2904" y2="753" stroke="#000000" stroke-width="3"/>
     <text x="2894" y="741" class="lbl">Psum</text>
     <text x="2894" y="828" class="sml">4 × 32</text>
 
-    <!-- ==================== CONTROL DASHED LINES ==================== -->
-    <!-- Bottom bus: ISA Controller <-> DMA, Memory Wrapper (owner), GEMM Controller, ARGMAX -->
+    <!-- Control Dashed Lines -->
     <polyline points="520,1246 3524,1246 3524,292 3380,292 3380,227" fill="none" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-start="url(#arr-s)" marker-end="url(#arr)"/>
     <text x="1654" y="1308" class="sml">start, config, done</text>
 
-    <!-- Branch to DMA -->
     <circle cx="804" cy="1246" r="10" fill="#000000"/>
     <line x1="804" y1="1246" x2="804" y2="675" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
 
-    <!-- Branch to Memory Wrapper (owner) -->
     <circle cx="1140" cy="1246" r="10" fill="#000000"/>
     <line x1="1140" y1="1246" x2="1140" y2="1128" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
     <text x="1240" y="1215" class="sml">owner</text>
 
-    <!-- Branch to GEMM Controller -->
     <circle cx="2482" cy="1246" r="10" fill="#000000"/>
     <line x1="2482" y1="1246" x2="2482" y2="1194" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
 
-    <!-- GEMM Controller -> Memory Wrapper (addr) -->
     <line x1="2293" y1="1119" x2="2078" y2="1119" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
     <text x="2180" y="1096" class="sml">addr</text>
 
-    <!-- GEMM Controller -> MAC Array (valid) -->
     <line x1="2575" y1="1054" x2="2575" y2="977" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
     <text x="2658" y="1028" class="sml">valid</text>
 
-    <!-- GEMM Controller -> Accumulator (load) -->
     <line x1="3236" y1="1054" x2="3236" y2="977" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
     <text x="3312" y="1028" class="sml">load</text>
   </g>

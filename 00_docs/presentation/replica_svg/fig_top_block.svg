@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2103 1052" width="2103" height="1052">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#D96B0C"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec  { font-size: 52px; font-weight: 700; }
+      .grp  { font-size: 46px; font-weight: 700; text-anchor: start; }
+      .prm  { font-family: Consolas, 'Courier New', monospace; font-size: 38px; fill: #222222; text-anchor: start; }
+      .topb { font-size: 52px; font-weight: 700; text-anchor: middle; }
+      .topm { font-size: 42px; font-weight: 700; text-anchor: middle; }
+      .lbar { font-size: 38px; font-weight: 700; text-anchor: middle; fill: #FFFFFF; }
+      .foot { font-size: 40px; font-weight: 700; text-anchor: middle; fill: #1F497D; }
+    </style>
+  </defs>
+
+  <!-- Outer clean container -->
+  <rect x="4" y="4" width="2095" height="1044" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+  <text x="44" y="72" class="sec">Parallel Control Input → Accelerator Top</text>
+
+  <!-- Right side: Accelerator Top box -->
+  <rect x="1340" y="118" width="714" height="894" fill="#DADCDF" stroke="#000000" stroke-width="4"/>
+  <text x="1697" y="188" class="topb">Accelerator Top</text>
+
+  <!-- Vertical orange Latch bar at Top input boundary -->
+  <rect x="1356" y="346" width="118" height="638" fill="#F28C28" stroke="#000000" stroke-width="3"/>
+  <text x="1428" y="665" class="lbar" transform="rotate(-90 1428 665)">1-clk Latch on start</text>
+
+  <!-- Internal engine boxes inside Top -->
+  <rect x="1518" y="218" width="496" height="100" fill="#EBF3FB" stroke="#1F497D" stroke-width="3"/>
+  <text x="1766" y="282" class="topm" style="fill:#1F497D;">owner MUX</text>
+
+  <rect x="1518" y="370" width="496" height="164" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="1766" y="466" class="topm">DMA Controller</text>
+
+  <rect x="1518" y="576" width="496" height="196" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="1766" y="688" class="topm">GEMM Controller</text>
+
+  <rect x="1518" y="814" width="496" height="164" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="1766" y="910" class="topm">ARGMAX Engine</text>
+
+  <!-- ==================== 4 PARALLEL INPUT ARROWS ==================== -->
+  <!-- 1. owner -->
+  <rect x="44" y="206" width="994" height="124" fill="#EBF3FB" stroke="#1F497D" stroke-width="3"/>
+  <text x="78" y="260" class="grp" style="fill:#1F497D;">owner [1:0]</text>
+  <text x="78" y="308" class="prm">1: DMA · 2: Compute · 3: ARGMAX</text>
+  <line x1="1038" y1="268" x2="1508" y2="268" stroke="#1F497D" stroke-width="6" marker-end="url(#arr)"/>
+
+  <!-- 2. DMA -->
+  <rect x="44" y="376" width="994" height="152" fill="#F4F7FB" stroke="#000000" stroke-width="3"/>
+  <text x="78" y="438" class="grp">DMA  +  dma_start</text>
+  <text x="78" y="498" class="prm">src, dst, len, store</text>
+  <line x1="1038" y1="452" x2="1344" y2="452" stroke="#D96B0C" stroke-width="6" marker-end="url(#arr-o)"/>
+
+  <!-- 3. Compute -->
+  <rect x="44" y="572" width="994" height="204" fill="#F4F7FB" stroke="#000000" stroke-width="3"/>
+  <text x="78" y="636" class="grp">Compute  +  gemm_start</text>
+  <text x="78" y="694" class="prm">src0, src1, dst, bias</text>
+  <text x="78" y="746" class="prm">K, N  ·  ReLU, Out/Bias Shift</text>
+  <line x1="1038" y1="674" x2="1344" y2="674" stroke="#D96B0C" stroke-width="6" marker-end="url(#arr-o)"/>
+
+  <!-- 4. ARGMAX -->
+  <rect x="44" y="820" width="994" height="152" fill="#F4F7FB" stroke="#000000" stroke-width="3"/>
+  <text x="78" y="882" class="grp">ARGMAX  +  arg_start</text>
+  <text x="78" y="942" class="prm">src, len   →   class (4 b)</text>
+  <line x1="1038" y1="896" x2="1344" y2="896" stroke="#D96B0C" stroke-width="6" marker-end="url(#arr-o)"/>
+
+</svg>

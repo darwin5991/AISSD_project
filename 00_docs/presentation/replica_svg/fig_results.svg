@@ -45,7 +45,7 @@
   <!-- Box 3: RTL (XSim) -->
   <g id="box-rtl">
     <rect x="1394" y="13" width="705" height="282" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
-    <text x="1746.5" y="76" class="hdr">RTL (XSim)</text>
+    <text x="1746.5" y="76" class="hdr">RTL simulation</text>
     <text x="1746.5" y="185" class="big">99.29 %</text>
     <text x="1746.5" y="256" class="sub">9,929 / 10,000</text>
   </g>
