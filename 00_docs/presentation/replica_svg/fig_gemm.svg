@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3650 1016" width="3650" height="1016">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 56px; font-weight: 700; }
+      .blk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .lbl { font-size: 48px; font-weight: 700; text-anchor: end; }
+      .sml { font-size: 44px; font-weight: 400; text-anchor: middle; }
+      .clk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- ==================== LEFT: GEMM CONTROLLER ==================== -->
+  <g id="gemm-ctrl">
+    <rect x="4" y="24" width="1546" height="988" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+    <text x="48" y="96" class="sec">GEMM Controller</text>
+    <text x="228" y="182" class="sub">read_en = i &lt; Q</text>
+
+    <!-- Counter i -->
+    <rect x="82" y="220" width="292" height="166" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <polyline points="217,386 228,370 239,386" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="228" y="276" class="blk">i</text>
+    <text x="228" y="348" class="sub">0 ... Q</text>
+
+    <!-- Counter g -->
+    <rect x="82" y="586" width="292" height="166" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <polyline points="217,752 228,736 239,752" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="228" y="642" class="blk">g</text>
+    <text x="228" y="710" class="sub">0 ... G−1</text>
+
+    <!-- i -> g arrow (i = Q) -->
+    <line x1="228" y1="386" x2="228" y2="576" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="150" y="498" class="sub">i = Q</text>
+
+    <!-- i -> A_base adder -> Buffer A -->
+    <line x1="374" y1="303" x2="514" y2="303" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+    <circle cx="560" cy="303" r="36" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="560" y="319" style="font-size:48px;text-anchor:middle;">+</text>
+    <line x1="560" y1="196" x2="560" y2="258" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="560" y="182" class="sub">A_base</text>
+    <line x1="596" y1="303" x2="1624" y2="303" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="1062" y="280" class="sub">A_base + i</text>
+
+    <!-- W cursor -->
+    <text x="348" y="498" class="sub">W_base</text>
+    <line x1="444" y1="485" x2="672" y2="485" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+    <rect x="682" y="402" width="294" height="166" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <polyline points="818,568 829,552 840,568" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="829" y="458" class="blk">W cursor</text>
+    <text x="829" y="524" class="sub">+1 / read</text>
+    <line x1="976" y1="485" x2="1592" y2="485" stroke="#000000" stroke-width="5"/>
+    <text x="1282" y="462" class="sub">W_base + Qg + i</text>
+    <circle cx="1592" cy="485" r="10" fill="#000000"/>
+    <polyline points="1624,414 1592,414 1592,556 1624,556" fill="none" stroke="#000000" stroke-width="4"/>
+    <line x1="1592" y1="414" x2="1626" y2="414" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="1592" y1="461" x2="1626" y2="461" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="1592" y1="509" x2="1626" y2="509" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="1592" y1="556" x2="1626" y2="556" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+
+    <!-- g -> B_base adder -> Bias -->
+    <line x1="374" y1="669" x2="514" y2="669" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+    <circle cx="560" cy="669" r="36" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="560" y="685" style="font-size:48px;text-anchor:middle;">+</text>
+    <line x1="560" y1="572" x2="560" y2="624" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="560" y="560" class="sub">B_base</text>
+    <line x1="596" y1="669" x2="1624" y2="669" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="1062" y="646" class="sub">B_base + g</text>
+
+    <!-- Delay shift register +1..+6 -->
+    <polyline points="228,752 228,822 464,822" fill="none" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+    <text x="352" y="796" class="sub">g</text>
+    <polyline points="82,303 44,303 44,900 464,900" fill="none" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+    <text x="252" y="952" class="sub">i = Q−1</text>
+
+    <!-- 6 pipeline delay boxes: x=474..1110 (106px each), y=800..930 -->
+    <g id="delay-pipe">
+      <rect x="474" y="800" width="106" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="527" y="880" class="sub">+1</text><polyline points="517,930 527,914 537,930" fill="none" stroke="#000000" stroke-width="2.5"/>
+      <rect x="580" y="800" width="106" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="633" y="880" class="sub">+2</text><polyline points="623,930 633,914 643,930" fill="none" stroke="#000000" stroke-width="2.5"/>
+      <rect x="686" y="800" width="106" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="739" y="880" class="sub">+3</text><polyline points="729,930 739,914 749,930" fill="none" stroke="#000000" stroke-width="2.5"/>
+      <rect x="792" y="800" width="106" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="845" y="880" class="sub">+4</text><polyline points="835,930 845,914 855,930" fill="none" stroke="#000000" stroke-width="2.5"/>
+      <rect x="898" y="800" width="106" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="951" y="880" class="sub">+5</text><polyline points="941,930 951,914 961,930" fill="none" stroke="#000000" stroke-width="2.5"/>
+      <rect x="1004" y="800" width="106" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="1057" y="880" class="sub">+6</text><polyline points="1047,930 1057,914 1067,930" fill="none" stroke="#000000" stroke-width="2.5"/>
+    </g>
+
+    <!-- +6 -> O_base adder -> Buffer B -->
+    <circle cx="1168" cy="822" r="36" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1168" y="838" style="font-size:48px;text-anchor:middle;">+</text>
+    <line x1="1110" y1="822" x2="1124" y2="822" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="1168" y1="730" x2="1168" y2="778" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="1168" y="718" class="sub">O_base</text>
+    <line x1="1204" y1="822" x2="1624" y2="822" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="1392" y="798" class="sub">O_base + g</text>
+
+    <!-- out_we dashed -->
+    <line x1="1110" y1="900" x2="1624" y2="900" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
+    <text x="1384" y="880" class="sub">out_we</text>
+
+    <!-- result_load, bias_load dashed -->
+    <polyline points="951,930 951,986 1624,986" fill="none" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
+    <text x="1282" y="974" class="sub">result_load, bias_load</text>
+
+    <!-- Right target memory blocks -->
+    <rect x="1634" y="268" width="258" height="72" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="1763" y="320" class="blk">Buffer A</text>
+    <rect x="1634" y="391" width="258" height="47" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="1763" y="431" class="blk">W0</text>
+    <rect x="1634" y="438" width="258" height="47" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="1763" y="478" class="blk">W1</text>
+    <rect x="1634" y="485" width="258" height="47" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="1763" y="525" class="blk">W2</text>
+    <rect x="1634" y="532" width="258" height="47" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="1763" y="572" class="blk">W3</text>
+    <rect x="1634" y="633" width="258" height="72" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="1763" y="685" class="blk">Bias</text>
+    <rect x="1634" y="794" width="258" height="132" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="1763" y="876" class="blk">Buffer B</text>
+    <rect x="1634" y="952" width="258" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="1763" y="998" class="blk">Acc</text>
+  </g>
+
+  <!-- ==================== RIGHT: TIMING DIAGRAM ==================== -->
+  <g id="timing-wave">
+    <!-- 8 clock columns: R-1..R+6, start x=2316, col width=165.5 -->
+    <!-- R+5 highlight band (col index 6: x=3309..3474.5) -->
+    <rect x="3309" y="94" width="165.5" height="812" fill="#FCE3CA" stroke="#F28C28" stroke-width="6"/>
+
+    <!-- Vertical subtle clock grid lines -->
+    <g stroke="#D0D3D8" stroke-width="2" stroke-dasharray="4,4">
+      <line x1="2316" y1="100" x2="2316" y2="900"/>
+      <line x1="2481.5" y1="100" x2="2481.5" y2="900"/>
+      <line x1="2647" y1="100" x2="2647" y2="900"/>
+      <line x1="2812.5" y1="100" x2="2812.5" y2="900"/>
+      <line x1="2978" y1="100" x2="2978" y2="900"/>
+      <line x1="3143.5" y1="100" x2="3143.5" y2="900"/>
+      <line x1="3309" y1="100" x2="3309" y2="900"/>
+      <line x1="3474.5" y1="100" x2="3474.5" y2="900"/>
+    </g>
+
+    <!-- Column headers -->
+    <text x="2398.7" y="70" class="clk">R−1</text>
+    <text x="2564.2" y="70" class="clk">R</text>
+    <text x="2729.7" y="70" class="clk">R+1</text>
+    <text x="2895.2" y="70" class="clk">R+2</text>
+    <text x="3060.7" y="70" class="clk">R+3</text>
+    <text x="3226.2" y="70" class="clk">R+4</text>
+    <text x="3391.7" y="70" class="clk">R+5</text>
+    <text x="3557.2" y="70" class="clk">R+6</text>
+
+    <!-- Row labels -->
+    <text x="2276" y="176" class="lbl">i</text>
+    <text x="2276" y="310" class="lbl">read_en</text>
+    <text x="2276" y="446" class="lbl">psum_valid</text>
+    <text x="2276" y="582" class="lbl">result_load</text>
+    <text x="2276" y="718" class="lbl">bias_load</text>
+    <text x="2276" y="854" class="lbl">out_we</text>
+
+    <!-- Row 1: i bus hexagons (y=130..190, mid=160) -->
+    <g fill="#FFFFFF" stroke="#000000" stroke-width="4">
+      <polygon points="2316,160 2332,130 2465.5,130 2481.5,160 2465.5,190 2332,190"/>
+      <polygon points="2481.5,160 2497.5,130 2631,130 2647,160 2631,190 2497.5,190"/>
+      <polygon points="2647,160 2663,130 2796.5,130 2812.5,160 2796.5,190 2663,190"/>
+      <polygon points="2812.5,160 2828.5,130 2962,130 2978,160 2962,190 2828.5,190"/>
+      <polygon points="2978,160 2994,130 3127.5,130 3143.5,160 3127.5,190 2994,190"/>
+      <polygon points="3143.5,160 3159.5,130 3293,130 3309,160 3293,190 3159.5,190"/>
+      <polygon points="3309,160 3325,130 3458.5,130 3474.5,160 3458.5,190 3325,190"/>
+      <polygon points="3474.5,160 3490.5,130 3624,130 3640,160 3624,190 3490.5,190"/>
+    </g>
+    <text x="2398.7" y="176" class="sub">Q−2</text>
+    <text x="2564.2" y="176" class="sub">Q−1</text>
+    <text x="2729.7" y="176" class="sub">Q</text>
+    <text x="2895.2" y="176" class="sub">0</text>
+    <text x="3060.7" y="176" class="sub">1</text>
+    <text x="3226.2" y="176" class="sub">2</text>
+    <text x="3391.7" y="176" class="sub">3</text>
+    <text x="3557.2" y="176" class="sub">4</text>
+
+    <!-- Waveforms (high=rowY-38, low=rowY+20) -->
+    <!-- read_en: high except R+1 -->
+    <polyline points="2316,266 2647,266 2647,326 2812.5,326 2812.5,266 3640,266" fill="none" stroke="#000000" stroke-width="5"/>
+
+    <!-- psum_valid: high except R+5 -->
+    <polyline points="2316,402 3309,402 3309,462 3474.5,462 3474.5,402 3640,402" fill="none" stroke="#000000" stroke-width="5"/>
+
+    <!-- 4 clk dashed arrow from R+1 read_en drop to R+5 psum_valid drop -->
+    <line x1="2732" y1="336" x2="3386" y2="452" stroke="#000000" stroke-width="4" stroke-dasharray="12,8" marker-end="url(#arr)"/>
+    <text x="3068" y="370" style="font-size:44px;font-weight:700;text-anchor:middle;" transform="rotate(10 3068 370)">4 clk</text>
+
+    <!-- result_load: pulse at R+5 -->
+    <polyline points="2316,598 3309,598 3309,538 3474.5,538 3474.5,598 3640,598" fill="none" stroke="#000000" stroke-width="5"/>
+
+    <!-- bias_load: pulse at R+5 -->
+    <polyline points="2316,734 3309,734 3309,674 3474.5,674 3474.5,734 3640,734" fill="none" stroke="#000000" stroke-width="5"/>
+
+    <!-- out_we: pulse at R+6 -->
+    <polyline points="2316,870 3474.5,870 3474.5,810 3640,810" fill="none" stroke="#000000" stroke-width="5"/>
+  </g>
+</svg>

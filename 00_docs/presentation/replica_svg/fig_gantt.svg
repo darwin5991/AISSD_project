@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3348 679" width="3348" height="679">
+  <defs>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .ylbl { font-size: 48px; font-weight: 700; text-anchor: end; }
+      .xlbl { font-size: 48px; font-weight: 400; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Vertical date grid lines (every 7 days = 429.5px from x=944) -->
+  <g stroke="#B8BDC4" stroke-width="2.5">
+    <line x1="944"  y1="10" x2="944"  y2="594"/>
+    <line x1="1374" y1="10" x2="1374" y2="594"/>
+    <line x1="1803" y1="10" x2="1803" y2="594"/>
+    <line x1="2233" y1="10" x2="2233" y2="594"/>
+    <line x1="2663" y1="10" x2="2663" y2="594"/>
+    <line x1="3092" y1="10" x2="3092" y2="594"/>
+  </g>
+
+  <!-- X-axis line -->
+  <line x1="944" y1="594" x2="3340" y2="594" stroke="#000000" stroke-width="3.5"/>
+
+  <!-- Y-axis task labels -->
+  <g id="gantt-labels">
+    <text x="892" y="64"  class="ylbl">Architecture, quantization</text>
+    <text x="892" y="126" class="ylbl">GEMM Controller, Top</text>
+    <text x="892" y="188" class="ylbl">Memory Wrapper</text>
+    <text x="892" y="250" class="ylbl">Accumulator &amp; Postprocess, ARGMAX</text>
+    <text x="892" y="312" class="ylbl">MAC Array, DMA</text>
+    <text x="892" y="374" class="ylbl">Integration</text>
+    <text x="892" y="436" class="ylbl">Final core, BMG SRAM</text>
+    <text x="892" y="498" class="ylbl">Final implementation</text>
+    <text x="892" y="560" class="ylbl">Final presentation</text>
+  </g>
+
+  <!-- Navy Gantt bars (#1F4E79) -->
+  <g id="gantt-bars" fill="#1F4E79">
+    <rect x="944"  y="30"  width="247" height="36"/>
+    <rect x="1191" y="92"  width="736" height="36"/>
+    <rect x="1191" y="154" width="736" height="36"/>
+    <rect x="1191" y="216" width="736" height="36"/>
+    <rect x="1191" y="278" width="736" height="36"/>
+    <rect x="1868" y="340" width="428" height="36"/>
+    <rect x="2296" y="402" width="617" height="36"/>
+    <rect x="2913" y="464" width="245" height="36"/>
+    <rect x="3158" y="526" width="182" height="36"/>
+  </g>
+
+  <!-- X-axis dates -->
+  <g id="gantt-dates">
+    <text x="944"  y="658" class="xlbl">11/2</text>
+    <text x="1374" y="658" class="xlbl">11/9</text>
+    <text x="1803" y="658" class="xlbl">11/16</text>
+    <text x="2233" y="658" class="xlbl">11/23</text>
+    <text x="2663" y="658" class="xlbl">11/30</text>
+    <text x="3092" y="658" class="xlbl">12/7</text>
+  </g>
+</svg>

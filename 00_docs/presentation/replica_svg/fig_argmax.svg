@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1406 780" width="1406" height="780">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 58px; font-weight: 700; }
+      .blk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 48px; font-weight: 400; text-anchor: middle; }
+      .lbl { font-size: 48px; font-weight: 700; }
+      .sml { font-size: 46px; font-weight: 400; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Main container -->
+  <rect x="172" y="2" width="1010" height="776" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+  <text x="218" y="62" class="sec">ARGMAX</text>
+
+  <!-- Compare (>) signed -->
+  <rect x="700" y="112" width="312" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="856" y="160" class="blk">Compare (&gt;)</text>
+  <text x="856" y="218" class="sub">signed</text>
+
+  <!-- Byte Select -->
+  <rect x="255" y="298" width="308" height="114" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="409" y="368" class="blk">Byte Select</text>
+
+  <!-- Max Value / Best Index stacked reg -->
+  <rect x="780" y="295" width="284" height="120" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="922" y="370" class="blk">Max Value</text>
+  <rect x="780" y="415" width="284" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="911,533 922,516 933,533" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="922" y="486" class="blk">Best Index</text>
+
+  <!-- Word input -->
+  <line x1="0" y1="355" x2="245" y2="355" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="204" y1="373" x2="224" y2="337" stroke="#000000" stroke-width="3"/>
+  <text x="16" y="331" class="lbl">Word</text>
+  <text x="214" y="331" class="sml">32</text>
+
+  <!-- Index input -> Best Index + branch to Byte Select -->
+  <line x1="0" y1="474" x2="770" y2="474" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+  <line x1="204" y1="492" x2="224" y2="456" stroke="#000000" stroke-width="3"/>
+  <text x="16" y="450" class="lbl">Index</text>
+  <text x="214" y="450" class="sml">4</text>
+  <circle cx="409" cy="474" r="10" fill="#000000"/>
+  <line x1="409" y1="474" x2="409" y2="422" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+  <text x="478" y="454" class="sml">[1:0]</text>
+
+  <!-- Byte Select -> Max Value + branch to Compare -->
+  <line x1="563" y1="355" x2="770" y2="355" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="687" y1="373" x2="707" y2="337" stroke="#000000" stroke-width="3"/>
+  <text x="697" y="331" class="sml">8</text>
+  <circle cx="614" cy="355" r="10" fill="#000000"/>
+  <polyline points="614,355 614,202 690,202" fill="none" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+
+  <!-- Max Value feedback -> Compare -->
+  <polyline points="1064,355 1122,355 1122,86 656,86 656,152 690,152" fill="none" stroke="#000000" stroke-width="4.5" marker-end="url(#arr)"/>
+
+  <!-- Compare -> Max Value (update dashed) -->
+  <line x1="922" y1="242" x2="922" y2="286" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="822" y="280" class="sml">update</text>
+
+  <!-- Best Index -> class output -->
+  <line x1="1064" y1="474" x2="1226" y2="474" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="1117" y1="492" x2="1137" y2="456" stroke="#000000" stroke-width="3"/>
+  <text x="1127" y="450" class="sml">4</text>
+  <text x="1266" y="489" class="lbl">class</text>
+
+  <!-- Bottom 13 clk timeline -->
+  <text x="668" y="601" class="blk">13 clk</text>
+  <path d="M 208,650 Q 208,636 234,636 L 642,636 Q 668,636 668,618 Q 668,636 694,636 L 1102,636 Q 1128,636 1128,650" fill="none" stroke="#000000" stroke-width="4"/>
+
+  <!-- 13 boxes: x=208..1128 (width 920 / 13 = 70.77px each), y=661..731 -->
+  <g id="timeline-13">
+    <rect x="208"   y="661" width="70.8" height="70" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="243.4" y="712" class="sub">rd</text>
+    <rect x="278.8" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="314.2" y="712" class="sub">0</text>
+    <rect x="349.6" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="385.0" y="712" class="sub">1</text>
+    <rect x="420.4" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="455.8" y="712" class="sub">2</text>
+    <rect x="491.2" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="526.6" y="712" class="sub">3</text>
+    <rect x="562.0" y="661" width="70.8" height="70" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="597.4" y="712" class="sub">rd</text>
+    <rect x="632.8" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="668.2" y="712" class="sub">4</text>
+    <rect x="703.6" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="739.0" y="712" class="sub">5</text>
+    <rect x="774.4" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="809.8" y="712" class="sub">6</text>
+    <rect x="845.2" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="880.6" y="712" class="sub">7</text>
+    <rect x="916.0" y="661" width="70.8" height="70" fill="#A9CDEF" stroke="#000000" stroke-width="3"/><text x="951.4" y="712" class="sub">rd</text>
+    <rect x="986.8" y="661" width="70.8" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="1022.2" y="712" class="sub">8</text>
+    <rect x="1057.6" y="661" width="70.4" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="3"/><text x="1092.8" y="712" class="sub">9</text>
+  </g>
+</svg>

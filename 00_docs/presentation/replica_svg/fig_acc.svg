@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3579 780" width="3579" height="780">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 56px; font-weight: 700; }
+      .blk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .lbl { font-size: 48px; font-weight: 700; }
+      .sml { font-size: 46px; font-weight: 400; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Main container -->
+  <rect x="346" y="4" width="2920" height="772" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+  <text x="392" y="64" class="sec">Accumulator &amp; Postprocess Lane</text>
+
+  <!-- Postprocess dashed box -->
+  <rect x="1958" y="216" width="1172" height="288" fill="none" stroke="#000000" stroke-width="3" stroke-dasharray="12,8"/>
+  <text x="2958" y="274" class="blk">Postprocess</text>
+
+  <!-- Left inputs: Bias & Partial Sum -->
+  <line x1="0" y1="336" x2="454" y2="336" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="215" y1="354" x2="235" y2="318" stroke="#000000" stroke-width="3"/>
+  <text x="16" y="314" class="lbl">Bias</text>
+  <text x="225" y="314" class="sml">8</text>
+
+  <line x1="0" y1="556" x2="708" y2="556" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="523" y1="574" x2="543" y2="538" stroke="#000000" stroke-width="3"/>
+  <text x="16" y="534" class="lbl">Partial Sum</text>
+  <text x="533" y="534" class="sml">32</text>
+
+  <!-- Bias Align -->
+  <rect x="466" y="268" width="390" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="661" y="318" class="blk">Bias Align</text>
+  <text x="661" y="380" class="sub">sign ext + shift</text>
+  <line x1="661" y1="150" x2="661" y2="258" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="661" y="132" class="sml">bias_shift</text>
+
+  <!-- Bias Align -> MUX -->
+  <line x1="856" y1="336" x2="946" y2="336" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="890" y1="354" x2="910" y2="318" stroke="#000000" stroke-width="3"/>
+  <text x="900" y="314" class="sml">32</text>
+
+  <!-- Adder circle -->
+  <circle cx="756" cy="556" r="38" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="756" y="572" style="font-size:48px;text-anchor:middle;">+</text>
+  <polyline points="794,556 900,556 900,432 946,432" fill="none" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- MUX trapezoid -->
+  <polygon points="956,288 1038,328 1038,440 956,480" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <line x1="997" y1="150" x2="997" y2="300" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="997" y="132" class="sml">bias_load</text>
+  <line x1="1038" y1="384" x2="1094" y2="384" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- Accumulator Reg -->
+  <rect x="1104" y="312" width="332" height="144" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="1259,456 1270,440 1281,456" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="1270" y="392" class="blk">Accumulator</text>
+
+  <!-- Accumulator -> Result + Feedback -->
+  <line x1="1436" y1="384" x2="1590" y2="384" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <circle cx="1490" cy="384" r="10" fill="#000000"/>
+  <line x1="1540" y1="402" x2="1560" y2="366" stroke="#000000" stroke-width="3"/>
+  <text x="1550" y="362" class="sml">32</text>
+
+  <!-- Feedback loop -->
+  <polyline points="1490,384 1490,692 756,692 756,604" fill="none" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="1113" y1="710" x2="1133" y2="674" stroke="#000000" stroke-width="3"/>
+  <text x="1123" y="750" class="sml">32</text>
+
+  <!-- Result Reg (ORANGE) -->
+  <rect x="1600" y="312" width="284" height="144" fill="#F28C28" stroke="#000000" stroke-width="3"/>
+  <polyline points="1731,456 1742,440 1753,456" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="1742" y="392" class="blk">Result</text>
+  <line x1="1742" y1="150" x2="1742" y2="302" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="1742" y="132" class="sml">result_load</text>
+
+  <!-- Result -> ReLU -->
+  <line x1="1884" y1="384" x2="1994" y2="384" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <rect x="2005" y="312" width="236" height="144" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="2123" y="398" class="blk">ReLU</text>
+  <line x1="2123" y1="150" x2="2123" y2="302" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="2123" y="132" class="sml">relu_en</text>
+
+  <!-- ReLU -> Arith. Right Shift -->
+  <line x1="2241" y1="384" x2="2310" y2="384" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <rect x="2321" y="312" width="356" height="144" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="2499" y="370" class="blk">Arith. Right</text>
+  <text x="2499" y="428" class="blk">Shift</text>
+  <line x1="2499" y1="150" x2="2499" y2="302" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="2499" y="132" class="sml">output_shift</text>
+
+  <!-- Shift -> Saturation -->
+  <line x1="2677" y1="384" x2="2744" y2="384" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <rect x="2755" y="312" width="342" height="144" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="2926" y="366" class="blk">Saturation</text>
+  <text x="2926" y="426" class="sub">[−128, 127]</text>
+
+  <!-- Output -->
+  <line x1="3097" y1="384" x2="3356" y2="384" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="3192" y1="402" x2="3212" y2="366" stroke="#000000" stroke-width="3"/>
+  <text x="3202" y="362" class="sml">8</text>
+  <text x="3396" y="400" class="lbl">Output</text>
+
+  <!-- Bottom curly brace: 1 clock -->
+  <path d="M 1958,530 Q 1958,546 1986,546 L 2516,546 Q 2544,546 2544,564 Q 2544,546 2572,546 L 3102,546 Q 3130,546 3130,530" fill="none" stroke="#000000" stroke-width="4"/>
+  <text x="2544" y="630" class="blk">1 clock</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1495 513" width="1495" height="513">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; text-anchor: middle; }
+      .b { font-size: 48px; font-weight: 700; }
+      .r { font-size: 46px; font-weight: 400; }
+    </style>
+  </defs>
+
+  <!-- 1. H x W x C stacked input feature map -->
+  <g id="ifmap">
+    <text x="145" y="110" class="b">H <tspan font-weight="400">×</tspan> W <tspan font-weight="400">×</tspan> C</text>
+    <!-- 2 back channel planes -->
+    <rect x="57" y="142" width="212" height="212" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <rect x="40" y="159" width="212" height="212" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <!-- Front 5x5 plane (x=24..236, y=176..388, cell=42.4px) -->
+    <rect x="24" y="176" width="212" height="212" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <!-- Top-left 3x3 highlighted window -->
+    <rect x="24" y="176" width="127.2" height="127.2" fill="#A9CDEF"/>
+    <g stroke="#000000" stroke-width="2">
+      <line x1="66.4" y1="176" x2="66.4" y2="388"/><line x1="108.8" y1="176" x2="108.8" y2="388"/>
+      <line x1="151.2" y1="176" x2="151.2" y2="388"/><line x1="193.6" y1="176" x2="193.6" y2="388"/>
+      <line x1="24" y1="218.4" x2="236" y2="218.4"/><line x1="24" y1="260.8" x2="236" y2="260.8"/>
+      <line x1="24" y1="303.2" x2="236" y2="303.2"/><line x1="24" y1="345.6" x2="236" y2="345.6"/>
+    </g>
+    <rect x="24" y="176" width="127.2" height="127.2" fill="none" stroke="#000000" stroke-width="7"/>
+  </g>
+
+  <!-- im2col arrow -->
+  <g id="arrow-im2col">
+    <text x="402" y="148" class="b">im2col</text>
+    <line x1="302" y1="174" x2="492" y2="174" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <text x="402" y="232" class="r">3 × LOAD</text>
+  </g>
+
+  <!-- 2. H'W' x 9C matrix (9 cols x 5 rows: x=528..906, cellW=42, y=156..366, cellH=42) -->
+  <g id="mat-im2col">
+    <text x="717" y="114" class="b">H′W′ <tspan font-weight="400">×</tspan> 9C</text>
+    <rect x="528" y="156" width="378" height="210" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <rect x="528" y="156" width="378" height="42" fill="#A9CDEF"/>
+    <g stroke="#000000" stroke-width="2">
+      <line x1="570" y1="156" x2="570" y2="366"/><line x1="612" y1="156" x2="612" y2="366"/>
+      <line x1="696" y1="156" x2="696" y2="366"/><line x1="738" y1="156" x2="738" y2="366"/>
+      <line x1="822" y1="156" x2="822" y2="366"/><line x1="864" y1="156" x2="864" y2="366"/>
+      <line x1="528" y1="198" x2="906" y2="198"/><line x1="528" y1="240" x2="906" y2="240"/>
+      <line x1="528" y1="282" x2="906" y2="282"/><line x1="528" y1="324" x2="906" y2="324"/>
+    </g>
+    <!-- Channel group thick dividers -->
+    <line x1="654" y1="156" x2="654" y2="366" stroke="#000000" stroke-width="5"/>
+    <line x1="780" y1="156" x2="780" y2="366" stroke="#000000" stroke-width="5"/>
+    <rect x="528" y="156" width="378" height="42" fill="none" stroke="#000000" stroke-width="7"/>
+  </g>
+
+  <!-- Multiply symbol -->
+  <g stroke="#000000" stroke-width="5">
+    <line x1="934" y1="238" x2="982" y2="286"/>
+    <line x1="982" y1="238" x2="934" y2="286"/>
+  </g>
+
+  <!-- 3. 9C x N weight matrix -->
+  <g id="mat-w">
+    <text x="1090" y="61" class="b">9C <tspan font-weight="400">×</tspan> N</text>
+    <rect x="1006" y="90" width="169" height="380" fill="#D0E4F7" stroke="#000000" stroke-width="4"/>
+  </g>
+
+  <!-- Equals symbol -->
+  <g stroke="#000000" stroke-width="7">
+    <line x1="1200" y1="252" x2="1248" y2="252"/>
+    <line x1="1200" y1="274" x2="1248" y2="274"/>
+  </g>
+
+  <!-- 4. H'W' x N output matrix (4 cols x 5 rows: x=1272..1440, cell=42) -->
+  <g id="mat-out">
+    <text x="1356" y="114" class="b">H′W′ <tspan font-weight="400">×</tspan> N</text>
+    <rect x="1272" y="156" width="168" height="210" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <rect x="1272" y="156" width="168" height="42" fill="#A9CDEF"/>
+    <g stroke="#000000" stroke-width="2">
+      <line x1="1314" y1="156" x2="1314" y2="366"/><line x1="1356" y1="156" x2="1356" y2="366"/><line x1="1398" y1="156" x2="1398" y2="366"/>
+      <line x1="1272" y1="198" x2="1440" y2="198"/><line x1="1272" y1="240" x2="1440" y2="240"/>
+      <line x1="1272" y1="282" x2="1440" y2="282"/><line x1="1272" y1="324" x2="1440" y2="324"/>
+    </g>
+    <rect x="1272" y="156" width="168" height="42" fill="none" stroke="#000000" stroke-width="7"/>
+
+    <!-- Downward arrow -->
+    <line x1="1474" y1="176" x2="1474" y2="338" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <text x="1356" y="432" class="b">H′W′ <tspan font-weight="400">×</tspan></text>
+    <text x="1356" y="489" class="b">EXEC</text>
+  </g>
+</svg>

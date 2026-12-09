@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2150 1335" width="2150" height="1335">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 12 10" refX="2" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M12,0 L0,5 L12,10 Z" fill="#000000"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#F28C28"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 56px; font-weight: 700; }
+      .blk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .lbl { font-size: 48px; font-weight: 700; }
+      .sml { font-size: 46px; font-weight: 400; }
+    </style>
+  </defs>
+
+  <!-- Main Memory Wrapper gray container -->
+  <rect x="342" y="4" width="1456" height="1327" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+  <text x="378" y="64" class="sec">Memory Wrapper</text>
+
+  <!-- bank addr[19:17] -->
+  <rect x="385" y="250" width="284" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="527" y="302" class="blk">bank</text>
+  <text x="527" y="362" class="sub">addr[19:17]</text>
+
+  <!-- owner MUX -->
+  <rect x="720" y="166" width="120" height="1100" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="796" y="716" class="blk" transform="rotate(-90 796 716)">owner MUX</text>
+
+  <!-- owner dashed input -->
+  <line x1="780" y1="112" x2="780" y2="158" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="815" y="150" class="sml">owner</text>
+
+  <!-- 7 SRAM Banks -->
+  <g id="sram-banks">
+    <!-- Buffer A -->
+    <rect x="1064" y="182" width="378" height="124" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="1253" y="230" class="blk">Buffer A</text>
+    <text x="1253" y="288" class="sub">196 × 32 b</text>
+
+    <!-- Buffer B -->
+    <rect x="1064" y="322" width="378" height="124" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="1253" y="370" class="blk">Buffer B</text>
+    <text x="1253" y="428" class="sub">128 × 32 b</text>
+
+    <!-- W0..W3 -->
+    <rect x="1064" y="498" width="378" height="124" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="1253" y="546" class="blk">W0</text>
+    <text x="1253" y="604" class="sub">29,280 × 32 b</text>
+
+    <rect x="1064" y="642" width="378" height="124" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="1253" y="690" class="blk">W1</text>
+    <text x="1253" y="748" class="sub">29,280 × 32 b</text>
+
+    <rect x="1064" y="784" width="378" height="124" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="1253" y="832" class="blk">W2</text>
+    <text x="1253" y="890" class="sub">29,280 × 32 b</text>
+
+    <rect x="1064" y="926" width="378" height="124" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="1253" y="974" class="blk">W3</text>
+    <text x="1253" y="1032" class="sub">29,280 × 32 b</text>
+
+    <!-- Bias -->
+    <rect x="1064" y="1102" width="378" height="124" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="1253" y="1150" class="blk">Bias</text>
+    <text x="1253" y="1208" class="sub">163 × 32 b</text>
+  </g>
+
+  <!-- Two output MUX trapezoids (ARGMAX & GEMM) -->
+  <polygon points="1540,86 1618,124 1618,198 1540,236" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polygon points="1540,278 1618,316 1618,390 1540,428" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+
+  <!-- arg_bank & buf_sel -->
+  <line x1="1580" y1="54" x2="1580" y2="98" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="1552" y="78" class="sml" text-anchor="end">arg_bank</text>
+  <line x1="1580" y1="472" x2="1580" y2="416" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+  <text x="1605" y="472" class="sml">buf_sel</text>
+
+  <!-- Left external ports -->
+  <!-- DMA <-> bank -->
+  <line x1="14" y1="320" x2="375" y2="320" stroke="#000000" stroke-width="5.5" marker-start="url(#arr-s)" marker-end="url(#arr)"/>
+  <line x1="278" y1="338" x2="298" y2="302" stroke="#000000" stroke-width="3"/>
+  <text x="16" y="298" class="lbl">DMA</text>
+  <text x="288" y="298" class="sml" text-anchor="middle">32</text>
+  <!-- bank -> owner MUX -->
+  <line x1="669" y1="320" x2="710" y2="320" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- Output -> owner MUX -->
+  <line x1="0" y1="556" x2="710" y2="556" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="415" y1="574" x2="435" y2="538" stroke="#000000" stroke-width="3"/>
+  <text x="16" y="524" class="lbl">Output</text>
+  <text x="425" y="534" class="sml" text-anchor="middle">32</text>
+
+  <!-- Controller addr -->
+  <line x1="0" y1="792" x2="710" y2="792" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
+  <text x="16" y="768" class="sml">Controller addr</text>
+
+  <!-- ARGMAX addr -->
+  <line x1="0" y1="1028" x2="710" y2="1028" stroke="#000000" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#arr)"/>
+  <text x="16" y="1004" class="sml">ARGMAX addr</text>
+
+  <!-- owner MUX -> Buffer A, B, Bias -->
+  <line x1="840" y1="244" x2="1054" y2="244" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <line x1="840" y1="384" x2="1054" y2="384" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <line x1="840" y1="1164" x2="1054" y2="1164" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+
+  <!-- ORANGE shared address bus: owner MUX -> W0..W3 -->
+  <line x1="840" y1="774" x2="968" y2="774" stroke="#F28C28" stroke-width="6.5"/>
+  <line x1="892" y1="792" x2="912" y2="756" stroke="#000000" stroke-width="3"/>
+  <text x="902" y="750" class="sml" text-anchor="middle">15</text>
+  <polyline points="1054,560 968,560 968,988 1054,988" fill="none" stroke="#F28C28" stroke-width="6.5"/>
+  <line x1="968" y1="560" x2="1054" y2="560" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <line x1="968" y1="704" x2="1054" y2="704" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <line x1="968" y1="846" x2="1054" y2="846" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <line x1="968" y1="988" x2="1054" y2="988" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <circle cx="968" cy="704" r="10" fill="#F28C28"/>
+  <circle cx="968" cy="774" r="10" fill="#F28C28"/>
+  <circle cx="968" cy="846" r="10" fill="#F28C28"/>
+
+  <!-- Buffer A / B -> two output MUXes -->
+  <!-- Buffer A (y=244) splits to top MUX top-in (y=124) and bottom MUX top-in (y=314) -->
+  <line x1="1442" y1="244" x2="1488" y2="244" stroke="#000000" stroke-width="4"/>
+  <circle cx="1488" cy="244" r="10" fill="#000000"/>
+  <polyline points="1488,244 1488,124 1532,124" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <polyline points="1488,244 1488,314 1532,314" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+
+  <!-- Buffer B (y=384) splits to top MUX bot-in (y=196) and bottom MUX bot-in (y=384) -->
+  <line x1="1442" y1="384" x2="1532" y2="384" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <circle cx="1518" cy="384" r="10" fill="#000000"/>
+  <polyline points="1518,384 1518,196 1532,196" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+
+  <!-- Right outputs -->
+  <!-- ARGMAX output -->
+  <line x1="1618" y1="161" x2="1802" y2="161" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="1696" y1="179" x2="1716" y2="143" stroke="#000000" stroke-width="3"/>
+  <text x="1706" y="138" class="sml" text-anchor="middle">32</text>
+  <text x="1844" y="178" class="lbl">ARGMAX</text>
+
+  <!-- GEMM Input output -->
+  <line x1="1618" y1="352" x2="1802" y2="352" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="1696" y1="370" x2="1716" y2="334" stroke="#000000" stroke-width="3"/>
+  <text x="1706" y="328" class="sml" text-anchor="middle">32</text>
+
+  <!-- ORANGE W0..W3 outputs -->
+  <line x1="1442" y1="560" x2="1802" y2="560" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <line x1="1696" y1="578" x2="1716" y2="542" stroke="#000000" stroke-width="3"/>
+  <text x="1706" y="536" class="sml" text-anchor="middle">32</text>
+
+  <line x1="1442" y1="704" x2="1802" y2="704" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <line x1="1696" y1="722" x2="1716" y2="686" stroke="#000000" stroke-width="3"/>
+
+  <line x1="1442" y1="846" x2="1802" y2="846" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <line x1="1696" y1="864" x2="1716" y2="828" stroke="#000000" stroke-width="3"/>
+
+  <line x1="1442" y1="988" x2="1802" y2="988" stroke="#F28C28" stroke-width="6.5" marker-end="url(#arr-o)"/>
+  <line x1="1696" y1="1006" x2="1716" y2="970" stroke="#000000" stroke-width="3"/>
+
+  <!-- Right curly brace for MAC Array -->
+  <path d="M 1830,320 Q 1846,320 1846,348 L 1846,640 Q 1846,668 1864,668 Q 1846,668 1846,696 L 1846,988 Q 1846,1016 1830,1016" fill="none" stroke="#000000" stroke-width="4"/>
+  <text x="1886" y="683" class="lbl">MAC Array</text>
+
+  <!-- Bias output -> Acc -->
+  <line x1="1442" y1="1164" x2="1802" y2="1164" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="1696" y1="1182" x2="1716" y2="1146" stroke="#000000" stroke-width="3"/>
+  <text x="1706" y="1140" class="sml" text-anchor="middle">32</text>
+  <text x="1844" y="1180" class="lbl">Acc</text>
+</svg>

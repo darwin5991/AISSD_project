@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3526 815" width="3526" height="815">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#F28C28"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 56px; font-weight: 700; }
+      .blk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .sml { font-size: 46px; font-weight: 400; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Top-left: GEMM Controller -->
+  <g id="blk-gemm">
+    <rect x="4" y="4" width="578" height="284" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+    <text x="46" y="70" class="sec">GEMM Controller</text>
+    <rect x="144" y="124" width="298" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <polyline points="282,254 293,238 304,254" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="293" y="200" class="sub">relu_en</text>
+  </g>
+
+  <!-- Bottom-left: Accumulator & Postprocess Lane -->
+  <g id="blk-acc-post">
+    <rect x="4" y="332" width="2096" height="479" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+    <text x="46" y="396" class="sec">Accumulator &amp; Postprocess Lane</text>
+
+    <!-- Postprocess dashed box -->
+    <rect x="840" y="446" width="1210" height="284" fill="none" stroke="#000000" stroke-width="3" stroke-dasharray="12,8"/>
+    <text x="1880" y="504" class="blk">Postprocess</text>
+
+    <!-- Result Reg -->
+    <rect x="144" y="538" width="298" height="142" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <polyline points="282,680 293,664 304,680" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="293" y="618" class="blk">Result</text>
+
+    <!-- Result -> ReLU (black) -->
+    <line x1="442" y1="609" x2="875" y2="609" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <line x1="630" y1="627" x2="650" y2="591" stroke="#000000" stroke-width="3"/>
+    <text x="640" y="587" class="sml">32</text>
+
+    <!-- ReLU -->
+    <rect x="886" y="538" width="236" height="142" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1004" y="624" class="blk">ReLU</text>
+
+    <!-- ORANGE Critical Path: relu_en -> ReLU -->
+    <polyline points="442,189 1004,189 1004,524" fill="none" stroke="#F28C28" stroke-width="7.5" marker-end="url(#arr-o)"/>
+
+    <!-- ReLU -> Arith. Right Shift (ORANGE) -->
+    <line x1="1122" y1="609" x2="1202" y2="609" stroke="#F28C28" stroke-width="7.5" marker-end="url(#arr-o)"/>
+    <rect x="1216" y="538" width="360" height="142" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1396" y="596" class="blk">Arith. Right</text>
+    <text x="1396" y="654" class="blk">Shift</text>
+
+    <!-- Shift -> Saturation (ORANGE) -->
+    <line x1="1576" y1="609" x2="1650" y2="609" stroke="#F28C28" stroke-width="7.5" marker-end="url(#arr-o)"/>
+    <rect x="1664" y="538" width="342" height="142" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1835" y="592" class="blk">Saturation</text>
+    <text x="1835" y="652" class="sub">[−128, 127]</text>
+  </g>
+
+  <!-- Bottom-right: Memory Wrapper -->
+  <g id="blk-mem-wrap">
+    <rect x="2300" y="332" width="1222" height="479" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+    <text x="2342" y="396" class="sec">Memory Wrapper</text>
+
+    <!-- DMA -> owner MUX -->
+    <line x1="2342" y1="514" x2="2490" y2="514" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <text x="2416" y="572" class="sml">DMA</text>
+
+    <!-- owner MUX trapezoid -->
+    <polygon points="2503,464 2584,506 2584,630 2503,672" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="2544" y="760" class="blk">owner MUX</text>
+
+    <!-- Buffer A -->
+    <rect x="2986" y="480" width="424" height="180" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <text x="3198" y="556" class="blk">Buffer A</text>
+    <text x="3198" y="620" class="sub">196 × 32 b</text>
+
+    <!-- ORANGE Critical Path: Saturation -> owner MUX -> Buffer A -->
+    <line x1="2006" y1="609" x2="2488" y2="609" stroke="#F28C28" stroke-width="7.5" marker-end="url(#arr-o)"/>
+    <line x1="2192" y1="627" x2="2212" y2="591" stroke="#000000" stroke-width="3"/>
+    <text x="2202" y="587" class="sml">4 × 8</text>
+
+    <line x1="2584" y1="568" x2="2970" y2="568" stroke="#F28C28" stroke-width="7.5" marker-end="url(#arr-o)"/>
+    <line x1="2666" y1="586" x2="2686" y2="550" stroke="#000000" stroke-width="3"/>
+    <text x="2676" y="546" class="sml">32</text>
+    <text x="2842" y="546" class="sml">write data</text>
+  </g>
+</svg>

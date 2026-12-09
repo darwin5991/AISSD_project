@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2103 308" width="2103" height="308">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .hdr { font-size: 46px; font-weight: 700; text-anchor: middle; }
+      .big { font-size: 96px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 44px; font-weight: 400; text-anchor: middle; }
+      .delta { font-size: 45px; font-weight: 700; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Box 1: FP32 (GPU) -->
+  <g id="box-fp32">
+    <rect x="2" y="13" width="533" height="282" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+    <text x="268.5" y="76" class="hdr">FP32 (GPU)</text>
+    <text x="268.5" y="185" class="big">99.32 %</text>
+    <text x="268.5" y="256" class="sub">9,932 / 10,000</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <g id="arrow-1">
+    <line x1="535" y1="154" x2="690" y2="154" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="615" y="128" class="delta">−0.03</text>
+    <text x="615" y="216" class="delta">%p</text>
+  </g>
+
+  <!-- Box 2: INT8 (GPU) -->
+  <g id="box-int8">
+    <rect x="698" y="13" width="533" height="282" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+    <text x="964.5" y="76" class="hdr">INT8 (GPU)</text>
+    <text x="964.5" y="185" class="big">99.29 %</text>
+    <text x="964.5" y="256" class="sub">9,929 / 10,000</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <g id="arrow-2">
+    <line x1="1231" y1="154" x2="1386" y2="154" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="1311" y="128" class="delta">0.00</text>
+    <text x="1311" y="216" class="delta">%p</text>
+  </g>
+
+  <!-- Box 3: RTL (XSim) -->
+  <g id="box-rtl">
+    <rect x="1394" y="13" width="705" height="282" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
+    <text x="1746.5" y="76" class="hdr">RTL (XSim)</text>
+    <text x="1746.5" y="185" class="big">99.29 %</text>
+    <text x="1746.5" y="256" class="sub">9,929 / 10,000</text>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1466 749" width="1466" height="749">
+  <defs>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .b  { font-size: 47px; font-weight: 700; text-anchor: middle; }
+      .r  { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .rl { font-size: 46px; font-weight: 400; text-anchor: end; }
+    </style>
+  </defs>
+
+  <!-- Left 4x4 Weight Tile -->
+  <g id="weight-tile">
+    <text x="210" y="75" class="b">W0</text>
+    <text x="305" y="75" class="b">W1</text>
+    <text x="399" y="75" class="b">W2</text>
+    <text x="494" y="75" class="b">W3</text>
+
+    <text x="134" y="165" class="rl">4i</text>
+    <text x="134" y="451" class="rl">4i+3</text>
+
+    <!-- Columns W0..W3 -->
+    <rect x="162" y="102" width="95" height="378" fill="#E3EFFA"/>
+    <rect x="257" y="102" width="95" height="378" fill="#C5DDF3"/>
+    <rect x="352" y="102" width="95" height="378" fill="#A7CBEC"/>
+    <rect x="447" y="102" width="94" height="378" fill="#89B9E5"/>
+
+    <!-- Grid lines -->
+    <line x1="257" y1="102" x2="257" y2="480" stroke="#000000" stroke-width="3"/>
+    <line x1="352" y1="102" x2="352" y2="480" stroke="#000000" stroke-width="3"/>
+    <line x1="447" y1="102" x2="447" y2="480" stroke="#000000" stroke-width="3"/>
+    <line x1="162" y1="196.5" x2="541" y2="196.5" stroke="#000000" stroke-width="3"/>
+    <line x1="162" y1="291" x2="541" y2="291" stroke="#000000" stroke-width="3"/>
+    <line x1="162" y1="385.5" x2="541" y2="385.5" stroke="#000000" stroke-width="3"/>
+    <rect x="162" y="102" width="379" height="378" fill="none" stroke="#000000" stroke-width="6"/>
+
+    <!-- Cell numbers -->
+    <text x="210" y="165" class="r">0</text><text x="305" y="165" class="r">0</text><text x="399" y="165" class="r">0</text><text x="494" y="165" class="r">0</text>
+    <text x="210" y="260" class="r">1</text><text x="305" y="260" class="r">1</text><text x="399" y="260" class="r">1</text><text x="494" y="260" class="r">1</text>
+    <text x="210" y="354" class="r">2</text><text x="305" y="354" class="r">2</text><text x="399" y="354" class="r">2</text><text x="494" y="354" class="r">2</text>
+    <text x="210" y="449" class="r">3</text><text x="305" y="449" class="r">3</text><text x="399" y="449" class="r">3</text><text x="494" y="449" class="r">3</text>
+  </g>
+
+  <!-- Center thick arrow -->
+  <g id="center-arrow">
+    <line x1="576" y1="290" x2="646" y2="290" stroke="#000000" stroke-width="11"/>
+    <polygon points="638,266 678,290 638,314" fill="#000000"/>
+  </g>
+
+  <!-- Right packed words W0..W3 -->
+  <g id="packed-words">
+    <text x="1044" y="61" class="r">W_base + gQ + i</text>
+
+    <!-- W0 -->
+    <text x="765" y="148" class="b">W0</text>
+    <rect x="831" y="96" width="424" height="71" fill="#E3EFFA" stroke="#000000" stroke-width="5"/>
+    <line x1="937" y1="96" x2="937" y2="167" stroke="#000000" stroke-width="3"/>
+    <line x1="1043" y1="96" x2="1043" y2="167" stroke="#000000" stroke-width="3"/>
+    <line x1="1149" y1="96" x2="1149" y2="167" stroke="#000000" stroke-width="3"/>
+    <text x="884" y="147" class="r">0</text><text x="990" y="147" class="r">1</text><text x="1096" y="147" class="r">2</text><text x="1202" y="147" class="r">3</text>
+
+    <!-- W1 -->
+    <text x="765" y="242" class="b">W1</text>
+    <rect x="831" y="191" width="424" height="71" fill="#C5DDF3" stroke="#000000" stroke-width="5"/>
+    <line x1="937" y1="191" x2="937" y2="262" stroke="#000000" stroke-width="3"/>
+    <line x1="1043" y1="191" x2="1043" y2="262" stroke="#000000" stroke-width="3"/>
+    <line x1="1149" y1="191" x2="1149" y2="262" stroke="#000000" stroke-width="3"/>
+    <text x="884" y="242" class="r">0</text><text x="990" y="242" class="r">1</text><text x="1096" y="242" class="r">2</text><text x="1202" y="242" class="r">3</text>
+
+    <!-- W2 -->
+    <text x="765" y="337" class="b">W2</text>
+    <rect x="831" y="286" width="424" height="71" fill="#A7CBEC" stroke="#000000" stroke-width="5"/>
+    <line x1="937" y1="286" x2="937" y2="357" stroke="#000000" stroke-width="3"/>
+    <line x1="1043" y1="286" x2="1043" y2="357" stroke="#000000" stroke-width="3"/>
+    <line x1="1149" y1="286" x2="1149" y2="357" stroke="#000000" stroke-width="3"/>
+    <text x="884" y="337" class="r">0</text><text x="990" y="337" class="r">1</text><text x="1096" y="337" class="r">2</text><text x="1202" y="337" class="r">3</text>
+
+    <!-- W3 -->
+    <text x="765" y="432" class="b">W3</text>
+    <rect x="831" y="381" width="424" height="71" fill="#89B9E5" stroke="#000000" stroke-width="5"/>
+    <line x1="937" y1="381" x2="937" y2="452" stroke="#000000" stroke-width="3"/>
+    <line x1="1043" y1="381" x2="1043" y2="452" stroke="#000000" stroke-width="3"/>
+    <line x1="1149" y1="381" x2="1149" y2="452" stroke="#000000" stroke-width="3"/>
+    <text x="884" y="432" class="r">0</text><text x="990" y="432" class="r">1</text><text x="1096" y="432" class="r">2</text><text x="1202" y="432" class="r">3</text>
+
+    <text x="884" y="509" class="r">7:0</text>
+    <text x="1202" y="509" class="r">31:24</text>
+  </g>
+
+  <!-- Bottom Memory Offset Bar -->
+  <g id="bank-layout">
+    <text x="1384" y="570" class="b">FC3</text>
+    <rect x="37" y="592" width="1144" height="70" fill="#D9E9F8" stroke="#000000" stroke-width="3.5"/>
+    <rect x="1181" y="592" width="187" height="70" fill="#B5D4F1" stroke="#000000" stroke-width="3.5"/>
+    <rect x="1368" y="592" width="16" height="70" fill="#738EA8" stroke="#000000" stroke-width="3.5"/>
+
+    <text x="609" y="644" class="b">FC1</text>
+    <text x="1274" y="644" class="b">FC2</text>
+
+    <text x="37" y="720" class="r">0</text>
+    <text x="1181" y="720" class="r">25,088</text>
+    <text x="1368" y="720" class="r">29,184</text>
+  </g>
+</svg>

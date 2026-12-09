@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2103 1140" width="2103" height="1140">
+  <defs>
+    <style>
+      .sec  { font-family: Helvetica, Arial, 'Pretendard', sans-serif; font-size: 58px; font-weight: 700; fill: #000000; }
+      .lbl  { font-family: Helvetica, Arial, 'Pretendard', sans-serif; font-size: 56px; font-weight: 700; fill: #000000; text-anchor: middle; }
+      .ann  { font-family: Helvetica, Arial, 'Pretendard', sans-serif; font-size: 48px; font-weight: 700; fill: #000000; }
+      .annr { font-family: Helvetica, Arial, 'Pretendard', sans-serif; font-size: 48px; font-weight: 400; fill: #000000; }
+      .boxt { font-family: Helvetica, Arial, 'Pretendard', sans-serif; font-size: 46px; fill: #000000; text-anchor: middle; }
+      .code { font-family: Consolas, 'Courier New', monospace; font-size: 42px; }
+      .ln   { fill: #237893; }
+      .op   { fill: #0000FF; }
+      .reg  { fill: #001080; }
+      .num  { fill: #098658; }
+      .sym  { fill: #000000; }
+    </style>
+  </defs>
+
+  <!-- Outer gray container -->
+  <rect x="4" y="4" width="2095" height="1132" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+  <text x="46" y="76" class="sec">ISA Program</text>
+
+  <!-- Left braces & labels -->
+  <g id="left-labels">
+    <text x="142" y="302" class="lbl">DMA</text>
+    <path d="M 290,158 Q 277,158 277,182 L 277,288 Q 277,312 263,312 Q 277,312 277,336 L 277,442 Q 277,466 290,466" fill="none" stroke="#000000" stroke-width="4"/>
+
+    <text x="142" y="768" class="lbl">MAC</text>
+    <text x="142" y="844" class="lbl">Array</text>
+    <path d="M 290,520 Q 277,520 277,544 L 277,768 Q 277,792 263,792 Q 277,792 277,816 L 277,1040 Q 277,1064 290,1064" fill="none" stroke="#000000" stroke-width="4"/>
+  </g>
+
+  <!-- White code panel -->
+  <rect x="314" y="142" width="868" height="948" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+
+  <!-- Assembly code lines -->
+  <g id="asm-code" class="code">
+    <text x="358" y="208"><tspan class="ln">48</tspan> <tspan class="op">LI</tspan> <tspan class="reg">x1</tspan><tspan class="sym">,</tspan><tspan class="num">268904588</tspan></text>
+    <text x="358" y="286"><tspan class="ln">49</tspan> <tspan class="op">LI</tspan> <tspan class="reg">x2</tspan><tspan class="sym">,</tspan><tspan class="num">2147483648</tspan></text>
+    <text x="358" y="364"><tspan class="ln">50</tspan> <tspan class="op">LI</tspan> <tspan class="reg">x3</tspan><tspan class="sym">,</tspan><tspan class="num">784</tspan></text>
+    <text x="358" y="442"><tspan class="ln">52</tspan> <tspan class="op">LOAD</tspan> <tspan class="reg">x1</tspan><tspan class="sym">,</tspan><tspan class="reg">x2</tspan><tspan class="sym">,</tspan><tspan class="reg">x3</tspan></text>
+
+    <text x="358" y="570"><tspan class="ln">57</tspan> <tspan class="op">SETADDR</tspan> <tspan class="sym">SRC0_BASE,</tspan><tspan class="num">2147483648</tspan></text>
+    <text x="358" y="648"><tspan class="ln">58</tspan> <tspan class="op">SETADDR</tspan> <tspan class="sym">SRC1_BASE,</tspan><tspan class="num">2147745792</tspan></text>
+    <text x="358" y="726"><tspan class="ln">59</tspan> <tspan class="op">SETADDR</tspan> <tspan class="sym">DST_BASE,</tspan><tspan class="num">2147614720</tspan></text>
+    <text x="358" y="804"><tspan class="ln">60</tspan> <tspan class="op">SETADDR</tspan> <tspan class="sym">BIAS_BASE,</tspan><tspan class="num">2148270080</tspan></text>
+    <text x="358" y="882"><tspan class="ln">61</tspan> <tspan class="op">SETADDR</tspan> <tspan class="sym">GEMM_DIM,</tspan><tspan class="num">1573648</tspan></text>
+    <text x="358" y="960"><tspan class="ln">62</tspan> <tspan class="op">SETI</tspan> <tspan class="sym">GEMM_CFG,</tspan><tspan class="num">2691</tspan></text>
+    <text x="358" y="1038"><tspan class="ln">64</tspan> <tspan class="op">EXEC</tspan> <tspan class="sym">GEMM</tspan></text>
+  </g>
+
+  <!-- Right annotations -->
+  <g id="right-annotations">
+    <text x="1224" y="208" class="annr">src</text><text x="1336" y="208" class="ann">DMEM image</text>
+    <text x="1224" y="286" class="annr">dst</text><text x="1336" y="286" class="ann">Buffer A</text>
+    <text x="1224" y="364" class="annr">len</text><text x="1336" y="364" class="ann">784 B</text>
+    <text x="1224" y="446" class="ann">198 clk</text>
+
+    <text x="1224" y="572" class="ann">Buffer A</text>
+    <text x="1224" y="650" class="ann">W0 ... W3, word 0</text>
+    <text x="1224" y="728" class="ann">Buffer B</text>
+    <text x="1224" y="806" class="ann">Bias, word 0</text>
+
+    <!-- GEMM_DIM packed field boxes -->
+    <rect x="1224" y="834" width="150" height="67" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1299" y="884" class="boxt">M <tspan font-weight="700">1</tspan></text>
+    <rect x="1374" y="834" width="234" height="67" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1491" y="884" class="boxt">N <tspan font-weight="700">512</tspan></text>
+    <rect x="1608" y="834" width="230" height="67" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1723" y="884" class="boxt">K <tspan font-weight="700">784</tspan></text>
+
+    <!-- GEMM_CFG packed field boxes -->
+    <rect x="1224" y="914" width="210" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1329" y="962" class="boxt">ReLU <tspan font-weight="700">1</tspan></text>
+    <rect x="1434" y="914" width="292" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1580" y="962" class="boxt">Out Shift <tspan font-weight="700">10</tspan></text>
+    <rect x="1726" y="914" width="308" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="1880" y="962" class="boxt">Bias Shift <tspan font-weight="700">3</tspan></text>
+
+    <text x="1224" y="1042" class="ann">25,222 clk</text>
+  </g>
+</svg>

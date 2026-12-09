@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3415 1398" width="3415" height="1398">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .title { font-size: 56px; font-weight: 700; text-anchor: middle; }
+      .sub   { font-size: 48px; font-weight: 400; text-anchor: middle; }
+      .cell  { font-size: 52px; font-weight: 400; font-style: italic; text-anchor: middle; }
+      .acc   { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .bits  { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .wb    { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .reuse { font-size: 52px; font-weight: 400; text-anchor: middle; }
+      .bw    { font-size: 52px; font-weight: 700; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- ==================== 1. INPUT (1 x K) ==================== -->
+  <g id="sec-input">
+    <text x="412" y="68" class="title">Input (1 × K)</text>
+    <text x="412" y="132" class="sub">K/4 clk</text>
+    <line x1="20" y1="158" x2="798" y2="158" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- 16 input cells: first 4 blue (#A9CDEF), next 12 light blue (#E3EFFA) -->
+    <rect x="14" y="208" width="198" height="49" fill="#A9CDEF"/>
+    <rect x="212" y="208" width="594" height="49" fill="#E3EFFA"/>
+    <!-- 15 internal vertical dividers (49.5px each) -->
+    <g stroke="#000000" stroke-width="2.5">
+      <line x1="63.5" y1="208" x2="63.5" y2="257"/><line x1="113" y1="208" x2="113" y2="257"/><line x1="162.5" y1="208" x2="162.5" y2="257"/>
+      <line x1="212" y1="208" x2="212" y2="257"/><line x1="261.5" y1="208" x2="261.5" y2="257"/><line x1="311" y1="208" x2="311" y2="257"/>
+      <line x1="360.5" y1="208" x2="360.5" y2="257"/><line x1="410" y1="208" x2="410" y2="257"/><line x1="459.5" y1="208" x2="459.5" y2="257"/>
+      <line x1="509" y1="208" x2="509" y2="257"/><line x1="558.5" y1="208" x2="558.5" y2="257"/><line x1="608" y1="208" x2="608" y2="257"/>
+      <line x1="657.5" y1="208" x2="657.5" y2="257"/><line x1="707" y1="208" x2="707" y2="257"/><line x1="756.5" y1="208" x2="756.5" y2="257"/>
+    </g>
+    <rect x="14" y="208" width="792" height="49" fill="none" stroke="#000000" stroke-width="3.5"/>
+    <rect x="14" y="208" width="198" height="49" fill="none" stroke="#000000" stroke-width="9"/>
+
+    <!-- Zoom callout lines -->
+    <line x1="14" y1="257" x2="40" y2="404" stroke="#000000" stroke-width="3"/>
+    <line x1="212" y1="257" x2="725" y2="404" stroke="#000000" stroke-width="3"/>
+
+    <!-- Buffer A zoomed word -->
+    <rect x="40" y="404" width="685" height="94" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <line x1="211.25" y1="404" x2="211.25" y2="498" stroke="#000000" stroke-width="3"/>
+    <line x1="382.5" y1="404" x2="382.5" y2="498" stroke="#000000" stroke-width="3"/>
+    <line x1="553.75" y1="404" x2="553.75" y2="498" stroke="#000000" stroke-width="3"/>
+
+    <text x="125" y="465" class="cell">x<tspan dy="12" font-size="34" font-style="normal">0</tspan></text>
+    <text x="297" y="465" class="cell">x<tspan dy="12" font-size="34" font-style="normal">1</tspan></text>
+    <text x="468" y="465" class="cell">x<tspan dy="12" font-size="34" font-style="normal">2</tspan></text>
+    <text x="639" y="465" class="cell">x<tspan dy="12" font-size="34" font-style="normal">3</tspan></text>
+
+    <text x="125" y="548" class="bits">7:0</text>
+    <text x="297" y="548" class="bits">15:8</text>
+    <text x="468" y="548" class="bits">23:16</text>
+    <text x="639" y="548" class="bits">31:24</text>
+    <text x="382" y="628" class="title">Buffer A, 4 × INT8</text>
+
+    <!-- Bottom reuse stats -->
+    <text x="412" y="1225" class="reuse">S-Reuse 4</text>
+    <text x="412" y="1295" class="reuse">T-Reuse 1</text>
+    <text x="412" y="1367" class="bw">B/W 32 b / clk</text>
+  </g>
+
+  <!-- Operator: multiply -->
+  <g stroke="#000000" stroke-width="5">
+    <line x1="879" y1="210" x2="925" y2="256"/>
+    <line x1="925" y1="210" x2="879" y2="256"/>
+  </g>
+
+  <!-- ==================== 2. WEIGHT (K x N) ==================== -->
+  <g id="sec-weight">
+    <text x="1296" y="68" class="title">Weight (K × N)</text>
+
+    <!-- Vertical K/4 clk arrow -->
+    <line x1="943" y1="404" x2="943" y2="985" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="850" y="715" class="sub">K/4 clk</text>
+
+    <!-- 12 cols x 16 rows matrix: x=998..1592 (49.5px/col), y=208..1000 (49.5px/row) -->
+    <!-- Repeating 4-bank color columns -->
+    <g id="weight-cols">
+      <rect x="998"  y="208" width="49.5" height="792" fill="#E3EFFA"/>
+      <rect x="1047.5" y="208" width="49.5" height="792" fill="#C5DDF3"/>
+      <rect x="1097" y="208" width="49.5" height="792" fill="#A7CBEC"/>
+      <rect x="1146.5" y="208" width="49.5" height="792" fill="#89B9E5"/>
+
+      <rect x="1196" y="208" width="49.5" height="792" fill="#E3EFFA"/>
+      <rect x="1245.5" y="208" width="49.5" height="792" fill="#C5DDF3"/>
+      <rect x="1295" y="208" width="49.5" height="792" fill="#A7CBEC"/>
+      <rect x="1344.5" y="208" width="49.5" height="792" fill="#89B9E5"/>
+
+      <rect x="1394" y="208" width="49.5" height="792" fill="#E3EFFA"/>
+      <rect x="1443.5" y="208" width="49.5" height="792" fill="#C5DDF3"/>
+      <rect x="1493" y="208" width="49.5" height="792" fill="#A7CBEC"/>
+      <rect x="1542.5" y="208" width="49.5" height="792" fill="#89B9E5"/>
+    </g>
+
+    <!-- Thin internal grid lines -->
+    <g stroke="#000000" stroke-width="1.6">
+      <line x1="1047.5" y1="208" x2="1047.5" y2="1000"/><line x1="1097" y1="208" x2="1097" y2="1000"/><line x1="1146.5" y1="208" x2="1146.5" y2="1000"/>
+      <line x1="1245.5" y1="208" x2="1245.5" y2="1000"/><line x1="1295" y1="208" x2="1295" y2="1000"/><line x1="1344.5" y1="208" x2="1344.5" y2="1000"/>
+      <line x1="1443.5" y1="208" x2="1443.5" y2="1000"/><line x1="1493" y1="208" x2="1493" y2="1000"/><line x1="1542.5" y1="208" x2="1542.5" y2="1000"/>
+      <line x1="998" y1="257.5" x2="1592" y2="257.5"/><line x1="998" y1="307" x2="1592" y2="307"/><line x1="998" y1="356.5" x2="1592" y2="356.5"/>
+      <line x1="998" y1="455.5" x2="1592" y2="455.5"/><line x1="998" y1="505" x2="1592" y2="505"/><line x1="998" y1="554.5" x2="1592" y2="554.5"/>
+      <line x1="998" y1="653.5" x2="1592" y2="653.5"/><line x1="998" y1="703" x2="1592" y2="703"/><line x1="998" y1="752.5" x2="1592" y2="752.5"/>
+      <line x1="998" y1="851.5" x2="1592" y2="851.5"/><line x1="998" y1="901" x2="1592" y2="901"/><line x1="998" y1="950.5" x2="1592" y2="950.5"/>
+    </g>
+    <!-- Tile group dividers (every 4 rows / 4 cols) -->
+    <g stroke="#000000" stroke-width="3.5">
+      <line x1="1196" y1="208" x2="1196" y2="1000"/><line x1="1394" y1="208" x2="1394" y2="1000"/>
+      <line x1="998" y1="406" x2="1592" y2="406"/><line x1="998" y1="604" x2="1592" y2="604"/><line x1="998" y1="802" x2="1592" y2="802"/>
+    </g>
+    <!-- Outer frame + bold active 4x4 tile -->
+    <rect x="998" y="208" width="594" height="792" fill="none" stroke="#000000" stroke-width="4.5"/>
+    <rect x="998" y="208" width="198" height="198" fill="none" stroke="#000000" stroke-width="10"/>
+
+    <!-- Routing lines to W0..W3 labels -->
+    <g fill="none" stroke="#000000" stroke-width="3">
+      <polyline points="1022.75,1000 1022.75,1028 912,1068"/>
+      <polyline points="1072.25,1000 1072.25,1028 1036,1068"/>
+      <polyline points="1121.75,1000 1121.75,1028 1160,1068"/>
+      <polyline points="1171.25,1000 1171.25,1028 1284,1068"/>
+    </g>
+
+    <!-- W0..W3 badges -->
+    <rect x="859"  y="1068" width="107" height="65" fill="#E3EFFA" stroke="#000000" stroke-width="3.5"/>
+    <rect x="983"  y="1068" width="107" height="65" fill="#C5DDF3" stroke="#000000" stroke-width="3.5"/>
+    <rect x="1107" y="1068" width="107" height="65" fill="#A7CBEC" stroke="#000000" stroke-width="3.5"/>
+    <rect x="1231" y="1068" width="107" height="65" fill="#89B9E5" stroke="#000000" stroke-width="3.5"/>
+    <text x="912.5" y="1117" class="wb">W0</text>
+    <text x="1036.5" y="1117" class="wb">W1</text>
+    <text x="1160.5" y="1117" class="wb">W2</text>
+    <text x="1284.5" y="1117" class="wb">W3</text>
+    <text x="1368" y="1115" style="font-size:48px;font-weight:400;text-anchor:start;">4 × 32 b = 16 × INT8</text>
+
+    <!-- Bottom reuse stats -->
+    <text x="1296" y="1225" class="reuse">S-Reuse 1</text>
+    <text x="1296" y="1295" class="reuse">T-Reuse 1</text>
+    <text x="1296" y="1367" class="bw">B/W 128 b / clk</text>
+  </g>
+
+  <!-- Operator: plus -->
+  <g stroke="#000000" stroke-width="8">
+    <line x1="1664" y1="232.5" x2="1712" y2="232.5"/>
+    <line x1="1688" y1="208.5" x2="1688" y2="256.5"/>
+  </g>
+
+  <!-- ==================== 3. BIAS (1 x N) & N/4 groups ==================== -->
+  <g id="sec-bias">
+    <text x="2080" y="68" class="title">Bias (1 × N)</text>
+    <text x="2080" y="126" class="sub">N/4 groups</text>
+    <line x1="1002" y1="158" x2="3146" y2="158" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- 12 bias cells: x=1783..2377 (49.5px/cell) -->
+    <rect x="1783" y="208" width="198" height="49" fill="#A9CDEF"/>
+    <rect x="1981" y="208" width="396" height="49" fill="#E3EFFA"/>
+    <g stroke="#000000" stroke-width="2.5">
+      <line x1="1832.5" y1="208" x2="1832.5" y2="257"/><line x1="1882" y1="208" x2="1882" y2="257"/><line x1="1931.5" y1="208" x2="1931.5" y2="257"/>
+      <line x1="1981" y1="208" x2="1981" y2="257"/><line x1="2030.5" y1="208" x2="2030.5" y2="257"/><line x1="2080" y1="208" x2="2080" y2="257"/>
+      <line x1="2129.5" y1="208" x2="2129.5" y2="257"/><line x1="2179" y1="208" x2="2179" y2="257"/><line x1="2228.5" y1="208" x2="2228.5" y2="257"/>
+      <line x1="2278" y1="208" x2="2278" y2="257"/><line x1="2327.5" y1="208" x2="2327.5" y2="257"/>
+    </g>
+    <rect x="1783" y="208" width="594" height="49" fill="none" stroke="#000000" stroke-width="3.5"/>
+    <rect x="1783" y="208" width="198" height="49" fill="none" stroke="#000000" stroke-width="9"/>
+
+    <!-- Zoom callout lines -->
+    <line x1="1783" y1="257" x2="1783" y2="404" stroke="#000000" stroke-width="3"/>
+    <line x1="1981" y1="257" x2="2398" y2="404" stroke="#000000" stroke-width="3"/>
+
+    <!-- Bias zoomed word -->
+    <rect x="1783" y="404" width="615" height="94" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <line x1="1936.75" y1="404" x2="1936.75" y2="498" stroke="#000000" stroke-width="3"/>
+    <line x1="2090.5" y1="404" x2="2090.5" y2="498" stroke="#000000" stroke-width="3"/>
+    <line x1="2244.25" y1="404" x2="2244.25" y2="498" stroke="#000000" stroke-width="3"/>
+
+    <text x="1860" y="465" class="cell">b<tspan dy="12" font-size="34" font-style="normal">0</tspan></text>
+    <text x="2014" y="465" class="cell">b<tspan dy="12" font-size="34" font-style="normal">1</tspan></text>
+    <text x="2167" y="465" class="cell">b<tspan dy="12" font-size="34" font-style="normal">2</tspan></text>
+    <text x="2321" y="465" class="cell">b<tspan dy="12" font-size="34" font-style="normal">3</tspan></text>
+
+    <text x="1860" y="548" class="bits">7:0</text>
+    <text x="2014" y="548" class="bits">15:8</text>
+    <text x="2167" y="548" class="bits">23:16</text>
+    <text x="2321" y="548" class="bits">31:24</text>
+    <text x="2090" y="628" class="title">Bias, 4 × INT8</text>
+
+    <!-- init arrow to acc0..acc3 -->
+    <line x1="2398" y1="451" x2="2554" y2="451" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="2482" y="426" class="sub">init</text>
+  </g>
+
+  <!-- Operator: equals -->
+  <g stroke="#000000" stroke-width="8">
+    <line x1="2449" y1="221" x2="2497" y2="221"/>
+    <line x1="2449" y1="244" x2="2497" y2="244"/>
+  </g>
+
+  <!-- ==================== 4. OUTPUT (1 x N) ==================== -->
+  <g id="sec-output">
+    <text x="2866" y="68" class="title">Output (1 × N)</text>
+
+    <!-- 12 output cells: first 4 orange (#F28C28), next 8 white -->
+    <rect x="2567" y="208" width="198" height="49" fill="#F28C28"/>
+    <rect x="2765" y="208" width="396" height="49" fill="#FFFFFF"/>
+    <g stroke="#000000" stroke-width="2.5">
+      <line x1="2616.5" y1="208" x2="2616.5" y2="257"/><line x1="2666" y1="208" x2="2666" y2="257"/><line x1="2715.5" y1="208" x2="2715.5" y2="257"/>
+      <line x1="2765" y1="208" x2="2765" y2="257"/><line x1="2814.5" y1="208" x2="2814.5" y2="257"/><line x1="2864" y1="208" x2="2864" y2="257"/>
+      <line x1="2913.5" y1="208" x2="2913.5" y2="257"/><line x1="2963" y1="208" x2="2963" y2="257"/><line x1="3012.5" y1="208" x2="3012.5" y2="257"/>
+      <line x1="3062" y1="208" x2="3062" y2="257"/><line x1="3111.5" y1="208" x2="3111.5" y2="257"/>
+    </g>
+    <rect x="2567" y="208" width="594" height="49" fill="none" stroke="#000000" stroke-width="3.5"/>
+    <rect x="2567" y="208" width="198" height="49" fill="none" stroke="#000000" stroke-width="9"/>
+
+    <!-- Zoom callout lines -->
+    <line x1="2567" y1="257" x2="2567" y2="404" stroke="#000000" stroke-width="3"/>
+    <line x1="2765" y1="257" x2="3183" y2="404" stroke="#000000" stroke-width="3"/>
+
+    <!-- acc0..acc3 orange bar -->
+    <rect x="2567" y="404" width="616" height="94" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+    <line x1="2721" y1="404" x2="2721" y2="498" stroke="#000000" stroke-width="3"/>
+    <line x1="2875" y1="404" x2="2875" y2="498" stroke="#000000" stroke-width="3"/>
+    <line x1="3029" y1="404" x2="3029" y2="498" stroke="#000000" stroke-width="3"/>
+    <text x="2644" y="468" class="acc">acc0</text>
+    <text x="2798" y="468" class="acc">acc1</text>
+    <text x="2952" y="468" class="acc">acc2</text>
+    <text x="3106" y="468" class="acc">acc3</text>
+    <text x="3208" y="468" style="font-size:48px;font-weight:400;text-anchor:start;">4 × 32 b</text>
+
+    <!-- Down arrow to Buffer B -->
+    <line x1="2875" y1="498" x2="2875" y2="634" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="2850" y="588" style="font-size:48px;font-weight:400;text-anchor:end;">32 b → 8 b</text>
+    <text x="2900" y="588" style="font-size:48px;font-weight:400;text-anchor:start;">after K/4 clk</text>
+
+    <!-- Buffer B zoomed word -->
+    <rect x="2567" y="648" width="616" height="94" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <line x1="2721" y1="648" x2="2721" y2="742" stroke="#000000" stroke-width="3"/>
+    <line x1="2875" y1="648" x2="2875" y2="742" stroke="#000000" stroke-width="3"/>
+    <line x1="3029" y1="648" x2="3029" y2="742" stroke="#000000" stroke-width="3"/>
+
+    <text x="2644" y="709" class="cell">y<tspan dy="12" font-size="34" font-style="normal">0</tspan></text>
+    <text x="2798" y="709" class="cell">y<tspan dy="12" font-size="34" font-style="normal">1</tspan></text>
+    <text x="2952" y="709" class="cell">y<tspan dy="12" font-size="34" font-style="normal">2</tspan></text>
+    <text x="3106" y="709" class="cell">y<tspan dy="12" font-size="34" font-style="normal">3</tspan></text>
+
+    <text x="2644" y="792" class="bits">7:0</text>
+    <text x="2798" y="792" class="bits">15:8</text>
+    <text x="2952" y="792" class="bits">23:16</text>
+    <text x="3106" y="792" class="bits">31:24</text>
+    <text x="2875" y="872" class="title">Buffer B, 4 × INT8</text>
+
+    <!-- Bottom reuse stats -->
+    <text x="2875" y="1225" class="reuse">S-Reuse 4</text>
+    <text x="2875" y="1295" class="reuse">T-Reuse K/4</text>
+    <text x="2875" y="1367" class="bw">B/W 32 b / (K/4) clk</text>
+  </g>
+</svg>

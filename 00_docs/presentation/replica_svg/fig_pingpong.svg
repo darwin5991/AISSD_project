@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1514 153" width="1514" height="153">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; text-anchor: middle; }
+      .blk-t { font-size: 46px; font-weight: 700; }
+      .blk-s { font-size: 42px; font-weight: 400; }
+      .lbl   { font-size: 44px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Input x -->
+  <line x1="12" y1="78" x2="72" y2="78" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <text x="44" y="59" style="font-size:44px;font-weight:400;">x</text>
+
+  <!-- Buffer A (784 B) -->
+  <g id="buf-a1">
+    <rect x="81" y="14" width="174" height="127" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="168" y="64" class="blk-t">A</text>
+    <text x="168" y="121" class="blk-s">784 B</text>
+  </g>
+
+  <!-- FC1 -->
+  <line x1="255" y1="78" x2="384" y2="78" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <text x="324" y="56" class="lbl">FC1</text>
+
+  <!-- Buffer B (512 B) -->
+  <g id="buf-b1">
+    <rect x="393" y="14" width="174" height="127" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="480" y="64" class="blk-t">B</text>
+    <text x="480" y="121" class="blk-s">512 B</text>
+  </g>
+
+  <!-- FC2 -->
+  <line x1="567" y1="78" x2="699" y2="78" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <text x="637" y="56" class="lbl">FC2</text>
+
+  <!-- Buffer A (128 B) -->
+  <g id="buf-a2">
+    <rect x="708" y="14" width="171" height="127" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="793.5" y="64" class="blk-t">A</text>
+    <text x="793.5" y="121" class="blk-s">128 B</text>
+  </g>
+
+  <!-- FC3 -->
+  <line x1="879" y1="78" x2="1011" y2="78" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <text x="949" y="56" class="lbl">FC3</text>
+
+  <!-- Buffer B (12 B) -->
+  <g id="buf-b2">
+    <rect x="1020" y="14" width="174" height="127" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="1107" y="64" class="blk-t">B</text>
+    <text x="1107" y="121" class="blk-s">12 B</text>
+  </g>
+
+  <!-- ARGMAX -->
+  <line x1="1194" y1="78" x2="1256" y2="78" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <text x="1385" y="94" class="lbl">ARGMAX</text>
+</svg>

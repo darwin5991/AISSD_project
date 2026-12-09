@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2032 1040" width="2032" height="1040">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 58px; font-weight: 700; }
+      .stg { font-size: 46px; font-weight: 700; text-anchor: middle; }
+      .blk { font-size: 46px; font-weight: 700; text-anchor: middle; }
+      .sml { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .op  { font-size: 48px; font-weight: 400; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Main container -->
+  <rect x="106" y="4" width="1596" height="1032" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+  <text x="152" y="66" class="sec">Dot Product Lane</text>
+
+  <!-- Stage headers + vertical dashed stage lines -->
+  <text x="444" y="138" class="stg">Stage 1</text>
+  <text x="916" y="138" class="stg">Stage 2</text>
+  <text x="1508" y="138" class="stg">Stage 3</text>
+  <line x1="444"  y1="154" x2="444"  y2="1032" stroke="#000000" stroke-width="2.5" stroke-dasharray="10,8"/>
+  <line x1="916"  y1="154" x2="916"  y2="1032" stroke="#000000" stroke-width="2.5" stroke-dasharray="10,8"/>
+  <line x1="1508" y1="154" x2="1508" y2="1032" stroke="#000000" stroke-width="2.5" stroke-dasharray="10,8"/>
+
+  <!-- Adder Tree dashed container -->
+  <rect x="1104" y="182" width="268" height="698" fill="none" stroke="#000000" stroke-width="3" stroke-dasharray="12,8"/>
+  <text x="1238" y="238" class="stg">Adder Tree</text>
+
+  <!-- Top labels -->
+  <text x="308" y="204" class="sml">8</text>
+  <line x1="298" y1="242" x2="318" y2="208" stroke="#000000" stroke-width="3"/>
+  <text x="662" y="192" class="sml">8 × 8</text>
+  <text x="745" y="242" class="sml">16</text>
+  <line x1="735" y1="280" x2="755" y2="246" stroke="#000000" stroke-width="3"/>
+  <text x="1068" y="242" class="sml">32</text>
+  <line x1="1058" y1="280" x2="1078" y2="246" stroke="#000000" stroke-width="3"/>
+
+  <!-- 4 MAC rows (y centers: 266, 444, 622, 800) -->
+  <!-- Row 0: x0/w0 -> mult -> Product -->
+  <g id="row-0">
+    <line x1="272" y1="226" x2="348" y2="226" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="272" y1="308" x2="348" y2="308" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <rect x="356" y="194" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,258 444,244 454,258" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="242" class="blk">x0</text>
+    <rect x="356" y="276" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,340 444,326 454,340" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="324" class="blk">w0</text>
+    <polyline points="532,226 572,226 572,248 618,248" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <polyline points="532,308 572,308 572,284 618,284" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <circle cx="662" cy="266" r="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="662" y="282" class="op">×</text>
+    <line x1="699" y1="266" x2="795" y2="266" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <rect x="805" y="222" width="224" height="88" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="906,310 916,296 926,310" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="917" y="281" class="blk">Product</text>
+  </g>
+
+  <!-- Row 1: x1/w1 -> mult -> Product -->
+  <g id="row-1">
+    <line x1="272" y1="404" x2="348" y2="404" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="272" y1="484" x2="348" y2="484" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <rect x="356" y="372" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,436 444,422 454,436" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="420" class="blk">x1</text>
+    <rect x="356" y="452" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,516 444,502 454,516" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="500" class="blk">w1</text>
+    <polyline points="532,404 572,404 572,426 618,426" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <polyline points="532,484 572,484 572,462 618,462" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <circle cx="662" cy="444" r="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="662" y="460" class="op">×</text>
+    <line x1="699" y1="444" x2="795" y2="444" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <rect x="805" y="400" width="224" height="88" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="906,488 916,474 926,488" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="917" y="459" class="blk">Product</text>
+  </g>
+
+  <!-- Row 2: x2/w2 -> mult -> Product -->
+  <g id="row-2">
+    <line x1="272" y1="580" x2="348" y2="580" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="272" y1="660" x2="348" y2="660" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <rect x="356" y="548" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,612 444,598 454,612" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="596" class="blk">x2</text>
+    <rect x="356" y="628" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,692 444,678 454,692" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="676" class="blk">w2</text>
+    <polyline points="532,580 572,580 572,602 618,602" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <polyline points="532,660 572,660 572,638 618,638" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <circle cx="662" cy="622" r="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="662" y="638" class="op">×</text>
+    <line x1="699" y1="622" x2="795" y2="622" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <rect x="805" y="578" width="224" height="88" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="906,666 916,652 926,666" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="917" y="637" class="blk">Product</text>
+  </g>
+
+  <!-- Row 3: x3/w3 -> mult -> Product -->
+  <g id="row-3">
+    <line x1="272" y1="756" x2="348" y2="756" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <line x1="272" y1="836" x2="348" y2="836" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <rect x="356" y="724" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,788 444,774 454,788" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="772" class="blk">x3</text>
+    <rect x="356" y="804" width="176" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="434,868 444,854 454,868" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="444" y="852" class="blk">w3</text>
+    <polyline points="532,756 572,756 572,778 618,778" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <polyline points="532,836 572,836 572,814 618,814" fill="none" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+    <circle cx="662" cy="800" r="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="662" y="816" class="op">×</text>
+    <line x1="699" y1="800" x2="795" y2="800" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <rect x="805" y="756" width="224" height="88" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+    <polyline points="906,844 916,830 926,844" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="917" y="815" class="blk">Product</text>
+  </g>
+
+  <!-- Adder Tree connections & circles -->
+  <polyline points="1029,266 1140,266 1140,338 1161,338" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <polyline points="1029,444 1140,444 1140,372 1161,372" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <circle cx="1206" cy="355" r="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="1206" y="371" class="op">+</text>
+
+  <polyline points="1029,622 1140,622 1140,694 1161,694" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <polyline points="1029,800 1140,800 1140,728 1161,728" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <circle cx="1206" cy="711" r="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="1206" y="727" class="op">+</text>
+
+  <polyline points="1243,355 1306,355 1306,488" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <polyline points="1243,711 1306,711 1306,578" fill="none" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <circle cx="1306" cy="533" r="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="1306" y="549" class="op">+</text>
+
+  <!-- Final Adder -> Psum -> Partial Sum -->
+  <line x1="1343" y1="533" x2="1403" y2="533" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <rect x="1413" y="483" width="190" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+  <polyline points="1498,583 1508,569 1518,583" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="1508" y="548" class="blk">Psum</text>
+
+  <line x1="1603" y1="533" x2="1750" y2="533" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="1645" y1="550" x2="1665" y2="516" stroke="#000000" stroke-width="3"/>
+  <text x="1655" y="510" class="sml">32</text>
+  <text x="1790" y="520" style="font-size:48px;font-weight:700;text-anchor:start;">Partial</text>
+  <text x="1790" y="578" style="font-size:48px;font-weight:700;text-anchor:start;">Sum</text>
+
+  <!-- Bottom valid pipeline -->
+  <text x="248" y="932" class="sml">input_valid</text>
+  <line x1="136" y1="952" x2="386" y2="952" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <rect x="396" y="920" width="96" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+  <polyline points="434,984 444,970 454,984" fill="none" stroke="#000000" stroke-width="3"/>
+
+  <line x1="492" y1="952" x2="858" y2="952" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <rect x="868" y="920" width="96" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+  <polyline points="906,984 916,970 926,984" fill="none" stroke="#000000" stroke-width="3"/>
+
+  <line x1="964" y1="952" x2="1450" y2="952" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <rect x="1460" y="920" width="96" height="64" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+  <polyline points="1498,984 1508,970 1518,984" fill="none" stroke="#000000" stroke-width="3"/>
+
+  <line x1="1556" y1="952" x2="1750" y2="952" stroke="#000000" stroke-width="4" marker-end="url(#arr)"/>
+  <text x="1790" y="965" style="font-size:46px;font-weight:400;text-anchor:start;">psum_valid</text>
+</svg>

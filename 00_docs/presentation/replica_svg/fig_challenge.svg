@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1905 1009" width="1905" height="1009">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .row { font-size: 54px; font-weight: 700; }
+      .blk { font-size: 45px; font-weight: 700; text-anchor: middle; }
+      .lbl { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .sml { font-size: 48px; font-weight: 400; text-anchor: middle; }
+      .math { font-size: 48px; font-style: italic; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- ==================== TOP: INITIAL ==================== -->
+  <g id="initial-row">
+    <text x="26" y="368" class="row">Initial</text>
+
+    <!-- R+5 top brace -->
+    <text x="778" y="58" class="lbl">R+5</text>
+    <path d="M 444,106 Q 444,92 470,92 L 752,92 Q 778,92 778,76 Q 778,92 804,92 L 1086,92 Q 1112,92 1112,106" fill="none" stroke="#000000" stroke-width="4"/>
+
+    <!-- bias_load -->
+    <text x="580" y="164" class="sml">bias_load</text>
+    <line x1="580" y1="186" x2="580" y2="278" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+
+    <!-- Psum -> Accumulator -->
+    <text x="344" y="318" class="lbl">Psum</text>
+    <line x1="256" y1="348" x2="424" y2="348" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <rect x="434" y="286" width="294" height="126" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <polyline points="570,412 581,394 592,412" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="581" y="356" class="blk">Accumulator</text>
+    <text x="581" y="472" class="math">S<tspan dy="10" font-size="34">g</tspan><tspan dy="-10" font-style="normal"> → </tspan>b<tspan dy="10" font-size="34">g+1</tspan></text>
+
+    <!-- Accumulator -> Postprocess (Sg) -->
+    <line x1="728" y1="348" x2="1214" y2="348" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <text x="976" y="308" class="math">S<tspan dy="10" font-size="34">g</tspan></text>
+
+    <!-- Postprocess -> Output -->
+    <rect x="1224" y="286" width="332" height="126" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <text x="1390" y="362" class="blk">Postprocess</text>
+    <line x1="1556" y1="348" x2="1686" y2="348" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <text x="1802" y="362" class="lbl">Output</text>
+  </g>
+
+  <!-- ==================== BOTTOM: FINAL ==================== -->
+  <g id="final-row">
+    <text x="26" y="864" class="row">Final</text>
+
+    <!-- R+5 top brace -->
+    <text x="778" y="554" class="lbl">R+5</text>
+    <path d="M 444,602 Q 444,588 470,588 L 752,588 Q 778,588 778,572 Q 778,588 804,588 L 1086,588 Q 1112,588 1112,602" fill="none" stroke="#000000" stroke-width="4"/>
+
+    <!-- bias_load & result_load -->
+    <text x="580" y="660" class="sml">bias_load</text>
+    <line x1="580" y1="682" x2="580" y2="774" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+    <text x="976" y="660" class="sml">result_load</text>
+    <line x1="976" y1="682" x2="976" y2="774" stroke="#000000" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arr)"/>
+
+    <!-- Psum -> Accumulator -->
+    <text x="344" y="814" class="lbl">Psum</text>
+    <line x1="256" y1="844" x2="424" y2="844" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <rect x="434" y="782" width="294" height="126" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <polyline points="570,908 581,890 592,908" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="581" y="852" class="blk">Accumulator</text>
+    <text x="581" y="968" class="math">S<tspan dy="10" font-size="34">g</tspan><tspan dy="-10" font-style="normal"> → </tspan>b<tspan dy="10" font-size="34">g+1</tspan></text>
+
+    <!-- Accumulator -> Result (ORANGE) -->
+    <line x1="728" y1="844" x2="854" y2="844" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <rect x="864" y="782" width="224" height="126" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+    <polyline points="965,908 976,890 987,908" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="976" y="852" class="blk">Result</text>
+    <text x="976" y="968" class="math">S<tspan dy="10" font-size="34">g</tspan></text>
+
+    <!-- Result -> Postprocess -> Output -->
+    <line x1="1088" y1="844" x2="1214" y2="844" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <rect x="1224" y="782" width="332" height="126" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <text x="1390" y="858" class="blk">Postprocess</text>
+    <line x1="1556" y1="844" x2="1686" y2="844" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+    <text x="1802" y="858" class="lbl">Output</text>
+  </g>
+</svg>

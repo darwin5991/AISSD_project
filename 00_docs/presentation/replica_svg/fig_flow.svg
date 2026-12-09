@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3721 1252" width="3721" height="1252">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 54px; font-weight: 700; text-anchor: middle; }
+      .blk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 46px; font-weight: 400; text-anchor: middle; }
+      .lbl { font-size: 48px; font-weight: 700; }
+      .sml { font-size: 46px; font-weight: 400; }
+      .num { font-size: 46px; font-weight: 700; text-anchor: middle; fill: #000000; }
+    </style>
+  </defs>
+
+  <!-- DMEM -->
+  <g id="dmem">
+    <text x="164" y="64" class="sec">DMEM</text>
+    <rect x="10" y="96" width="308" height="356" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="164" y="256" class="blk">Weight</text>
+    <text x="164" y="320" class="sub">457.5 KiB</text>
+
+    <rect x="10" y="452" width="308" height="427" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="164" y="646" class="blk">Image</text>
+    <text x="164" y="710" class="sub">784 B</text>
+
+    <rect x="10" y="879" width="308" height="356" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="164" y="1038" class="blk">Bias</text>
+    <text x="164" y="1102" class="sub">652 B</text>
+  </g>
+
+  <!-- DMA tall bar -->
+  <rect x="498" y="96" width="132" height="1139" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+  <text x="580" y="666" class="sec" transform="rotate(-90 580 666)">DMA</text>
+
+  <!-- DMEM -> DMA arrows with circled 1, 3, 2 -->
+  <line x1="318" y1="274" x2="486" y2="274" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <circle cx="398" cy="274" r="38" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+  <text x="398" y="290" class="num">1</text>
+
+  <line x1="318" y1="665" x2="486" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <circle cx="398" cy="665" r="38" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+  <text x="398" y="681" class="num">3</text>
+
+  <line x1="318" y1="1057" x2="486" y2="1057" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+  <circle cx="398" cy="1057" r="38" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+  <text x="398" y="1073" class="num">2</text>
+
+  <!-- W0 ... W3 stacked banks -->
+  <g id="w-banks">
+    <text x="990" y="128" class="lbl">W0 ... W3</text>
+    <text x="1264" y="128" class="sml">4 × 29,280 × 32 b</text>
+
+    <!-- 3 back layers -->
+    <rect x="1038" y="158" width="2088" height="145" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <rect x="1022" y="173" width="2088" height="145" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <rect x="1006" y="188" width="2088" height="145" fill="#A9CDEF" stroke="#000000" stroke-width="3"/>
+    <!-- Front W0 partitioned into FC1, FC2, FC3 -->
+    <rect x="990" y="203" width="2088" height="145" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <line x1="1686" y1="203" x2="1686" y2="348" stroke="#000000" stroke-width="3"/>
+    <line x1="2382" y1="203" x2="2382" y2="348" stroke="#000000" stroke-width="3"/>
+    <text x="1338" y="292" class="sub">784 × 512</text>
+    <text x="2034" y="292" class="sub">512 × 128</text>
+    <text x="2730" y="292" class="sub">128 × 12</text>
+
+    <!-- DMA -> W -->
+    <line x1="630" y1="274" x2="978" y2="274" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="810" y="240" class="sub">4 × 29,282 clk</text>
+  </g>
+
+  <!-- Bias bank -->
+  <g id="bias-bank">
+    <rect x="990" y="998" width="2088" height="110" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <line x1="1686" y1="998" x2="1686" y2="1108" stroke="#000000" stroke-width="3"/>
+    <line x1="2382" y1="998" x2="2382" y2="1108" stroke="#000000" stroke-width="3"/>
+    <text x="1338" y="1069" class="sub">512</text>
+    <text x="2034" y="1069" class="sub">128</text>
+    <text x="2730" y="1069" class="sub">12</text>
+    <text x="990" y="1162" class="lbl">Bias</text>
+    <text x="1136" y="1162" class="sml">163 × 32 b</text>
+
+    <!-- DMA -> Bias -->
+    <line x1="630" y1="1053" x2="978" y2="1053" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="810" y="1024" class="sub">165 clk</text>
+  </g>
+
+  <!-- Middle execution pipeline -->
+  <g id="exec-pipe">
+    <!-- DMA -> Buffer A -->
+    <line x1="630" y1="665" x2="840" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="738" y="636" class="sub">198 clk</text>
+
+    <!-- Buffer A (784 B) -->
+    <rect x="850" y="571" width="272" height="188" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="986" y="650" class="blk">Buffer A</text>
+    <text x="986" y="714" class="sub">784 B</text>
+    <line x1="1122" y1="665" x2="1188" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- FC1 -->
+    <rect x="1200" y="571" width="272" height="188" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <text x="1336" y="648" class="blk">FC1</text>
+    <text x="1336" y="712" class="sub">25,222 clk</text>
+    <circle cx="1200" cy="571" r="38" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+    <text x="1200" y="587" class="num">4</text>
+    <line x1="1472" y1="665" x2="1538" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- Buffer B (512 B) -->
+    <rect x="1550" y="571" width="272" height="188" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="1686" y="650" class="blk">Buffer B</text>
+    <text x="1686" y="714" class="sub">512 B</text>
+    <line x1="1822" y1="665" x2="1886" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- FC2 -->
+    <rect x="1898" y="571" width="272" height="188" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <text x="2034" y="648" class="blk">FC2</text>
+    <text x="2034" y="712" class="sub">4,134 clk</text>
+    <circle cx="1898" cy="571" r="38" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+    <text x="1898" y="587" class="num">5</text>
+    <line x1="2170" y1="665" x2="2236" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- Buffer A (128 B) -->
+    <rect x="2248" y="571" width="272" height="188" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="2384" y="650" class="blk">Buffer A</text>
+    <text x="2384" y="714" class="sub">128 B</text>
+    <line x1="2520" y1="665" x2="2582" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- FC3 -->
+    <rect x="2594" y="571" width="272" height="188" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <text x="2730" y="648" class="blk">FC3</text>
+    <text x="2730" y="712" class="sub">105 clk</text>
+    <circle cx="2594" cy="571" r="38" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+    <text x="2594" y="587" class="num">6</text>
+    <line x1="2866" y1="665" x2="2932" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- Buffer B (12 B) -->
+    <rect x="2944" y="571" width="272" height="188" fill="#A9CDEF" stroke="#000000" stroke-width="3.5"/>
+    <text x="3080" y="650" class="blk">Buffer B</text>
+    <text x="3080" y="714" class="sub">12 B</text>
+    <line x1="3216" y1="665" x2="3280" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+
+    <!-- ARGMAX -->
+    <rect x="3292" y="571" width="272" height="188" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <text x="3428" y="648" class="blk">ARGMAX</text>
+    <text x="3428" y="712" class="sub">13 clk</text>
+    <circle cx="3292" cy="571" r="38" fill="#F28C28" stroke="#000000" stroke-width="3.5"/>
+    <text x="3292" y="587" class="num">7</text>
+
+    <!-- class output -->
+    <line x1="3564" y1="665" x2="3708" y2="665" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <text x="3644" y="636" class="blk">class</text>
+  </g>
+
+  <!-- Vertical Weight -> FC1/2/3 & Bias -> FC1/2/3 arrows -->
+  <g id="vertical-feeds">
+    <!-- FC1 -->
+    <line x1="1336" y1="348" x2="1336" y2="558" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <line x1="1320" y1="468" x2="1352" y2="444" stroke="#000000" stroke-width="3"/>
+    <text x="1364" y="472" class="sml">4 × 32</text>
+    <line x1="1336" y1="998" x2="1336" y2="770" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <line x1="1320" y1="888" x2="1352" y2="864" stroke="#000000" stroke-width="3"/>
+    <text x="1364" y="892" class="sml">32</text>
+
+    <!-- FC2 -->
+    <line x1="2034" y1="348" x2="2034" y2="558" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <line x1="2018" y1="468" x2="2050" y2="444" stroke="#000000" stroke-width="3"/>
+    <text x="2062" y="472" class="sml">4 × 32</text>
+    <line x1="2034" y1="998" x2="2034" y2="770" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <line x1="2018" y1="888" x2="2050" y2="864" stroke="#000000" stroke-width="3"/>
+    <text x="2062" y="892" class="sml">32</text>
+
+    <!-- FC3 -->
+    <line x1="2730" y1="348" x2="2730" y2="558" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <line x1="2714" y1="468" x2="2746" y2="444" stroke="#000000" stroke-width="3"/>
+    <text x="2758" y="472" class="sml">4 × 32</text>
+    <line x1="2730" y1="998" x2="2730" y2="770" stroke="#000000" stroke-width="5" marker-end="url(#arr)"/>
+    <line x1="2714" y1="888" x2="2746" y2="864" stroke="#000000" stroke-width="3"/>
+    <text x="2758" y="892" class="sml">32</text>
+  </g>
+</svg>

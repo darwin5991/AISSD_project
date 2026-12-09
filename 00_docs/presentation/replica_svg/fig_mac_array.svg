@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1548 1040" width="1548" height="1040">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M0,0 L12,5 L0,10 Z" fill="#000000"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, 'Pretendard', sans-serif; fill: #000000; }
+      .sec { font-size: 58px; font-weight: 700; }
+      .blk { font-size: 48px; font-weight: 700; text-anchor: middle; }
+      .lbl { font-size: 48px; font-weight: 700; }
+      .sml { font-size: 46px; font-weight: 400; }
+    </style>
+  </defs>
+
+  <!-- Main container -->
+  <rect x="178" y="3" width="1086" height="1034" fill="#DADCDF" stroke="#000000" stroke-width="3.5"/>
+  <text x="224" y="64" class="sec">MAC Array</text>
+
+  <!-- Input reg -->
+  <line x1="0" y1="189" x2="266" y2="189" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="219" y1="207" x2="239" y2="171" stroke="#000000" stroke-width="3"/>
+  <text x="18" y="167" class="lbl">x</text>
+  <text x="229" y="167" class="sml" text-anchor="middle">32</text>
+
+  <rect x="277" y="139" width="262" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="397,239 408,223 419,239" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="408" y="194" class="blk">Input</text>
+
+  <!-- Input shared broadcast bus -->
+  <line x1="539" y1="189" x2="680" y2="189" stroke="#000000" stroke-width="5.5"/>
+  <line x1="598" y1="207" x2="618" y2="171" stroke="#000000" stroke-width="3"/>
+  <text x="608" y="167" class="sml" text-anchor="middle">32</text>
+  <line x1="680" y1="189" x2="680" y2="920" stroke="#000000" stroke-width="5.5"/>
+  <circle cx="680" cy="352" r="10" fill="#000000"/>
+  <circle cx="680" cy="541" r="10" fill="#000000"/>
+  <circle cx="680" cy="730" r="10" fill="#000000"/>
+  <line x1="680" y1="352" x2="764" y2="352" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="680" y1="541" x2="764" y2="541" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="680" y1="730" x2="764" y2="730" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="680" y1="920" x2="764" y2="920" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- W bus (4 x 32) -->
+  <line x1="0" y1="614" x2="224" y2="614" stroke="#000000" stroke-width="5.5"/>
+  <line x1="115" y1="632" x2="135" y2="596" stroke="#000000" stroke-width="3"/>
+  <text x="18" y="592" class="lbl">W</text>
+  <text x="16" y="676" class="sml">4 × 32</text>
+
+  <line x1="224" y1="378" x2="224" y2="945" stroke="#000000" stroke-width="5.5"/>
+  <circle cx="224" cy="567" r="10" fill="#000000"/>
+  <circle cx="224" cy="614" r="10" fill="#000000"/>
+  <circle cx="224" cy="756" r="10" fill="#000000"/>
+  <line x1="224" y1="378" x2="266" y2="378" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="224" y1="567" x2="266" y2="567" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="224" y1="756" x2="266" y2="756" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="224" y1="945" x2="266" y2="945" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- Weight 0..3 registers & Lanes 0..3 -->
+  <!-- Lane 0 -->
+  <rect x="277" y="328" width="262" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="397,428 408,412 419,428" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="408" y="382" class="blk">Weight 0</text>
+  <line x1="539" y1="404" x2="764" y2="404" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <line x1="581" y1="422" x2="601" y2="386" stroke="#000000" stroke-width="3"/>
+  <text x="591" y="382" class="sml" text-anchor="middle">32</text>
+  <rect x="774" y="319" width="380" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="964" y="394" class="blk">Lane 0</text>
+  <line x1="1154" y1="378" x2="1308" y2="378" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- Lane 1 -->
+  <rect x="277" y="517" width="262" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="397,617 408,601 419,617" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="408" y="571" class="blk">Weight 1</text>
+  <line x1="539" y1="593" x2="764" y2="593" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <rect x="774" y="508" width="380" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="964" y="583" class="blk">Lane 1</text>
+  <line x1="1154" y1="567" x2="1308" y2="567" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- Lane 2 -->
+  <rect x="277" y="706" width="262" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="397,806 408,790 419,806" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="408" y="760" class="blk">Weight 2</text>
+  <line x1="539" y1="782" x2="764" y2="782" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <rect x="774" y="697" width="380" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="964" y="772" class="blk">Lane 2</text>
+  <line x1="1154" y1="756" x2="1308" y2="756" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- Lane 3 -->
+  <rect x="277" y="895" width="262" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="397,995 408,979 419,995" fill="none" stroke="#000000" stroke-width="3"/>
+  <text x="408" y="949" class="blk">Weight 3</text>
+  <line x1="539" y1="971" x2="764" y2="971" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+  <rect x="774" y="886" width="380" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <text x="964" y="961" class="blk">Lane 3</text>
+  <line x1="1154" y1="945" x2="1308" y2="945" stroke="#000000" stroke-width="5.5" marker-end="url(#arr)"/>
+
+  <!-- Right curly brace + Partial Sum 4 x 32 -->
+  <path d="M 1334,332 Q 1349,332 1349,360 L 1349,634 Q 1349,662 1366,662 Q 1349,662 1349,690 L 1349,964 Q 1349,992 1334,992" fill="none" stroke="#000000" stroke-width="4"/>
+  <text x="1388" y="625" class="lbl">Partial</text>
+  <text x="1388" y="685" class="lbl">Sum</text>
+  <text x="1388" y="766" class="sml">4 × 32</text>
+</svg>
